@@ -1134,3 +1134,11 @@ Caden: the pill button is overused; advertise Book a call first; combine it with
 - editorial.css?v=50. Cloud copy: csp-baseline.json updated for book.html and start.html; links and CSP checks pass.
 
 - ~2:20 PM CT: Caden switched the Cal.com intro call from Cal Video to a phone call; book.html fact now reads "Phone / Details in your invite". Cal shows his number on the card (organizer phone option); flagged to him.
+
+## Dec 5 2026, 5:35 PM CT: FOURTH RELEASE, live on whittworkstudios.com
+Caden's go ("do it") at 5:14 PM CT.
+- board-edits pushed at 5d672d0 (Mac commits merged with GitHub's safety-gate commit bf7b97c; board snapshot re-rendered; tripwires and CSP baseline re-measured; analytics-check updated; two HTML-check fixes: duplicate ecf-status id on book.html, video aria-label to title).
+- Staging: testing repo main c7c6d9b, https://notcadenwhitt-stack.github.io/whittworks-CorkboardTesting-site/
+- Production: whittworks-site main 0cb5a82 (previous ba5ce64). All checks green, Pages deployed, verified in a real browser: home, book.html with the real Cal.com calendar, start.html forwarding. Rollback: git revert 0cb5a82 and push (the tag pre-book-a-call-20261205 did not reach GitHub; the proxy would not push tags).
+- Netlify: Caden stopped builds on the unused Netlify site "whittworks" before the push, so releases no longer cost credits.
+- Open: safety-gate secret-scan on board-edits is red from OLD commit 8450233 on the booking-pages branch (not in this history). Safari pass and Caden's real test booking still to do.
