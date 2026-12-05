@@ -66,29 +66,27 @@
 
   var STOPS = [
     { x: 1800, y: 1200, w: 3860, h: 2620 },
-    { x: 1704, y: 1104, w: 1040, h: 808 },
-
-    { x: 896,  y: 554,  w: 1440, h: 900 },
-    { x: 2816, y: 723,  w: 1260, h: 1035 },
-    { x: 2920, y: 1647, w: 1440, h: 900 },
-    { x: 1708, y: 1661, w: 1440, h: 900 },
-
-    { x: 575,  y: 1489, w: 980,  h: 1050 },
+    { x: 1310, y: 750,  w: 2330, h: 1160 },
+    { x: 985,  y: 1770, w: 1660, h: 800 },
+    { x: 2585, y: 1810, w: 1640, h: 820 },
+    { x: 2890, y: 760,  w: 900,  h: 1080 },
     { x: 1800, y: 1200, w: 3860, h: 2620 }
   ];
 
   var PINS = [
-
-    { x: 1704, y: 819 },
-    { x: 741,  y: 304 },
-    { x: 1236, y: 446 },
-    { x: 2547, y: 335 },
-    { x: 2934, y: 1418 },
-    { x: 1977, y: 1523 },
-    { x: 1309, y: 1466 },
-    { x: 694,  y: 1544 },
-
-    { x: 952,  y: 1024 }
+    { x: 590, y: 294 },
+    { x: 1510, y: 322 },
+    { x: 2215, y: 370 },
+    { x: 690, y: 770 },
+    { x: 2820, y: 312 },
+    { x: 2900, y: 762 },
+    { x: 490, y: 1512 },
+    { x: 1150, y: 1502 },
+    { x: 1615, y: 1540 },
+    { x: 2200, y: 1512 },
+    { x: 2655, y: 1550 },
+    { x: 3060, y: 1502 },
+    { x: 3040, y: 1852 }
   ];
 
   var HOLES = [
@@ -98,10 +96,7 @@
 
   var STRINGS = [
 
-    [0, 3], [0, 4], [0, 8],
-    [4, 5], [5, 6], [1, 2],
-
-    [1, 3]
+    [0, 1], [6, 7], [9, 11]
   ];
 
   var frag = document.createDocumentFragment();
@@ -357,11 +352,10 @@
   applyMotion();
 
   var STOP_TARGET = {
-    2: ".about-card",
-    3: ".service-sticky",
-    4: ".work-postcard",
-    5: ".quote-card",
-    6: ".contact-postcard"
+    1: ".pf-levelup",
+    2: ".pf-wings",
+    3: ".pf-sci",
+    4: ".pf-tools"
   };
 
   var FLY_MS = 750;
@@ -580,4 +574,31 @@
 
   measure();
   update();
+
+  (function () {
+    var clips = document.querySelectorAll(".pf-clip");
+    if (!clips.length) return;
+    var corkboard = document.getElementById("corkboard");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function shown() {
+      return !!corkboard && getComputedStyle(corkboard).display !== "none";
+    }
+    function sync() {
+      var on = shown() && !document.hidden;
+      clips.forEach(function (v) {
+        if (still) { v.controls = true; if (on && !v.src) v.src = v.getAttribute("data-src"); return; }
+        if (on) {
+          if (!v.src) v.src = v.getAttribute("data-src");
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("resize", sync);
+    sync();
+  })();
 })();

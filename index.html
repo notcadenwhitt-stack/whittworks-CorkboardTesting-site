@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-SpZBQdve0DnIN53bkA1GNiEDxtul8wv2DTjFEF1Nx7U='; font-src 'self'; connect-src https://formspree.io https://us.i.posthog.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY='; font-src 'self'; connect-src https://formspree.io https://us.i.posthog.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>.corkboard{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +33,12 @@
   var d = document.documentElement;
   d.className += " js";
   try {
-    if (window.matchMedia && window.matchMedia("(min-width: 901px)").matches) {
+    /* The clean site is the home page on every screen. The board is only laid
+       out first when the visitor is already on it: they opened it earlier in
+       this visit, or the address asks for it. */
+    var wantBoard = false;
+    try { wantBoard = location.hash === "#board" || sessionStorage.getItem("ww-board-open") === "1"; } catch (e2) {}
+    if (wantBoard && window.matchMedia && window.matchMedia("(min-width: 901px)").matches) {
       d.className += " board-first";
       /* WARMING. The first rasterisation of this board is the most expensive
          one it will ever do, every tile cold, cork.webp possibly still
@@ -102,15 +107,15 @@
   } catch (e) {}
 })();
 </script>
-<title>WhittWorks Studios | Web Design &amp; Consulting</title>
-<meta name="description" content="WhittWorks Studios is the solo studio of Caden Whitt, designing and building websites and digital tools for businesses and organizations.">
+<title>WhittWorks Studios | Websites for Local Businesses in Birmingham, AL</title>
+<meta name="description" content="WhittWorks Studios builds websites for local businesses in the Birmingham, Alabama area and keeps them running, with care plans from $49 a month.">
 <meta name="theme-color" content="#ffffff" media="(max-width: 900px)">
 <meta name="theme-color" content="#0b1b33" media="(min-width: 901px)">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WhittWorks Studios">
-<meta property="og:title" content="WhittWorks Studios | Web Design &amp; Consulting">
-<meta property="og:description" content="WhittWorks Studios is the solo studio of Caden Whitt, designing and building websites and digital tools for businesses and organizations.">
+<meta property="og:title" content="WhittWorks Studios | Websites for Local Businesses in Birmingham, AL">
+<meta property="og:description" content="WhittWorks Studios builds websites for local businesses in the Birmingham, Alabama area and keeps them running, with care plans from $49 a month.">
 
 <meta property="og:url" content="https://whittworkstudios.com/">
 <meta property="og:image" content="https://whittworkstudios.com/assets/og-thumbnail.jpg">
@@ -120,7 +125,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://whittworkstudios.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WhittWorks Studios","url":"https://whittworkstudios.com/","logo":"https://whittworkstudios.com/assets/favicon-512.png","image":"https://whittworkstudios.com/assets/og-thumbnail.jpg","description":"Websites and custom tools for businesses and organizations, designed, built, and shipped end to end.","email":"caden@whittworkstudios.com","founder":{"@type":"Person","name":"Caden Whitt"},"address":{"@type":"PostalAddress","addressLocality":"Birmingham","addressRegion":"AL","addressCountry":"US"},"areaServed":"US","sameAs":["https://www.linkedin.com/company/whittworks-studios"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WhittWorks Studios","url":"https://whittworkstudios.com/","logo":"https://whittworkstudios.com/assets/favicon-512.png","image":"https://whittworkstudios.com/assets/og-thumbnail.jpg","description":"Websites for local businesses, designed, built, hosted and kept running by one person.","email":"caden@whittworkstudios.com","founder":{"@type":"Person","name":"Caden Whitt"},"address":{"@type":"PostalAddress","addressLocality":"Birmingham","addressRegion":"AL","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Birmingham","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"State","name":"Alabama"}],"sameAs":["https://www.linkedin.com/company/whittworks-studios"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"priceRange":"$$","makesOffer":[{"@type":"Offer","name":"Bare Bones care plan","price":"49","priceCurrency":"USD","description":"Hosting, uptime watch and fixes when something breaks. Billed monthly."},{"@type":"Offer","name":"Essentials care plan","price":"149","priceCurrency":"USD","description":"Bare Bones plus 2 hours of changes each month and a monthly results report. Billed monthly."},{"@type":"Offer","name":"Priorities care plan","price":"299","priceCurrency":"USD","description":"Essentials plus 4 hours of changes each month, faster starts and Google Business Profile upkeep. Billed monthly."}]}</script>
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
 <link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -134,11 +139,12 @@
       href="assets/fonts/league-spartan-latin.woff2">
 
 <link rel="preload" as="image" media="(min-width: 901px)" href="assets/wood.jpg">
-<link rel="stylesheet" href="css/style.css?v=125">
+<script src="js/reveal.js?v=1"></script>
+<link rel="stylesheet" href="css/style.css?v=133">
 
-<link rel="stylesheet" href="css/reading.css?v=16"
+<link rel="stylesheet" href="css/reading.css?v=18"
       media="(max-width: 900px), (max-height: 540px)">
-<link rel="stylesheet" href="css/editorial.css?v=13">
+<link rel="stylesheet" href="css/editorial.css?v=50">
 
 <link rel="preload" as="image" href="assets/cork.webp" fetchpriority="high" media="(min-width: 901px)">
 
@@ -149,7 +155,7 @@
 <link rel="preload" as="image" href="assets/paper/tape-3.webp" fetchpriority="high" media="(min-width: 901px)">
 <link rel="preload" as="image" href="assets/paper/tape-4.webp" fetchpriority="high" media="(min-width: 901px)">
 
-<link rel="preload" as="script" href="js/board.js?v=74">
+<link rel="preload" as="script" href="js/board.js?v=77">
 <link rel="preload" as="script" href="js/hand.js?v=8">
 </head>
 <body>
@@ -202,9 +208,8 @@
 
   <div class="cookie-banner" data-consent-bar role="region" aria-label="Cookies on WhittWorks Studios" hidden>
     <div class="cookie-question" data-cookie-question>
-      <h2 class="cookie-heading">Cookies on WhittWorks Studios</h2>
-      <p>We use a few essential settings to make this site work.</p>
-      <p>We'd also like to use analytics cookies so we can understand how people use the site and make improvements.</p>
+      <h2 class="cookie-heading visually-hidden">Cookies on WhittWorks Studios</h2>
+      <p>This site uses a few essential settings. May I also use analytics cookies to see how the site is used?</p>
       <div class="cookie-actions">
         <button class="cookie-btn" type="button" data-consent="granted">Accept analytics cookies</button>
         <button class="cookie-btn" type="button" data-consent="denied">Reject analytics cookies</button>
@@ -222,8 +227,10 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#portfolio">Work</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="book.html">Book a call</a></li>
         </ul>
       </nav>
       <p class="meta meta-end">Est. 2026</p>
@@ -232,13 +239,22 @@
     <h1 class="wordmark">
       <svg class="hero-mark" viewBox="0 0 925.304 554" aria-hidden="true" focusable="false"><use href="#w-mark"/></svg>
       <span class="visually-hidden">WhittWorks Studios</span>
-      <span class="wm-line" aria-hidden="true"><span>W</span><span>H</span><span>I</span><span>T</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span><span>S</span></span>
+      <span class="wm-line wm-name" aria-hidden="true">WhittWorks</span>
       <span class="wm-line" aria-hidden="true"><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span><span>S</span></span>
     </h1>
 
     <p class="meta hero-kicker">Web Design &amp; Consulting &middot; Est. 2026</p>
 
-    <p class="hero-statement"><span class="mark" aria-hidden="true"></span>Websites and digital tools for businesses and organizations, designed, built, and shipped end to end.</p>
+    <p class="hero-statement"><span class="mark" aria-hidden="true"></span>Websites for local businesses, designed, built and looked after by one person.</p>
+    <p class="hero-actions">
+      <a class="stamp" href="book.html">Book a call</a>
+      <a class="hero-link" href="#plans">Care plans from $49 a month</a>
+    </p>
+
+    <a class="hero-pin" href="work.html">
+      <span class="hero-pin-print"><img src="assets/levelup-site-900.webp" width="900" height="562" alt="" decoding="async"></span>
+      <span class="hero-pin-note">See my work &rarr;</span>
+    </a>
 
     <div class="hero-bottom">
       <p class="meta">Caden Whitt, Founder</p>
@@ -253,12 +269,12 @@
       <h2 class="band-label" id="about-title">About</h2>
       <div class="about-grid">
       <figure class="portrait">
-        <img src="assets/caden.webp" alt="Caden Whitt, founder of WhittWorks Studios, in a grey suit" width="800" height="1200" loading="lazy" decoding="async">
+        <img src="assets/caden-portrait.webp" alt="Caden Whitt, founder of WhittWorks Studios, in a grey suit" width="552" height="690" loading="lazy" decoding="async">
         <figcaption class="meta">Caden Whitt, Founder</figcaption>
       </figure>
       <div class="about-copy">
-        <p class="about-lead">Hey, I'm Caden! At WhittWorks Studios we do it all. From speedy web design to consulting and more, we've got you covered.</p>
-        <p>When I am not building websites, I am traveling the world, hosting a plethora of different events, or diving into new experiences. I am studying Economics at Troy University, and I'd love to help with anything you need in the business or tech world!</p>
+        <p class="about-lead">Hey, I'm Caden. I build websites for local businesses and keep them running after launch.</p>
+        <p>You work with one person from the first sketch to launch day, and I stay on afterwards to host, update and fix the site. I'm based in Birmingham, Alabama, and I study Economics at Troy University.</p>
       </div>
       </div>
     </section>
@@ -267,16 +283,16 @@
       <h2 class="band-label" id="services-title">Services</h2>
       <ul class="index">
         <li class="index-row">
-          <h3 class="index-name">Custom Website Design &amp; Development</h3>
-          <p class="index-note">Design and front-to-back build of a site that fits how your organization actually works, from the first wireframe to launch day.</p>
+          <h3 class="index-name">Website Design &amp; Build</h3>
+          <p class="index-note">A custom site for your business, from the first sketch to launch day.</p>
         </li>
         <li class="index-row">
-          <h3 class="index-name">Site Management &amp; Hosting Setup</h3>
-          <p class="index-note">Domains, hosting, and deployment set up properly, plus ongoing updates so the site stays live and current after launch.</p>
+          <h3 class="index-name">Hosting &amp; Care Plans</h3>
+          <p class="index-note">Hosting, updates and fixes after launch, so the site stays live and current. From $49 a month.</p>
         </li>
         <li class="index-row">
-          <h3 class="index-name">Business &amp; Technology Consulting</h3>
-          <p class="index-note">Working through the decisions behind the build: tooling, workflow, and where technology is worth the investment.</p>
+          <h3 class="index-name">Business &amp; Tech Consulting</h3>
+          <p class="index-note">Straight answers on tools, workflow and where technology is worth paying for.</p>
         </li>
         <li class="index-row">
           <h3 class="index-name">Event Management &amp; Coordination</h3>
@@ -285,19 +301,87 @@
       </ul>
     </section>
 
+    <section class="band" id="plans" aria-labelledby="plans-title">
+      <h2 class="band-label" id="plans-title">Care plans</h2>
+      <p class="plans-lead">After launch I host your site and keep it working. Pick how much help you want each month.</p>
+      <ul class="plans">
+        <li class="plan">
+          <h3 class="plan-name">Bare Bones</h3>
+          <p class="plan-price"><span class="plan-amount">$49</span> a month</p>
+          <p class="plan-for">For a site that rarely changes.</p>
+          <ul class="plan-list">
+            <li>Hosting and security certificate</li>
+            <li>Uptime watch</li>
+            <li>Fixes when something breaks</li>
+          </ul>
+        </li>
+        <li class="plan">
+          <h3 class="plan-name">Essentials</h3>
+          <p class="plan-price"><span class="plan-amount">$149</span> a month</p>
+          <p class="plan-for">For steady updates.</p>
+          <ul class="plan-list">
+            <li>Everything in Bare Bones</li>
+            <li>2 hours of changes each month</li>
+            <li>Monthly results report</li>
+            <li>Replies within 1 business day</li>
+          </ul>
+        </li>
+        <li class="plan">
+          <h3 class="plan-name">Priorities</h3>
+          <p class="plan-price"><span class="plan-amount">$299</span> a month</p>
+          <p class="plan-for">For frequent or larger changes.</p>
+          <ul class="plan-list">
+            <li>Everything in Essentials</li>
+            <li>4 hours of changes each month</li>
+            <li>Work starts within 1 business day</li>
+            <li>Google Business Profile upkeep</li>
+          </ul>
+        </li>
+      </ul>
+      <p class="plans-note">Every plan runs for at least 6 months. Extra time is $100 an hour. Website builds are quoted after a short call.</p>
+      <h3 class="process-title">How it works</h3>
+      <ol class="process">
+        <li><span class="process-step" aria-hidden="true">1</span><h4 class="process-name">Talk</h4><p>A short call about your business and what the site needs to do. <a class="process-link" href="book.html">Book a call</a></p></li>
+        <li><span class="process-step" aria-hidden="true">2</span><h4 class="process-name">Build</h4><p>I design and build it, and you watch it take shape on a private preview link.</p></li>
+        <li><span class="process-step" aria-hidden="true">3</span><h4 class="process-name">Launch and care</h4><p>The site goes live and your care plan keeps it running.</p></li>
+      </ol>
+    </section>
     <section class="band band-work" id="portfolio" aria-labelledby="portfolio-title">
       <h2 class="band-label" id="portfolio-title">Portfolio</h2>
+      <div class="work-pair">
+      <div class="work-col">
+      <h3 class="concepts-title">Client work</h3>
+      <p class="concepts-lead">The Level Up Conference site, designed, built and launched in 2026.</p>
       <figure class="plate">
         <div class="plate-frame">
-          <img src="assets/levelup-card-900.webp"
+          <img src="assets/levelup-site-900.webp"
                width="900" height="562" loading="lazy" decoding="async"
                alt="Home page of the Level Up Conference website: a dark, chrome-styled layout with the headline Real Men. Real Faith. Next Level. beside the Level Up arrow logo.">
         </div>
         <figcaption>
-          <a href="https://levelup-men.com" target="_blank" rel="noopener">Level Up Conference &middot; Design, Development, Deployment &middot; levelup-men.com<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://levelup-men.com" target="_blank" rel="noopener">Level Up Conference &middot; levelup-men.com<span class="visually-hidden"> (opens in a new tab)</span></a>
         </figcaption>
       </figure>
-      <p class="work-note">More portfolio available on request.</p>
+      </div>
+      <div class="work-col">
+      <h3 class="concepts-title">Product work</h3>
+      <p class="concepts-lead">SciStudy turns class notes into practice questions. Built with Jake Whitley.</p>
+      <figure class="plate">
+        <div class="plate-frame">
+          <img src="assets/scistudy-front-900.webp"
+               width="900" height="562" loading="lazy" decoding="async"
+               alt="The SciStudy front page: the headline Make room for what you learn. beside four cards that explain how the study app works.">
+        </div>
+        <figcaption>SciStudy &middot; Study app for students</figcaption>
+      </figure>
+      </div>
+      <div class="work-col">
+      <h3 class="concepts-title">Concept work</h3>
+      <p class="concepts-lead">A pickup ordering concept for a wing shop. Not a launched client site.</p>
+      <figure class="plate"><div class="plate-frame"><img src="assets/concept-wings-hero-900.webp" width="900" height="562" loading="lazy" decoding="async" alt="Concept home page for a wing shop: a pile of buffalo wings over the word Buffalo on an orange background, with an Order pickup button."></div><figcaption>Concept &middot; Home page</figcaption></figure>
+      </div>
+      </div>
+      <p class="work-more"><a class="case-link" href="work.html">See the work in motion</a></p>
 
       <figure class="testimonial">
         <img class="testimonial-photo" src="assets/chad.webp" alt="Chad Prewett and his wife at an event" width="480" height="480" loading="lazy" decoding="async">
@@ -309,53 +393,11 @@
 
     </section>
 
-    <section class="band band-contact" id="contact" aria-labelledby="contact-title">
+    <section class="band band-contact case-cta" id="contact" aria-labelledby="contact-title">
       <h2 class="band-label">Contact</h2>
       <p class="contact-head" id="contact-title">Have something you want built?</p>
-      <p class="contact-line">Reach out for design and consulting availability.</p>
-
-      <form class="cf ecf" id="editorial-form" action="https://formspree.io/f/xyegnvzd" method="POST" data-cf data-status="ecf-status">
-        <div class="ecf-grid">
-          <div class="cf-field">
-            <label class="ecf-label cf-required" for="ecf-name">Name</label>
-            <input class="ecf-input" type="text" id="ecf-name" name="name" autocomplete="name" maxlength="120" required>
-            <p class="cf-error" id="ecf-name-error" hidden></p>
-          </div>
-          <div class="cf-field">
-            <label class="ecf-label cf-required" for="ecf-email">Email</label>
-            <input class="ecf-input" type="email" id="ecf-email" name="email" autocomplete="email" maxlength="254" required>
-            <p class="cf-error" id="ecf-email-error" hidden></p>
-          </div>
-          <div class="cf-field">
-            <label class="ecf-label" for="ecf-phone">Phone</label>
-            <input class="ecf-input" type="tel" id="ecf-phone" name="phone" autocomplete="tel" maxlength="40"
-                   aria-describedby="ecf-consent-note">
-          </div>
-          <div class="cf-field">
-            <label class="ecf-label" for="ecf-heard">How Did You Find Me?</label>
-            <input class="ecf-input" type="text" id="ecf-heard" name="heard-from" maxlength="200">
-          </div>
-        </div>
-
-        <p class="ecf-note" id="ecf-consent-note">Optional. By giving your phone number, you agree that WhittWorks Studios may call or text you about this inquiry. Message and data rates may apply. Your number is never sold or used for marketing.</p>
-
-        <div class="cf-field ecf-wide">
-          <label class="ecf-label cf-required" for="ecf-project">Project Description</label>
-          <textarea class="ecf-input ecf-textarea" id="ecf-project" name="project" minlength="20" maxlength="5000" required></textarea>
-          <p class="cf-error" id="ecf-project-error" hidden></p>
-        </div>
-
-        <div class="cf-hp" aria-hidden="true">
-          <input type="text" id="ecf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div class="ecf-actions">
-          <button class="cf-submit stamp" type="submit">Send</button>
-          <p class="ecf-note">Read the <a href="privacy.html">Privacy Policy</a>.</p>
-        </div>
-      </form>
-      <p class="cf-status ecf-status" id="ecf-status" role="status" aria-live="polite" hidden></p>
-
+      <p class="contact-line">Start with a free 30 minute call. No pitch, just your business and what the site needs to do.</p>
+      <p class="contact-action contact-ways"><a class="case-link" href="book.html">Book a call</a> <a class="case-link" href="book.html#message">Send a message</a></p>
       <p class="meta contact-address">Or email <a href="mailto:caden@whittworkstudios.com">caden@whittworkstudios.com</a></p>
     </section>
 
@@ -365,21 +407,8 @@
     <div class="footer-meta">
       <p class="meta">&copy; 2026 WhittWorks Studios</p>
       <p class="meta meta-end">Birmingham, Alabama</p>
-      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
+      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.whittworkstudios.com/" rel="noopener">Client login</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
     </div>
-
-    <button class="board-peek" type="button" aria-controls="corkboard"
-            aria-label="The real board: open the cork board version of this site">
-      <span class="peek-note" aria-hidden="true">
-        <svg class="ink peek-face" viewBox="0 0 100 100">
-
-          <path style="--sw:7" d="M35 37 q1.5 6 0.5 11"/>
-          <path style="--sw:7" d="M65 38 q-1.5 6 -0.5 11"/>
-          <path style="--sw:6" d="M27 59 q10 19 24 18 q16 -1 22 -20"/>
-        </svg>
-      </span>
-      <span class="peek-label">the real board</span>
-    </button>
   </footer>
 
 </div>
@@ -396,6 +425,7 @@
 
   <nav class="board-nav" aria-label="Primary">
 
+  <a class="board-cta-btn" href="book.html">Book a call</a>
   <button class="board-back-btn" type="button" data-stop="0" aria-label="Back to the whole board">
     <svg class="board-back-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
          fill="none" stroke="currentColor" stroke-width="2.8"
@@ -422,11 +452,10 @@
     </svg>
   </button>
   <ul class="board-menu" id="board-menu">
-    <li><a href="#" data-stop="2">About</a></li>
-    <li><a href="#" data-stop="3">Services</a></li>
-    <li><a href="#" data-stop="4">Portfolio</a></li>
-    <li><a href="#" data-stop="5">Reviews</a></li>
-    <li><a href="#" data-stop="6">Contact</a></li>
+    <li><a href="#" data-stop="1">Level Up Conference</a></li>
+    <li><a href="#" data-stop="2">Wing shop concept</a></li>
+    <li><a href="#" data-stop="3">SciStudy</a></li>
+    <li><a href="#" data-stop="4">Tools</a></li>
     <li><a href="#" data-stop="0">Whole Board</a></li>
   </ul>
   </nav>
@@ -446,11 +475,11 @@
 
         <div class="welcome-howto">
           <h2 class="welcome-heading" id="welcome-heading">What to do:</h2>
-          <p>Click any paper to zoom into it.</p>
+          <p>Click any project to zoom into it.</p>
 
           <p class="welcome-step-back">Press Escape, or the back arrow at the top right, to come back out.</p>
-          <p>Scroll to travel across the whole board.</p>
-          <p>The menu at the top right jumps to any section.</p>
+          <p>Scroll to travel from project to project.</p>
+          <p>The menu at the top right jumps to any project.</p>
         </div>
 
         <div class="welcome-privacy">
@@ -576,202 +605,83 @@
 
     <div class="board-floor" aria-hidden="true"></div>
 
-    <img class="board-snap" data-src="assets/board-snapshot.webp?v=6" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
+    <img class="board-snap" data-src="assets/board-snapshot.webp?v=10" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
 
     <div class="board" id="board" role="main">
 
       <svg class="strings" id="strings" viewBox="0 0 3600 2400" aria-hidden="true"></svg>
 
-      <section class="card sticker" data-zone-stop="0" style="left:1404px; top:804px; width:600px; height:600px; --rot:1.5deg" aria-label="WhittWorks Studios">
-        <div class="sticker-disc" aria-hidden="true">
-          <svg class="sticker-mark" viewBox="0 0 925.304 554" aria-hidden="true" focusable="false"><use href="#w-mark"/></svg>
-        </div>
+      <section class="card index-card pf pf-levelup" data-zone-stop="1" style="left:230px; top:280px; --rot:-1.6deg" aria-label="Level Up Conference">
+        <p class="typed card-head">LEVEL UP CONFERENCE</p>
+        <p class="typed">A men's conference in Knoxville, TN and Muscle Shoals, AL.</p>
+        <p class="typed">I rebuilt the site with modern graphics and animation: a video hero up top and a photo recap of each event.</p>
+        <p class="typed">The socials update themselves. New Instagram posts show up on the site without anyone touching it.</p>
       </section>
-
-      <section class="card index-card about-card" data-zone-stop="2" style="left:360px; top:294px; --rot:1.2deg" aria-label="About">
-        <p class="typed card-head">ABOUT</p>
-        <p class="typed">Hey, I'm Caden! At WhittWorks Studios we do it all. From speedy web design to consulting and more, we've got you covered.</p>
-        <p class="typed">When I am not building websites, I am traveling the world, hosting a plethora of different events, or diving into new experiences. I am studying Economics at Troy University, and I'd love to help with anything you need in the business or tech world!</p>
+      <figure class="concept-print pf  pf-main" data-zone-stop="1" style="left:1010px; top:310px; width:1000px; --rot:-1.1deg">
+        <video class="pf-clip" data-src="assets/levelup-loop.mp4" poster="assets/levelup-site-900.webp" width="720" height="450" muted loop playsinline preload="none" aria-label="Screen recording of the Level Up Conference site: the video hero and the event list."></video>
+        <figcaption class="hand">Level Up Conference &middot; launched December 2026</figcaption>
+      </figure>
+      <section class="sticky service-sticky paper-1 pf pf-note" data-zone-stop="1" style="left:2070px; top:1090px; --rot:-3deg" aria-label="Level Up is live">
+        <h2 class="hand sticky-title">Live now</h2>
+        <p class="hand sticky-note"><a href="https://levelup-men.com" target="_blank" rel="noopener">levelup-men.com &rarr;</a></p>
       </section>
-
-      <figure class="polaroid frame-1 caden-polaroid" data-zone-stop="2" style="left:1060px; top:430px; --rot:3.3deg">
-        <img class="pol-photo" fetchpriority="high" src="assets/caden.webp" alt="Caden Whitt, founder of WhittWorks Studios, in a grey suit" width="800" height="1200" decoding="async">
-        <span class="pol-gloss" aria-hidden="true"></span>
-        <figcaption class="hand">Caden Whitt, Founder</figcaption>
+      <figure class="concept-print pf " data-zone-stop="1" style="left:2050px; top:360px; width:330px; --rot:3.2deg">
+        <img src="assets/levelup-phone-feed.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Level Up site on a phone, showing the live Instagram feed.">
+        <figcaption class="hand">On a phone</figcaption>
+      </figure>
+      <figure class="concept-print pf " data-zone-stop="1" style="left:430px; top:760px; width:520px; --rot:2.4deg">
+        <img src="assets/levelup-recap-800.webp" width="800" height="555" loading="lazy" decoding="async" alt="The Knoxville event recap gallery on the Level Up site.">
+        <figcaption class="hand">Event recap gallery</figcaption>
       </figure>
 
-      <section class="sticky service-sticky paper-1 c-blue" data-zone-stop="3" style="left:2400px; top:326px; --rot:-2.1deg" aria-label="Service: web design and development">
-        <h2 class="hand sticky-title">Custom Website Design &amp; Development</h2>
-        <p class="hand sticky-note">First wireframe to launch day. A site that fits how your organization actually works.</p>
+      <section class="card index-card pf pf-tools" data-zone-stop="4" style="left:3012px; top:353px; zoom:0.85; --rot:2.2deg" aria-label="Tools">
+        <p class="typed card-head">TOOLS</p>
+        <p class="typed">Booking, set up on your site. Reminders, and a review request by text or email.</p>
+        <p class="typed">$50 a month plus $150 setup, on any care plan.</p>
+        <p class="typed"><a href="tools.html">See how it works &rarr;</a></p>
       </section>
-
-      <section class="sticky service-sticky paper-2 c-blue" data-zone-stop="3" style="left:2774px; top:452px; --rot:1.4deg" aria-label="Service: site management and hosting">
-        <h2 class="hand sticky-title">Site Management &amp; Hosting Setup</h2>
-        <p class="hand sticky-note">Domains, hosting, and deploys set up properly, so the site stays live and current after launch.</p>
-      </section>
-
-      <section class="sticky service-sticky paper-3 c-blue" data-zone-stop="3" style="left:2512px; top:726px; --rot:-3.3deg" aria-label="Service: business and technology consulting">
-        <h2 class="hand sticky-title">Business &amp; Tech Consulting</h2>
-        <p class="hand sticky-note">Tooling, workflow, and where technology is actually worth the investment.</p>
-      </section>
-
-      <section class="sticky service-sticky paper-1 c-blue flip" data-zone-stop="3" style="left:2886px; top:852px; --rot:2.4deg" aria-label="Service: event management and coordination">
-        <h2 class="hand sticky-title">Event Management &amp; Coordination</h2>
-        <p class="hand sticky-note">Planning, logistics, and the tools that make an event run itself.</p>
-      </section>
-
-      <figure class="postcard postcard-front work-postcard" data-zone-stop="4" style="left:2520px; top:1400px; --rot:-2deg">
-
-        <img class="pc-picture" fetchpriority="high" src="assets/levelup-card-900.webp" width="900" height="562" decoding="async"
-             alt="Home page of the Level Up Conference website: a dark, chrome-styled layout with the headline Real Men. Real Faith. Next Level.">
-        <span class="pc-grain" aria-hidden="true"></span>
-        <span class="tape tape-tl2" aria-hidden="true"></span>
-        <span class="tape tape-tr2" aria-hidden="true"></span>
-        <figcaption class="hand pc-caption">
-          <a href="https://levelup-men.com" target="_blank" rel="noopener">Level Up Conference &middot; levelup-men.com &rarr;</a>
-        </figcaption>
+      <figure class="concept-print pf pf-open" data-zone-stop="4" style="left:2600px; top:750px; width:600px; --rot:-1.8deg">
+        <a class="pf-open-slot" href="book.html"><span class="hand">yours next?</span></a>
+        <figcaption class="hand">Start a project</figcaption>
       </figure>
 
-      <aside class="sticky mini-sticky paper-5 c-pink" style="left:3215px; top:1805px; --rot:4.2deg">
-        <p class="hand sticky-note"><a href="mailto:caden@whittworkstudios.com">More portfolio available on request &rarr;</a></p>
-      </aside>
-
-      <section class="card index-card quote-card" data-zone-stop="5" style="left:1600px; top:1510px; --rot:1.6deg" aria-label="Client testimonial">
-        <p class="typed">&ldquo;Quick turnaround, great design, and excellent support. He built exactly what I envisioned and was helpful from start to finish.&rdquo;</p>
-        <p class="typed small attr">CHAD PREWETT, FORMER AUBURN MEN'S BASKETBALL COACH, UNITEUS <span class="nobr">CO-FOUNDER</span></p>
+      <section class="card index-card pf pf-wings" data-zone-stop="2" style="left:319px; top:2083px; zoom:0.72; --rot:1.4deg" aria-label="Pickup ordering concept">
+        <p class="typed card-head">CONCEPT &middot; WING SHOP</p>
+        <p class="typed">A design concept for a local wing and taco shop: order ahead, pick up at the counter.</p>
+        <p class="typed">The home page swipes through six flavors. Each one changes the color, the photo and the order button.</p>
+        <p class="typed">Not a client site. The shop's name is left off.</p>
       </section>
-
-      <figure class="polaroid frame-2 chad-polaroid" data-zone-stop="5" style="left:1119px; top:1450px; --rot:-2.6deg">
-        <img class="pol-photo" fetchpriority="high" src="assets/chad.webp" alt="Chad Prewett and his wife at an event" width="625" height="760" decoding="async">
-        <span class="pol-gloss" aria-hidden="true"></span>
-        <figcaption class="hand">Chad Prewett</figcaption>
+      <section class="sticky service-sticky paper-2 pf pf-note" data-zone-stop="2" style="left:330px; top:1840px; --rot:2.5deg" aria-label="This is a concept">
+        <h2 class="hand sticky-title">Concept</h2>
+        <p class="hand sticky-note">built to pitch, not live yet</p>
+      </section>
+      <figure class="concept-print pf  pf-main" data-zone-stop="2" style="left:790px; top:1490px; width:720px; --rot:0.9deg">
+        <video class="pf-clip" data-src="assets/concept-wings-loop.mp4" poster="assets/concept-wings-hero-900.webp" width="720" height="450" muted loop playsinline preload="none" aria-label="Screen recording of a concept home page for a wing shop, swiping through six flavors."></video>
+        <figcaption class="hand">Pickup ordering concept</figcaption>
+      </figure>
+      <figure class="concept-print pf " data-zone-stop="2" style="left:1500px; top:1530px; width:230px; --rot:-2.8deg">
+        <img src="assets/concept-wings-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The wing shop concept on a phone, showing the buffalo flavor.">
+        <figcaption class="hand">On a phone</figcaption>
       </figure>
 
-      <section class="card index-card contact-form" data-zone-stop="6" style="left:120px; top:1500px; width:880px; height:480px; --rot:-0.4deg" aria-label="Contact form">
-
-        <form class="cf" id="board-form" action="https://formspree.io/f/xyegnvzd" method="POST" data-cf data-status="cf-status">
-          <p class="typed card-head cf-head">Start a Project</p>
-
-          <div class="cf-row">
-            <div class="cf-field">
-              <label class="cf-label cf-required" for="cf-name">Name</label>
-              <input class="cf-input" type="text" id="cf-name" name="name" autocomplete="name" maxlength="120" required>
-              <p class="cf-error" id="cf-name-error" hidden></p>
-            </div>
-            <div class="cf-field">
-              <label class="cf-label cf-required" for="cf-email">Email</label>
-              <input class="cf-input" type="email" id="cf-email" name="email" autocomplete="email" maxlength="254" required>
-              <p class="cf-error" id="cf-email-error" hidden></p>
-            </div>
-          </div>
-
-          <div class="cf-row">
-            <div class="cf-field">
-              <label class="cf-label" for="cf-phone">Phone</label>
-
-              <input class="cf-input" type="tel" id="cf-phone" name="phone" autocomplete="tel" maxlength="40"
-                     aria-describedby="cf-consent-note">
-            </div>
-            <div class="cf-field">
-              <label class="cf-label" for="cf-heard">How Did You Find Me?</label>
-              <input class="cf-input" type="text" id="cf-heard" name="heard-from" maxlength="200">
-            </div>
-          </div>
-
-          <p class="cf-consent" id="cf-consent-note">Optional. By giving your phone number, you agree that WhittWorks Studios may call or text you about this inquiry. Message and data rates may apply. Your number is never sold or used for marketing.</p>
-
-          <div class="cf-field cf-field-wide">
-            <label class="cf-label cf-required" for="cf-project">Project Description</label>
-            <textarea class="cf-textarea" id="cf-project" name="project" minlength="20" maxlength="5000" required></textarea>
-            <p class="cf-error" id="cf-project-error" hidden></p>
-          </div>
-
-          <div class="cf-hp" aria-hidden="true">
-            <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="cf-actions">
-            <button class="cf-submit" type="submit">Send</button>
-            <p class="cf-privacy">Read the <a href="privacy.html">Privacy Policy</a>.</p>
-          </div>
-        </form>
-
-        <p class="cf-status" id="cf-status" role="status" aria-live="polite" hidden></p>
+      <figure class="concept-print pf  pf-main" data-zone-stop="3" style="left:1840px; top:1500px; width:720px; --rot:-0.8deg">
+        <img src="assets/scistudy-front-1100.webp" width="1100" height="619" loading="lazy" decoding="async" alt="The SciStudy front door: Make room for what you learn.">
+        <figcaption class="hand">SciStudy &middot; the front door</figcaption>
+      </figure>
+      <figure class="concept-print pf " data-zone-stop="3" style="left:2540px; top:1540px; width:230px; --rot:2.6deg">
+        <img src="assets/scistudy-phone-question.webp" width="390" height="844" loading="lazy" decoding="async" alt="A SciStudy practice question on a phone.">
+        <figcaption class="hand">A study session</figcaption>
+      </figure>
+      <section class="card index-card pf pf-sci" data-zone-stop="3" style="left:3889px; top:2069px; zoom:0.72; --rot:-1.2deg" aria-label="SciStudy">
+        <p class="typed card-head">SCISTUDY &middot; EDTECH</p>
+        <p class="typed">Built with Jake Whitley. SciStudy uses the science of how people study to teach students how to actually learn.</p>
+        <p class="typed">It turns class notes into practice questions and tracks what sticks before each exam.</p>
+        <p class="typed">The vision: science based studying as the standard for every student.</p>
       </section>
-
-      <section class="postcard postcard-back contact-postcard" data-zone-stop="6" style="left:310px; top:1000px; --rot:-0.6deg" aria-label="Contact">
-        <h2 class="hand pc-head">Have something you want built?</h2>
-        <p class="hand pc-msg">Reach out for design and consulting availability.</p>
-        <img class="pc-stamp" src="assets/paper/stamp-1.webp" alt="" width="320" height="344" decoding="async">
-        <p class="circled-wrap pc-addr">
-
-          <svg class="circle-ink" viewBox="0 0 340 90" aria-hidden="true">
-            <path d="M28 52 Q18 14 172 11 Q330 9 322 46 Q316 82 166 84 Q26 87 21 50 Q19 30 44 20" fill="none" stroke="#b8301f" stroke-width="3.4" stroke-opacity="0.92" stroke-linecap="round"/>
-            <path d="M34 58 Q30 20 176 16 Q326 14 318 49" fill="none" stroke="#a8281a" stroke-width="4.6" stroke-opacity="0.7" stroke-linecap="round"/>
-          </svg>
-          <a class="hand email-link" href="mailto:caden@whittworkstudios.com">caden@whittworkstudios.com</a>
-        </p>
-        <p class="hand pc-msg-small">&copy; 2026 WhittWorks Studios &middot; Birmingham, Alabama</p>
-      </section>
-
-      <aside class="sticky doodle paper-4" style="left:1560px; top:210px; --rot:1.2deg" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="ink">
-          <path style="--sw:4.3" d="M35 32 Q100 26 166 31 L170 120 Q100 127 33 122 Z"/>
-          <path style="--sw:3.3" d="M52 46 Q100 42 150 46 L153 104 Q100 110 50 106 Z"/>
-          <path style="--sw:2.5" d="M62 62 q10 -4 20 0 t20 0 t20 0 t18 0"/>
-          <path style="--sw:2.3" d="M62 76 q10 -4 20 0 t20 0 t20 0"/>
-          <path style="--sw:2.7" d="M62 90 q10 -4 20 0 t20 0"/>
-          <path style="--sw:3.1" d="M85 124 L82 140 L121 140 L117 124"/>
-          <path style="--sw:4.0" d="M55 148 L150 144 L159 172 L47 176 Z"/>
-          <path class="tick" style="--sw:2.4" d="M65 156 l75 -3 M62 164 l80 -3"/>
-        </svg>
-      </aside>
-
-      <aside class="sticky doodle paper-6 c-green" style="left:2140px; top:1010px; --rot:-2.5deg" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="ink">
-          <path style="--sw:4.4" d="M38 24 L36 166 L178 164"/>
-          <path class="tick" style="--sw:2.9" d="M31 33 L36 22 L42 32 M168 158 L179 164 L168 171"/>
-          <path style="--sw:3.6" d="M52 44 Q97 96 162 150"/>
-          <path style="--sw:3.2" d="M52 152 Q102 100 162 46"/>
-          <path class="tick" style="--sw:2.4" d="M107 99 L36 99" stroke-dasharray="7 7"/>
-          <path class="tick" style="--sw:2.3" d="M107 99 L107 165" stroke-dasharray="7 7"/>
-          <circle cx="107" cy="99" r="4" fill="rgba(26, 24, 20, 0.9)" stroke="none"/>
-          <text x="166" y="42" class="ink-label">S</text>
-          <text x="166" y="162" class="ink-label">D</text>
-          <text x="20" y="32" class="ink-label">P</text>
-          <text x="172" y="186" class="ink-label">Q</text>
-        </svg>
-      </aside>
-
-      <aside class="sticky doodle paper-2 flip" style="left:2020px; top:160px; --rot:-1deg" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="ink">
-          <path class="ray" d="M55.9 115.5 Q46 122.2 37.7 131.3 Q47 123.7 58.3 118.8 Z"/>
-          <path class="ray" d="M45 83.7 Q31.5 83.7 18 86 Q31.5 85.7 45 88.3 Z"/>
-          <path class="ray" d="M55.9 54.7 Q43.6 49.9 32.9 42.4 Q42.8 51.1 53.5 58.4 Z"/>
-          <path class="ray" d="M77.3 39.2 Q71.6 28.6 64.3 18.9 Q70.2 29.4 73.9 41 Z"/>
-          <path class="ray" d="M104.2 35.1 Q102.3 20 102.8 5 Q100.6 20 99.4 34.9 Z"/>
-          <path class="ray" d="M127.6 41.9 Q130.8 31.6 136.5 22.8 Q129.8 31.1 124.4 40.1 Z"/>
-          <path class="ray" d="M147 59.3 Q158.9 52 169.5 42.5 Q157.9 50.4 144.6 55.5 Z"/>
-          <path class="ray" d="M155 89.1 Q167 86.9 179 87.4 Q167 85.5 155 84.9 Z"/>
-          <path class="ray" d="M142.9 117.2 Q152 123.4 162.2 127.9 Q152.9 122.1 145 114.1 Z"/>
-          <path style="--sw:4.4" d="M87 132 C79 123 63 111 60 92 C56 68 74 46 99 45 C125 44 145 66 141 91 C138 111 122 122 115 131"/>
-          <path style="--sw:3.5" d="M86 130 C86 133 85 136 84 139"/>
-          <path style="--sw:3.5" d="M115 131 C116 134 117 137 118 140"/>
-          <path style="--sw:3.4" d="M84 140 q17 -5 34 1"/>
-          <path style="--sw:3.1" d="M84 140 L87 169"/>
-          <path style="--sw:3.1" d="M118 141 L115 169"/>
-          <path class="tick" style="--sw:3" d="M85 149 q16 6 32 -1"/>
-          <path class="tick" style="--sw:2.9" d="M86 158 q15 -5 30 1"/>
-          <path class="tick" style="--sw:2.8" d="M87 166 q14 6 28 -1"/>
-          <path style="--sw:3.3" d="M87 169 q13 11 28 -2"/>
-          <path style="--sw:2.7" d="M96 175 q5 4 9 -1"/>
-          <path style="--sw:2.5" d="M93 107 L100 88 L107 107"/>
-          <path style="--sw:2.3" d="M93 107 c-5 3 -11 0 -8 -5 c2 -3 7 -1 8 5"/>
-          <path style="--sw:2.3" d="M107 107 c5 3 11 0 8 -5 c-2 -3 -7 -1 -8 5"/>
-          <path class="tick" style="--sw:2.4" d="M94 108 q-2 7 -2 13"/>
-          <path class="tick" style="--sw:2.4" d="M106 108 q2 7 3 13"/>
-        </svg>
-      </aside>
+      <figure class="concept-print pf " data-zone-stop="3" style="left:2830px; top:1840px; width:420px; --rot:2.2deg">
+        <img src="assets/scistudy-memory-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="The SciStudy memory screen, showing what a student remembers before each exam.">
+        <figcaption class="hand">What you remember, by exam</figcaption>
+      </figure>
 
     </div>
   </div>
@@ -782,6 +692,6 @@
 <button class="board-exit" type="button" aria-controls="corkboard">
   <span aria-hidden="true">&larr;</span> back to the site
 </button>
-<script src="js/peek.js?v=7"></script><script src="js/board.js?v=74"></script><script src="js/hand.js?v=8"></script><script src="js/menu.js?v=1" defer></script><script src="js/validate.js?v=3" defer></script><script src="js/form.js?v=3" defer></script><script src="js/consent.js?v=4" defer></script><script src="js/welcome.js?v=4" defer></script><script src="js/analytics.js?v=2" defer></script>
+<script src="js/peek.js?v=8"></script><script src="js/board.js?v=77"></script><script src="js/hand.js?v=8"></script><script src="js/menu.js?v=1" defer></script><script src="js/stamp.js?v=2" defer></script><script src="js/validate.js?v=3" defer></script><script src="js/form.js?v=3" defer></script><script src="js/consent.js?v=4" defer></script><script src="js/welcome.js?v=5" defer></script><script src="js/cover.js?v=1" defer></script><script src="js/analytics.js?v=2" defer></script>
 </body>
 </html>

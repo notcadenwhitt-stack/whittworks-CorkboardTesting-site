@@ -1,5 +1,5 @@
 # robots.txt — whittworkstudios.com
-# WhittWorks Studios. One page, one board, nothing private on it.
+# WhittWorks Studios. Nothing private on it.
 
 # ---------------------------------------------------------------------------
 # Search crawlers: everything is open.
@@ -7,8 +7,8 @@
 User-agent: *
 Allow: /
 
-# The Sitemap: line at the end lists the four public pages (the home page
-# plus privacy, terms and accessibility since 2026-10-28).
+# The Sitemap: line at the end lists the seven public pages: home, portfolio,
+# start a project, tools, privacy, terms and accessibility.
 
 # ---------------------------------------------------------------------------
 # AI / MODEL-TRAINING CRAWLERS — currently ALLOWED. Read before changing.

@@ -168,3 +168,19 @@
 }
 
 .card, .sticky, .polaroid, .postcard { scroll-margin-top: 5.5rem; }
+
+.board-cover, .board-cta-btn { display: none; }
+.concept-print {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  transform: none;
+  width: 100%;
+  max-width: 30rem;
+  scroll-margin-top: 5.5rem;
+}
+.plans-card .plan-row { flex-wrap: wrap; gap: 0 1em; }
+
+.deskbar-kicker { white-space: nowrap; letter-spacing: 0.1em; }
+
+.work-pointer { position: static; display: inline-block; width: auto; transform: none; margin: 0.5rem 0 1rem; }

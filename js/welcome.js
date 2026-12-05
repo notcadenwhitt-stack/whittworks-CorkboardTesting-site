@@ -86,9 +86,4 @@
 
   backdrop.addEventListener("click", function () { close(); });
 
-  if (boardShowing() && !seenAlready()) {
-
-    markSeen();
-    open(null);
-  }
 })();
