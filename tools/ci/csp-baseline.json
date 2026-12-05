@@ -76,7 +76,7 @@
     ],
     "script-src": [
       "'self'",
-      "'sha256-SpZBQdve0DnIN53bkA1GNiEDxtul8wv2DTjFEF1Nx7U='"
+      "'sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY='"
     ],
     "font-src": [
       "'self'"
@@ -148,6 +148,115 @@
     ],
     "connect-src": [
       "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'self'",
+      "https://formspree.io"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "work.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "start.html": {
+    "default-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ]
+  },
+  "tools.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "book.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "https://formspree.io"
+    ],
+    "frame-src": [
+      "https://cal.com",
+      "https://app.cal.com"
     ],
     "base-uri": [
       "'self'"

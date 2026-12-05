@@ -183,17 +183,9 @@ async function main() {
         await load(width, choice);
         await sleep(8000);
         check(`${width} ${choice || "no consent"}: zero PostHog requests`, requests.length === 0);
-        if (width === 1440 && !choice) {
-          const focus = await s.eval(`
-            document.querySelector('.welcome-close').click();
-            window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * (6 / 7));
-            return new Promise(function (resolve) { setTimeout(function () {
-              document.getElementById('board-form').requestSubmit();
-              resolve(document.activeElement.id);
-            }, 500); });
-          `);
-          check("board empty submit focuses Name", focus === "cf-name", focus);
-        }
+        /* The contact form left the home page on 2026-12-05 (it lives on
+           book.html#message now), so the old empty-submit focus check on the
+           board form is gone with it. */
       }
     }
     await load(1440, null);
