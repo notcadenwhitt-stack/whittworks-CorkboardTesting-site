@@ -1117,3 +1117,11 @@ Later the same night:
 - privacy.html: new "Booking A Call" section naming Cal.com (what it collects, link to cal.com/privacy); overview sentence updated.
 - Checked inside a normal site (example.com method) with the real calendar: phone 390x844, the page does not scroll, event details and month fit in the frame, times come below. Laptop 1147x643, after picking a time Cal's details form (name, email, notes, Confirm) fits the 548px frame with nothing cut off. No test booking was submitted.
 - Full open-items list (44 items) sent to Caden in the thread at 1:15 PM CT.
+
+## Dec 5 2026, ~1:45 PM CT: cleanup after Caden's "I'll leave it up to you"
+- Removed the phone "real board" sticky note button from the home footer (Caden's yes). js/peek.js already copes with it being absent; its CSS in style.css is now unused and harmless.
+- Home footer: added a "Client login" link to portal.whittworkstudios.com.
+- Phone footer links: the five links wrapped with a stray dot at the end of a line; under 600px they now sit on a two-column grid with no dots.
+- Help panel sketch on the board: reviewed and kept (reads as a generic board drawing).
+- editorial.css?v=49. Staging build passes; links and CSP checks pass in the cloud copy.
+- Not pushed, not released.

@@ -1865,3 +1865,11 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
 .book-alt { margin-top: 0; }
 .process-link { display: block; width: fit-content; padding: 0.7rem 0; font-weight: 600; color: var(--ink); border-bottom: 0; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.25em; }
 .process-link:hover { color: var(--brand); }
+
+/* --- Footer links on a phone: five links no longer fit one line, and a
+   wrapped line used to end on a stray separator dot. Below 600px the dots
+   go and the links sit on an even two-column grid instead. */
+@media (max-width: 600px) {
+  .footer-links { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 2rem; }
+  .footer-links span[aria-hidden="true"] { display: none; }
+}
