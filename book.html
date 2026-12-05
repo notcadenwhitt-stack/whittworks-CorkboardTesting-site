@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a call - WhittWorks Studios</title>
-<meta name="description" content="Pick a time for a free 30 minute call with Caden at WhittWorks Studios about your website.">
+<meta name="description" content="Pick a time for a free 30 minute call with Caden at WhittWorks Studios about your website, or send a message about your project.">
 <meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="website">
@@ -17,10 +17,12 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- The calendar is Cal.com's own booking page in an iframe (frame-src), so
-     this site never handles the booking itself. No form and no connection of
-     its own. The Cal.com link lives only in this file. -->
+     this site never handles the booking itself. The same page carries the
+     project form (js/form.js posts it to Formspree), shown in place of the
+     calendar when the address ends in #message. The Cal.com link lives only
+     in this file. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; frame-src https://cal.com https://app.cal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src https://formspree.io; frame-src https://cal.com https://app.cal.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
 
 <link rel="canonical" href="https://whittworkstudios.com/book.html">
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
@@ -36,10 +38,12 @@
      for a visitor with scripting off. -->
 <script src="js/reveal.js?v=1"></script>
 <link rel="stylesheet" href="css/style.css?v=131">
-<link rel="stylesheet" href="css/editorial.css?v=49">
+<link rel="stylesheet" href="css/editorial.css?v=50">
 <script src="js/stamp.js?v=2" defer></script>
 
 
+<script src="js/validate.js?v=3" defer></script>
+<script src="js/form.js?v=3" defer></script>
 </head>
 <body class="book-body">
 
@@ -47,24 +51,74 @@
 
   <header class="book-side">
     <p class="meta"><a class="book-home" href="index.html">&larr; WhittWorks Studios</a></p>
-    <div class="book-copy">
+    <div class="book-copy book-when-call">
       <h1 class="book-title">Book a call</h1>
       <p class="book-intro">Tell me what your website needs to do. You leave with a clear next step and a price by email within two business days.</p>
       <ul class="book-facts">
         <li><strong>30 min</strong><span>Short and focused</span></li>
         <li><strong>Free</strong><span>No obligation</span></li>
-        <li><strong>Video</strong><span>Link in your invite</span></li>
+        <li><strong>Phone</strong><span>Details in your invite</span></li>
       </ul>
+      <p class="book-swap">Rather write it out? <a href="#message">Send a message</a></p>
+    </div>
+    <div class="book-copy book-when-message">
+      <p class="book-title" role="heading" aria-level="2">Send a message</p>
+      <p class="book-intro">Tell me about your business and what the site needs to do. I reply by email within one business day.</p>
+      <p class="book-swap">Rather talk it through? <a href="#call">Pick a time</a></p>
     </div>
     <p class="meta book-foot"><a href="mailto:caden@whittworkstudios.com" aria-label="Or email caden@whittworkstudios.com">caden@whittworkstudios.com</a></p>
   </header>
 
-  <main id="main" class="book-main" aria-label="Pick a time">
-    <!-- The Cal.com link (username/event) lives only in the two places below. -->
-    <div class="book-shell">
+  <main id="main" class="book-main" aria-label="Book a call or send a message">
+    <div class="book-shell book-when-call" id="call">
       <iframe class="book-frame" title="Booking calendar for a free 30 minute call" src="https://cal.com/whittworksstudios/intro-call?embed=true&amp;layout=month_view&amp;theme=light" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-    <p class="book-fallback">Calendar not loading? <a href="https://cal.com/whittworksstudios/intro-call" target="_blank" rel="noopener">Open it on Cal.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    <p class="book-fallback book-when-call">Calendar not loading? <a href="https://cal.com/whittworksstudios/intro-call" rel="noopener">Open it on Cal.com</a></p>
+    <div class="book-shell book-form book-when-message" id="message">
+      <form class="cf ecf" id="editorial-form" action="https://formspree.io/f/xyegnvzd" method="POST" data-cf data-status="ecf-status">
+        <div class="ecf-grid">
+          <div class="cf-field">
+            <label class="ecf-label cf-required" for="ecf-name">Name</label>
+            <input class="ecf-input" type="text" id="ecf-name" name="name" autocomplete="name" maxlength="120" required>
+            <p class="cf-error" id="ecf-name-error" hidden></p>
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label cf-required" for="ecf-email">Email</label>
+            <input class="ecf-input" type="email" id="ecf-email" name="email" autocomplete="email" maxlength="254" required>
+            <p class="cf-error" id="ecf-email-error" hidden></p>
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label" for="ecf-phone">Phone</label>
+            <input class="ecf-input" type="tel" id="ecf-phone" name="phone" autocomplete="tel" maxlength="40"
+                   aria-describedby="ecf-consent-note">
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label" for="ecf-heard">How Did You Find Me?</label>
+            <input class="ecf-input" type="text" id="ecf-heard" name="heard-from" maxlength="200">
+          </div>
+        </div>
+
+        <p class="ecf-note" id="ecf-consent-note">Optional. By giving your phone number, you agree that WhittWorks Studios may call or text you about this inquiry. Message and data rates may apply. Your number is never sold or used for marketing.</p>
+
+        <div class="cf-field ecf-wide">
+          <label class="ecf-label cf-required" for="ecf-project">Project Description</label>
+          <textarea class="ecf-input ecf-textarea" id="ecf-project" name="project" minlength="20" maxlength="5000" required></textarea>
+          <p class="cf-error" id="ecf-project-error" hidden></p>
+        </div>
+
+        <div class="cf-hp" aria-hidden="true">
+          <input type="text" id="ecf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="ecf-actions">
+          <button class="cf-submit stamp" type="submit">Send</button>
+          <p class="ecf-note">Read the <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </form>
+      <p class="cf-status ecf-status" id="ecf-status" role="status" aria-live="polite" hidden></p>
+
+      <p class="cf-status ecf-status" id="ecf-status" role="status" aria-live="polite" hidden></p>
+    </div>
   </main>
 
 </div>

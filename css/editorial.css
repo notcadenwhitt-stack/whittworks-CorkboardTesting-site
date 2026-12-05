@@ -1873,3 +1873,30 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   .footer-links { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 2rem; }
   .footer-links span[aria-hidden="true"] { display: none; }
 }
+
+/* --- book.html carries both ways in: the calendar, and the project form
+   shown in its place when the address ends in #message. Pure CSS (:target),
+   so the swap needs no script and the back button undoes it. */
+.book-page:not(:has(#message:target)) .book-when-message { display: none; }
+.book-page:has(#message:target) .book-when-call { display: none; }
+.book-swap { margin: 1.5rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+.book-swap a { display: inline-block; padding: 0.7rem 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.25em; }
+.book-swap a:hover { color: var(--brand); }
+.book-form { background: #fff; display: flex; flex-direction: column; padding: clamp(1.1rem, 2.6vh, 1.75rem) clamp(1.1rem, 2.5vw, 2rem); box-sizing: border-box; overflow-y: auto; }
+.book-form .ecf { max-width: none; margin: 0; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.book-form .ecf-wide { flex: 1 0 auto; display: flex; flex-direction: column; }
+.book-form .ecf-textarea { flex: 1 1 5rem; min-height: 5rem; resize: none; }
+.book-form .ecf-status:not(:empty) { margin: auto 0; text-align: center; font-size: 1.125rem; }
+@media (max-width: 1089px) {
+  .book-swap { grid-column: 1 / -1; margin: 0.25rem 0 0; }
+}
+@media (max-width: 900px) {
+  .book-swap { margin: 0.1rem 0 0; }
+  .book-swap a { padding: 0.75rem 0; }
+  /* The optional "how did you find me" line is the one field a phone can
+     lose so the whole form still fits the screen without scrolling. */
+  .book-form .cf-field:has(#ecf-heard) { display: none; }
+  .book-form .ecf-grid { gap: 0.75rem; }
+}
+/* Home page close: two quiet links instead of a second pill button. */
+.contact-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2.25rem; }

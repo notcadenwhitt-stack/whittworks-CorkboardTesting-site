@@ -1125,3 +1125,12 @@ Later the same night:
 - Help panel sketch on the board: reviewed and kept (reads as a generic board drawing).
 - editorial.css?v=49. Staging build passes; links and CSP checks pass in the cloud copy.
 - Not pushed, not released.
+
+## Dec 5 2026, ~1:50 PM CT: Book a call leads, form and calendar on one page (UNCOMMITTED, awaiting Caden's look)
+Caden: the pill button is overused; advertise Book a call first; combine it with Start a project.
+- book.html now carries both: the Cal.com calendar by default, and the project form in its place when the address ends in #message (pure CSS :target, links "Send a message" / "Pick a time" in the side column). Still one screen, no page scroll. CSP on book.html now allows Formspree (connect-src, form-action); js/validate.js + js/form.js load there. On phones the optional "How did you find me" field is hidden so the form fits.
+- start.html is now a tiny redirect to book.html#message (noindex, out of the sitemap, still in build.py PAGES so old links work).
+- Pill button: one per page. Home hero = "Book a call"; "See the work in motion" and the home closing links ("Book a call", "Send a message") are plain arrow links. work.html pill = Book a call; tools.html pill "Add this to my site" goes to book.html. Home menu "Contact" is now "Book a call". Board button and "yours next?" slot go to book.html (the slot caption still reads "Start a project", left so the board snapshot stays valid).
+- editorial.css?v=50. Cloud copy: csp-baseline.json updated for book.html and start.html; links and CSP checks pass.
+
+- ~2:20 PM CT: Caden switched the Cal.com intro call from Cal Video to a phone call; book.html fact now reads "Phone / Details in your invite". Cal shows his number on the card (organizer phone option); flagged to him.
