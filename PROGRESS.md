@@ -1071,3 +1071,49 @@ Later the same night:
 - Small links (Back to the site, footer Home, footer links, email, Privacy Policy beside Send) are now 44px tall tap targets. Phone nav text raised from 11px to 12px; still fits at 320px wide. editorial.css?v=40.
 - HANDOFF.md has a new "READ THIS FIRST" section at the top describing the site as it is now.
 - Still open: Help panel sketch (draws the old board layout), cdp.mjs checks, Tools "own bookings" wording (Caden's call), commit, push, release.
+
+## 2026-12-05 ~1:00 PM CT: book.html in the current look (uncommitted, NOT linked yet)
+
+- Caden: "yes say I use it, and make it so I can use it." Fixes so far committed as 8ff2711 (not pushed).
+- New book.html: Cal.com calendar in an iframe where start.html has its form, "What we will cover" beside it. Rebuilt from the old booking-pages branch (PR #4) in the current fonts and layout. Added to build.py PAGES. editorial.css?v=41.
+- The Cal.com link in book.html is still the placeholder cal.com/whittworks/intro-call. The page is NOT linked from any menu and NOT in the sitemap until Caden's real Cal.com link is in. Then: swap the link (two places in book.html), add "Book a call" links, add to sitemap.
+
+## 2026-12-05 ~12:45 PM CT: booking page is live-wired (uncommitted)
+
+- Caden's Cal.com link: https://cal.com/whittworksstudios/intro-call (checked: loads, 30 minute Intro Call, Mon to Fri slots). It is in book.html (iframe and fallback link).
+- Links to book.html: home Process step 1 ("Book a call"), tools.html ("Try it: book a call with me"), start.html ("Rather talk first?"). Added to sitemap.xml. editorial.css?v=42.
+- Not committed, pushed or released.
+
+## 2026-12-05 ~12:50 PM CT: book.html rebuilt as ONE screen (uncommitted)
+
+- Caden rejected the first book.html: "it needs to be one page non scrollable." Rule for this page: the page itself never scrolls.
+- Now: 100dvh grid. Laptop = words in a narrow side column (title, one line, three things we cover, email), calendar fills the rest. Phone = back link, title, one line, then the calendar takes the remaining height (the three points and email are hidden there). No site footer on this page.
+- Checked with a stand-in calendar at 1238x690 (his laptop window), 1440x900, 390x844 and 375x667: page scroll height equals the window in all four. The real Cal.com embed could not be loaded from the cloud, so Caden's own test is the check on how the calendar fits its frame. editorial.css?v=43.
+
+## 2026-12-05 ~12:55 PM CT: book.html cleaned up, calendar framed (uncommitted)
+
+- Caden: page "much better"; the numbered three-point list "isnt my favorite"; likes the calendar, "properly frame it".
+- Left column: numbered list removed. Now title, two-sentence intro, three quiet facts (30 min / Free / Video), centred against the calendar; email at the bottom.
+- Calendar: from his screenshot, Cal.com centres a ~423px card plus its logo line inside whatever height it gets, on a grey ground. The frame (.book-shell) is now ~504px tall (the size of that block), centred, rounded, one thin border and a soft shadow, so the grey bands above and below are gone. editorial.css?v=45.
+- Phone layout with the real embed is still unseen.
+
+## 2026-12-05 ~1:00 PM CT: book.html frame sized against the REAL Cal.com embed (uncommitted)
+
+- Caden: "now its scrolling again" and "why do you never check what things look like on an actual browser".
+- HOW TO CHECK THE REAL EMBED (do this from now on): the Claude desktop browser pane can reach cal.com. Open the embed URL there, then with the JS tool replace the page body with a div of the frame's size holding an iframe to the same URL (same origin, so the inner document can be measured). A stand-in calendar in headless Chrome is not a check.
+- Measured: Cal switches to its tall phone layout (about 1,430px, scrolls inside the frame) when the frame is under 768px wide. That was the scroll: on Caden's ~1147px window the frame was about 735px. Desktop card is 456px tall up to ~900px wide and ~490px from ~1000px, max 960 to 1040 wide, centred with 14px of grey above and below.
+- Fix: calendar column is promised 800px (words column clamps 15 to 22rem); under 1090px wide the words go on top. Shell is 458px tall (491px when 920px+ wide), max 960 wide, and the iframe is 28px taller and pulled up 14px so the card sits flush. Verified in the real frame at 788, 800, 814, 868, 976, 1016, 1496 wide: inner document does not scroll. The list of times scrolls inside Cal's own card; that is Cal's design. editorial.css?v=47.
+- Phone (358x640 frame, real embed): event details and the month fit; the times come below after a date is picked, scrolled inside the frame.
+
+## 2026-12-05 ~1:10 PM CT: book.html card scroll fixed, CORRECTION to the entry above (uncommitted)
+
+- Caden: the card itself still scrolled. Cause: my "real" check above embedded Cal.com from a cal.com page (same origin). Embedded from ANOTHER site, as ours does, Cal renders differently: it adds an 80px Cal.com line under the card, so its document was about 536px in a 484px frame.
+- CORRECT METHOD: in the Claude desktop browser pane open https://example.com (any page that is not cal.com and has no content policy), replace its head and body with the book page's own CSS and markup using the JS tool, set the viewport with resize_window, then screenshot and wheel-scroll over the card. The inner document cannot be read (cross origin); judge by screenshots before and after scrolling.
+- Measured that way: frame needs 548px (card 456) at 788 to 900 wide and 582px (card 490) at 960 wide. Shell is 542 / 576 with the frame pulled up 6px. Verified no movement on wheel-scroll at 1147x643 (Caden's window) and 1440x900. The Cal.com line stays visible under the card. editorial.css?v=48.
+
+## 2026-12-05 ~1:25 PM CT: booking follow-ups (uncommitted)
+
+- Caden on the booking page: "much cleaner. I love it."
+- privacy.html: new "Booking A Call" section naming Cal.com (what it collects, link to cal.com/privacy); overview sentence updated.
+- Checked inside a normal site (example.com method) with the real calendar: phone 390x844, the page does not scroll, event details and month fit in the frame, times come below. Laptop 1147x643, after picking a time Cal's details form (name, email, notes, Confirm) fits the 548px frame with nothing cut off. No test booking was submitted.
+- Full open-items list (44 items) sent to Caden in the thread at 1:15 PM CT.
