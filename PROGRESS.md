@@ -1054,3 +1054,20 @@ Later the same night:
 - New assets: levelup-phone-feed.webp, levelup-recap-800.webp, concept-wings-phone.webp, scistudy-front-1100.webp, scistudy-phone-question.webp, scistudy-memory-800.webp (SciStudy shots come from troylet-app/docs, test account only).
 - tools/verify/cdp.mjs snapshot: sets sessionStorage ww-board-open so it renders the board, not the clean home page (the home switch had silently broken it), and shows recording posters. Snapshot rebuilt in the cloud (v10) and the manifest re-hashed here. The other cdp.mjs checks still open the clean home page and need the same fix before they mean anything.
 - Staging build passes here; link and CSP checks pass in the cloud. Nothing committed, nothing released.
+
+## 2026-12-05 ~12:35 PM CT: Saturday plan, first pass (uncommitted, on top of e8165ec)
+
+- Privacy, Accessibility and the board Help panel now describe the site as it is (clean home, cork board as the laptop Portfolio). Storage section lists the values actually written: ww-board-open, ww-reveal-at, ww-analytics, plus the two analytics IDs. Dates set to 5 December 2026.
+- SciStudy added to work.html (still image, between Level Up and the wing concept) and to the home Portfolio section, which is now three even columns on laptops: Client work, Product work, Concept work. New asset assets/scistudy-front-900.webp.
+- work.html: a flipped case now gives the wide column to the picture (it was getting the narrow one).
+- start.html: "What happens next" (three steps) sits beside the form on laptops and under it on phones, so the right two-thirds of the screen is no longer empty.
+- About: text is centred against the portrait on laptops; stray closing tag removed.
+- sitemap.xml dates and robots.txt comment updated. editorial.css?v=39.
+- Not done yet: 44px tap targets, nav text size, the Help panel sketch (still draws the old board layout), tools/verify/cdp.mjs checks, HANDOFF.md, Tools "I use it for my own bookings" wording (Caden's decision).
+- Staging build passes. Nothing committed, pushed or released.
+
+## 2026-12-05 ~12:50 PM CT: tap targets, nav size, handoff notes (uncommitted)
+
+- Small links (Back to the site, footer Home, footer links, email, Privacy Policy beside Send) are now 44px tall tap targets. Phone nav text raised from 11px to 12px; still fits at 320px wide. editorial.css?v=40.
+- HANDOFF.md has a new "READ THIS FIRST" section at the top describing the site as it is now.
+- Still open: Help panel sketch (draws the old board layout), cdp.mjs checks, Tools "own bookings" wording (Caden's call), commit, push, release.

@@ -868,8 +868,10 @@ html:not(.js) .footer-cookie-item { display: none; }
   gap: clamp(1.25rem, 4vw, 3.5rem);
   align-items: center;
 }
+.case-flip { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .case-flip .case-clip { order: 2; }
 .case-clip { margin: 0; }
+.case-clip img { display: block; width: 100%; height: auto; }
 .case-clip video {
   display: block;
   width: 100%;
@@ -1296,7 +1298,7 @@ html:not(.js) .footer-cookie-item { display: none; }
   .contact-head { font-size: clamp(2.6rem, 4.2vw, 3.6rem); }
   .plans-lead { max-width: 26em; }
 
-  .work-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: start; }
+  .work-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
   .work-col + .work-col { margin-top: 0; }
   .work-col .concepts-lead { line-height: 1.5; min-height: 3em; margin-bottom: 0; }
   .work-col .plate figcaption { min-height: 3.6em; }
@@ -1736,6 +1738,47 @@ html:not(.js) .footer-cookie-item { display: none; }
 
 /* Six links on a phone: tighten the tracking so the row still fits. */
 @media (max-width: 480px) {
-  .hero-top .hero-nav a { font-size: 0.6875rem; letter-spacing: 0.06em; }
+  .hero-top .hero-nav a { font-size: 0.75rem; letter-spacing: 0.03em; }
   .hero-top .hero-nav ul { gap: 0.3rem; }
 }
+
+/* --- start.html: the form with "what happens next" beside it -------- */
+.start-next { margin-top: var(--s5); }
+.start-next-title {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0 0 var(--s3);
+}
+.start-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.start-steps li { border-top: 1px solid var(--ink); padding-top: var(--s2); }
+.start-steps p { font-size: 0.95rem; max-width: 34ch; margin: 0.3rem 0 0; }
+@media (min-width: 901px) {
+  .start-band {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    gap: var(--s6);
+    align-items: start;
+  }
+  .start-next { margin-top: 0; max-width: 24rem; justify-self: end; width: 100%; }
+  .about-grid { align-items: center; }
+}
+@media (max-width: 900px) {
+  .case-flip { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- 44px tap targets on the small links (WCAG 2.5.8 asks 24, we hold 44) */
+.privacy-head .meta a,
+.site-footer .meta a,
+.site-footer .footer-cookie,
+.contact-address a,
+.ecf-note a {
+  display: inline-block;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.privacy-head .meta:last-child { margin-bottom: -0.9rem; }

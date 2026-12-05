@@ -9,6 +9,18 @@ Branch **`corkboard-realism`**, tip **`fdbaefe`**, working tree clean.
 
 ---
 
+## 2026-12-05: READ THIS FIRST. The site changed shape.
+
+Everything below this section describes the older board-first site and is kept for its reasoning. What is true now:
+
+- The clean site (`.editorial`) is HOME on every screen. Pages: index.html, work.html (Portfolio), start.html (Start a project, the only form), tools.html (booking suite walkthrough), privacy, terms, accessibility.
+- The cork board (`.corkboard`) is the laptop PORTFOLIO only. Links to work.html open it in place on screens wider than 900px (`#board`, sessionStorage `ww-board-open`). Stops: 1 Level Up, 2 wing shop concept, 3 SciStudy, 4 Tools card and the open spot. Phones get work.html.
+- State: commit e8165ec on `board-edits` holds the board-as-portfolio work (not pushed). Later fixes sit uncommitted on top; PROGRESS.md has the running log. Nothing after the third release is live.
+- Rules from Caden: never commit, push or release without his go. No emojis. No Alpha EDU publicly. Payments are parked, so no payment or invoice claims. The six template samples are never shown.
+- After copying files in from elsewhere, re-hash assets/board-snapshot.json before building (the build refuses a stale snapshot). `python3 tools/release/make_snapshot.py` rebuilds the picture itself and must be run when anything pinned to the board changes.
+- Known broken: every tools/verify/cdp.mjs check except `snapshot` still assumes the board is the laptop home page.
+- Audit and plan: Claude Doc "WhittWorks site and portal audit, Dec 5".
+
 ## Session intent
 
 The owner asked for a fresh-eyes scan for problems, expecting the cork board's
