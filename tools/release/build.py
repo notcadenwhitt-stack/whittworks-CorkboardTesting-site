@@ -31,7 +31,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGES = ["index.html", "404.html", "privacy.html", "terms.html", "accessibility.html"]
+PAGES = ["index.html", "404.html", "privacy.html", "terms.html", "accessibility.html", "work.html", "start.html", "tools.html"]
 EXTRA = ["robots.txt", "sitemap.xml", "CNAME"]
 DIRS = ["css", "js", "assets"]
 

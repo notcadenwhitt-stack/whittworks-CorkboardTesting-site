@@ -210,6 +210,40 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Abril Fatface letters the editorial's WHITTWORKS wordmark from 2026-12-05
+   (the owner's pick). One weight, 13KB, @fontsource/abril-fatface latin. */
+@font-face {
+  font-family: "Abril Fatface";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/abril-fatface-latin.woff2") format("woff2");
+}
+
+/* Bricolage Grotesque sets the editorial's text, labels and buttons from
+   2026-12-05 (the owner's pairing with Abril Fatface). One variable file,
+   200..800, @fontsource-variable/bricolage-grotesque latin. Source Serif 4
+   held this job for a few hours on 2026-12-04 and its file is still in
+   assets/fonts/ unused; delete it when convenient. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+/* Fraunces sets the editorial's section headers from 2026-12-05 (the owner
+   picked it over bold Bricolage and over Abril at header size). Variable
+   in weight and optical size, @fontsource-variable/fraunces latin. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
+}
+
 :root {
   /* Sentinel, read by js/board.js before it does anything. Its only job is to
      exist. If this stylesheet 404s the property is empty, board.js returns
@@ -405,7 +439,7 @@ a { color: inherit; }
      and sits at right:66, so its left edge is 135 from the right. 148 leaves a
      13px gap. If the word on that tab ever changes, re-measure rather than
      assume this number still clears it. */
-  right: 148px;
+  right: 326px;
   transform: rotate(-0.5deg);
   /* Back to a plain square: the owner asked for the icon alone, no word. The
      label was only ever a response to the control seeming invisible, and the
@@ -1538,7 +1572,7 @@ html.warming .board .strings { filter: none; }
 
 .about-card { width: 720px; }
 
-.quote-card { width: 700px; min-height: 420px; }
+.quote-card { width: 700px; min-height: 0; }
 .attr { margin-top: 32px; }
 
 /* The testimonial stop frames BOTH pairs now, which rests the camera at a
@@ -1546,7 +1580,7 @@ html.warming .board .strings { filter: none; }
    to keep the same on-screen reading size; line-height stays 32px so the
    strikes still sit on the cards' ruled lines. Scoped to .quote-card: the
    about and title cards kept their zoom. */
-.quote-card .typed { font-size: 24px; }
+.quote-card .typed { font-size: 27px; }
 .quote-card .typed.small.attr { font-size: 19px; line-height: 28px; }
 
 /* Annie's placeholder card: name and title typed, then the ruled lines
@@ -1655,13 +1689,13 @@ html.warming .board .strings { filter: none; }
 }
 
 .sticky-title {
-  font-size: 34px;
+  font-size: 40px;
   line-height: 1.05;
   font-weight: 700;
 }
 .sticky-note {
-  margin-top: 14px;
-  font-size: 26px;
+  margin-top: 16px;
+  font-size: 31px;
   line-height: 1.15;
   font-weight: 400;
 }
@@ -1827,8 +1861,11 @@ html.warming .board .strings { filter: none; }
    photographs are progressive JPEGs on top of that, so they start resolving
    over these well before they finish arriving. */
 .caden-polaroid .pol-photo {
-  object-position: 50% 10%;
-  background: url("data:image/webp;base64,UklGRmIBAABXRUJQVlA4IFYBAAAQBwCdASobACgAPrFQnUsnJKKhqqoA4BYJQBkPpAhwVxNHhZAnZOyrH+vTNOUZP+oqrO1H/I72wk8hbE8XA2gDAAD++LpufyhasPGUdpPwDTCHwCGd4OSv7UVcIaNfL5BZZmI11HGYoSME1d3dPdtLabKjcMi7IMuyc81PFTL6ihTjmX+h6NmvnHJJ2AJjRDOoGlByAir1GNAaAHRW+pf1klvSJYW32icZSwIEqJYsS4h8lG6sfSXy0v8UJAlldCO28r2TLtJniOIgqDmg3XwaF09zRP068mftDgfKAdGNmhuVvXLVNOUHyOTxqdRLZ3+H53TS1p1SlGqPXKFd7R/Nrrde74FbGwEjxr7izsNBL2GnfgfF2YX/AAu4/2f6ojsnufuS7cdoLIJIgi1cy+DXpcT3rIX2xeF1Yo49ec7vVh2t/y/x8Syd71v9WhKSxU9JW0eAAAA=") 50% 10% / cover no-repeat #b0b2b3;
+  /* 2026-12-04: the photo is now the head-and-shoulders crop
+     (assets/caden-portrait.webp), so it fills the window with no white
+     bars and needs only a flat colour while it loads. */
+  object-position: 50% 12%;
+  background: #b0b2b3;
 }
 /* Annie's film is a placeholder (inline SVG, see index.html). The blank
    emulsion needs MORE physical character than a real print, not less: a
@@ -2033,7 +2070,7 @@ html.warming .board .strings { filter: none; }
   /* clear of the printed GOLD MEDAL owl device in the card's bottom-left */
   left: 46%;
   bottom: 4.5%;
-  font-size: 16.5px;
+  font-size: 20px;
   color: #2b2015;
   opacity: 0.78;
 }
@@ -2821,6 +2858,29 @@ html.js .board-peek:active .peek-note { transform: rotate(-4deg) scale(0.97); }
   }
 }
 
+/* On a laptop the board is the Portfolio, opened from the clean site, so it
+   needs the same way back. */
+@media (min-width: 901px) {
+  html.js.board-open .board-exit {
+    position: fixed;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: block;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    cursor: pointer;
+    font-family: "Bricolage Grotesque", var(--display);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: #ffffff;
+    background: #0b1b33;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .peek-note { transition: none; }
 }
@@ -2839,3 +2899,246 @@ html.js .board-peek:active .peek-note { transform: rotate(-4deg) scale(0.97); }
    email) must still look like a link on hover, not like the zone around it,
    or the cursor lies about what the click is about to do. */
 [data-zone-stop] a[href] { cursor: pointer; }
+
+
+/* ==================================================================
+   2026-12-04 AUDIT PASS: the cover, the Start a project button, the
+   compact title strip, the care plans card and the concept prints
+   ==================================================================
+   Everything below was added in one pass after the site audit. It lives
+   at the end so each rule can be read against the audit item it answers. */
+
+/* A way to start a project from every framing. Sits between the back
+   arrow and Help in the same row of hardware; data-stop="6" is all the
+   wiring it needs (js/board.js drives every [data-stop]). */
+.board-cta-btn {
+  position: fixed;
+  top: 14px;
+  right: 156px;
+  z-index: 51;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transform: rotate(-0.3deg);
+}
+.board-cta-btn:hover { background: var(--brand-deep); }
+.board-cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (min-width: 901px) {
+  /* Zoomed in, the full title strip sat on top of whatever was under it
+     (the postcard's heading, the first service note). It shrinks to the
+     mark in the corner. The name is clipped, not display:none, so the
+     board keeps its <h1> for assistive tech and for the innerText count. */
+  html.board-zoomed .deskbar {
+    left: 14px;
+    transform: rotate(-0.4deg);
+    padding: 0.45rem 0.6rem;
+  }
+  html.board-zoomed .deskbar-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Under about 1180px the centred strip and the button row meet. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .deskbar { left: 14px; transform: rotate(-0.4deg); }
+}
+
+/* THE COVER: the readable opening view. Plain chrome, like the title strip
+   and the Help sheet, not another piece of photographed paper. */
+.board-cover {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%);
+  width: min(660px, calc(100vw - 48px));
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  padding: 34px 40px 26px;
+  background: var(--chrome);
+  border-top: 5px solid var(--brand);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.45);
+  font-family: var(--display);
+  color: var(--brand-ink);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+}
+.board-cover.is-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.97);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.cover-kicker {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+}
+.cover-head {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+}
+.cover-sub {
+  margin: 16px 0 0;
+  max-width: 34em;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 24px 0 0;
+}
+.cover-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--brand-deep);
+  background: var(--chrome);
+  color: var(--brand-deep);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cover-btn:hover { background: #eef3fb; }
+.cover-btn-main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cover-btn-main:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.cover-btn-quiet { border-color: transparent; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; }
+.cover-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.cover-hint {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: #4a5670;
+}
+.cover-cookies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(11, 27, 51, 0.18);
+  font-size: 14px;
+}
+.cover-cookies[hidden] { display: none; }
+.cover-cookies p { margin: 0; }
+.cover-cookies a { color: var(--brand-deep); }
+.cover-cookie-actions { display: flex; gap: 8px; }
+.cover-cookies .welcome-consent-btn { font-size: 13px; padding: 7px 12px; }
+@media (max-height: 640px) {
+  .board-cover { padding: 22px 32px 18px; }
+  .cover-sub { font-size: 17px; margin-top: 10px; }
+  .cover-actions { margin-top: 16px; }
+  .cover-hint { margin-top: 12px; }
+}
+
+/* CARE PLANS: an index card under the About-to-Services string, part of the
+   Services stop. Three plans, each a name-and-price row and one line of
+   what it covers, every line on a ruled line (32px). */
+.plans-card { width: 720px; min-height: 0; padding-bottom: 22px; }
+.plans-card .typed { font-size: 23px; }
+.plans-card .typed + .typed { margin-top: 0; }
+.plans-card .plan-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 32px;
+  color: #1c160d;
+}
+.plans-card .plan-what { font-size: 20px; color: #3d382e; }
+
+/* CONCEPT PRINT: one print beside the Level Up postcard (a second piece
+   is planned next to it). Plain photo
+   paper with a hand-written label; each says "Concept" because it is
+   not a launched client site. */
+.concept-print {
+  position: absolute;
+  z-index: 3;
+  width: 392px;
+  margin: 0;
+  padding: 10px 10px 6px;
+  background: #f7f5ee;
+  box-shadow:
+    0 0 4px rgba(25, 12, 4, 0.42),
+    3px 7px 12px rgba(25, 12, 4, 0.3),
+    8px 20px 30px rgba(25, 12, 4, 0.22);
+  transform: rotate(var(--rot, 0deg));
+  cursor: pointer;
+}
+.concept-print img { display: block; width: 100%; height: auto; }
+.concept-print figcaption {
+  padding-top: 3px;
+  font-size: 23px;
+  line-height: 1.2;
+  text-align: center;
+  color: #232019;
+}
+
+/* A hand-written pointer from the portfolio corner to work.html, where the
+   same pieces play as screen recordings. A plain link: it has no
+   data-zone-stop, so the board's click handler leaves it alone. */
+.work-pointer {
+  position: absolute;
+  z-index: 4;
+  width: 250px;
+  font-size: 40px;
+  line-height: 1.05;
+  color: #1b2f57;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transform: rotate(var(--rot, 0deg));
+}
+.work-pointer:hover { color: #004aad; }
+
+
+/* ==================================================================
+   THE PORTFOLIO BOARD (2026-12-05)
+   The board is the laptop Portfolio: project clusters of pinned prints.
+   ================================================================== */
+.board .pf img, .board .pf video { display: block; width: 100%; height: auto; }
+.board .pf figcaption { font-size: 30px; }
+.board .pf-main figcaption { font-size: 34px; }
+.board .index-card.pf a { color: #004aad; text-decoration: underline; text-underline-offset: 4px; }
+.board .sticky.pf-note { --sz: 270px; }
+.board .pf-open-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 3px dashed #b9b3a2;
+  background: #efece2;
+  color: #5a5549;
+  text-decoration: none;
+}
+.board .pf-open-slot .hand { font-size: 60px; }
+.board .pf-open-slot:hover, .board .pf-open-slot:focus-visible { border-color: #004aad; color: #004aad; }

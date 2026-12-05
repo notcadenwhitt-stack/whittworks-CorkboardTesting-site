@@ -317,10 +317,10 @@ const CHECKS = {
     await motion(s, "no-preference");
     await s.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await s.send("Page.addScriptToEvaluateOnNewDocument", { source:
-      'try{localStorage.setItem("ww-welcome-seen","1");localStorage.setItem("ww-analytics","denied")}catch(e){}' });
+      'try{localStorage.setItem("ww-welcome-seen","1");localStorage.setItem("ww-analytics","denied");sessionStorage.setItem("ww-board-open","1")}catch(e){}' });
     await goto(s, base + "/index.html");
     await s.eval(`const st = document.createElement("style");
-      st.textContent = ".deskbar,.board-nav,.board-help-btn,.board-back-btn,.board-menu-btn,.board-menu,.welcome-panel,.welcome-backdrop{display:none!important}.viewport::after{display:none!important}";
+      st.textContent = ".deskbar,.board-nav,.board-help-btn,.board-back-btn,.board-menu-btn,.board-menu,.welcome-panel,.welcome-backdrop,.board-cover,.board-cta-btn{display:none!important}.viewport::after{display:none!important}";
       document.head.appendChild(st); return 1`);
     for (let i = 0; i < 100; i++) {
       const ok = await s.eval(`const h = document.documentElement.classList, b = document.getElementById("board").classList;
@@ -329,6 +329,9 @@ const CHECKS = {
       if (ok) break;
       await sleep(200);
     }
+    /* The portfolio recordings show their poster in the snapshot, not
+       whatever frame each tile happened to catch mid-loop. */
+    await s.eval(`document.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.removeAttribute("data-src"); v.load(); }); return 1`);
     const { writeFile, mkdir } = await import("node:fs/promises");
     await mkdir(outDir, { recursive: true });
     const S = 1;

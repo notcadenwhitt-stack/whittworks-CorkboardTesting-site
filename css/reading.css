@@ -374,3 +374,23 @@
 /* The menu's scrollIntoView lands a card under the fixed title strip unless
    the card leaves room for it. */
 .card, .sticky, .polaroid, .postcard { scroll-margin-top: 5.5rem; }
+
+
+/* 2026-12-04 audit pass. The cover and the Start a project button belong to
+   the wide board; the column has the contact papers a scroll away. The new
+   papers join the column like every other one. */
+.board-cover, .board-cta-btn { display: none; }
+.concept-print {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  transform: none;
+  width: 100%;
+  max-width: 30rem;
+  scroll-margin-top: 5.5rem;
+}
+.plans-card .plan-row { flex-wrap: wrap; gap: 0 1em; }
+/* "Est. 2026" used to wrap to a second line under the strip's name. */
+.deskbar-kicker { white-space: nowrap; letter-spacing: 0.1em; }
+
+.work-pointer { position: static; display: inline-block; width: auto; transform: none; margin: 0.5rem 0 1rem; }

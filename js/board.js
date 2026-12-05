@@ -191,81 +191,35 @@
      Contact therefore stays closer than its neighbours on purpose.
 
      Restore point for the previous framings: tag known-good-zoom-20260819. */
+  /* PORTFOLIO BOARD (2026-12-05). The board is the laptop Portfolio now:
+     one stop per project cluster instead of one per site section. Each stop
+     frames its cluster's measured paper extent with a margin. The previous
+     site-section framings live in git history. */
   var STOPS = [
     { x: 1800, y: 1200, w: 3860, h: 2620 },  /* 0 whole board */
-    { x: 1704, y: 1104, w: 1040, h: 808 },   /* 1 circular sticker, centred on the cork */
-    /* 2-5 tightened 2026-10-28 on the owner's ask ("zoom in a little more so
-       that the words are readable"). They had been widened to rest at 0.75
-       for raster cost, but the zoom's smoothness turned out to hinge on
-       FLY_MS and settle timing (PROGRESS.md), so they now frame each zone's
-       measured paper extent (getBoundingClientRect, rotation included) with a
-       margin and room under the title strip.
-       1.0 at 1440x900 for 2, 4 and 5; 0.87 for 3, whose four stickies stack
-       too tall for more. (Briefly 0.9: a live-board flight's first frame
-       restyled the board at the scale it was leaving, so zoom out roughened
-       as stops came closer. Click flights now fly a snapshot and never
-       restyle the board at take-off; see THE SNAPSHOT FLIGHT.) */
-    { x: 896,  y: 554,  w: 1440, h: 900 },   /* 2 about + polaroid: papers 356-1436 x 287-880 */
-    { x: 2816, y: 723,  w: 1260, h: 1035 },  /* 3 services, four stickies: 2394-3237 x 320-1195 */
-    { x: 2920, y: 1647, w: 1440, h: 900 },   /* 4 portfolio postcard + pink sticky: 2511-3329 x 1386-1928 */
-    { x: 1708, y: 1661, w: 1440, h: 900 },   /* 5 reviews, Chad's row: 1109-2306 x 1442-1940 */
-    /* 6 contact: Phase 7 retuned this to frame the new form sheet AND the
-       postcard together, not the postcard alone. Their combined extent is
-       NOT the two papers' nominal left/top/width/height added up: both
-       carry a small --rot, and getBoundingClientRect() on the live page
-       (tools/verify/phase7-check.mjs) is what actually measured it, at
-       roughly x 118-1032 y 997-1980. Centered on that with a little margin
-       (about 30px a side) gives the numbers below. Scale at 1440x900 comes
-       out to min(1440/980, 900/1050) = ~0.857, so 15 screen px needs
-       ~17.5 board px of font-size to clear; every field label, input, and
-       the consent notice in .contact-form (css/style.css) is 19px, and the
-       acceptance pass measures the actual computed value in the browser
-       rather than trusting this arithmetic. */
-    { x: 575,  y: 1489, w: 980,  h: 1050 },  /* 6 contact: form sheet + postcard */
-    { x: 1800, y: 1200, w: 3860, h: 2620 }   /* 7 pull back out */
+    { x: 1310, y: 750,  w: 2330, h: 1160 },  /* 1 Level Up: 220-2400 x 320-1330 */
+    { x: 985,  y: 1770, w: 1660, h: 800 },   /* 2 wing shop concept: 220-1740 x 1410-2010 */
+    { x: 2585, y: 1810, w: 1640, h: 820 },   /* 3 SciStudy: 1830-3340 x 1410-2090 */
+    { x: 2890, y: 760,  w: 900,  h: 1080 },  /* 4 tools card + the open spot: 2550-3230 x 340-1290 */
+    { x: 1800, y: 1200, w: 3860, h: 2620 }   /* 5 pull back out */
   ];
 
   /* Pins: board-space points. Strings run pin to pin with a little sag. */
   /* pins land where a hand put them, not dead center */
   var PINS = [
-    /* 0 sticker. CENTRED on the sticker's vertical axis, not carried over from
-       the old notecard's hand-placed pin. Since 2026-10-28 the sticker spans
-       x1404-2004, centred on the CORK's centre (1704); a pin off its axis reads
-       as skewed on a circle in a way it never did on a rectangle. y819 puts it
-       just inside the top edge (804), where a pin would bite.
-
-       Every string on the board originates here, so this pin and the sticker
-       have to move together or all four strings strand on bare cork. */
-    { x: 1704, y: 819 },
-    { x: 741,  y: 304 },  /* 1 about, lifted 190 with the card */
-    { x: 1236, y: 446 },  /* 2 caden polaroid, lifted 190 with it */
-    { x: 2547, y: 335 },  /* 3 services s1 */
-    { x: 2934, y: 1418 }, /* 4 work postcard, down 100 with it (2026-10-28 rebalance) */
-    { x: 1977, y: 1523 }, /* 5 quote card (reviews row 1, right) */
-    { x: 1309, y: 1466 }, /* 6 chad polaroid, moved left with it */
-    { x: 694,  y: 1544 }, /* 7 contact */
-    /* The two stray pins that used to sit here, at (3092, 2078) and (442, 268),
-       are gone. They were deliberate realism, leftovers from whatever hung on
-       the board before, and they read fine while the papers were arranged
-       around them. Lifting the About group 190 put one of them directly above
-       that card with nothing under it, and the owner read it, fairly, as a
-       mistake rather than as character. The .hole elements still carry that
-       idea without looking like a pin holding nothing.
-
-       DELETING A PIN RENUMBERS EVERY PIN AFTER IT, and STRINGS indexes into
-       this array. The form sheet's pin moved from 10 to 8 and the string that
-       reaches it moved with it. */
-    /* 10 form sheet. Deliberately at the sheet's TOP-RIGHT corner, not its
-       top-left. The string that reaches it comes down from the sticker at
-       (1783, 815), so a pin on this side lets the line arrive over open cork
-       and stop at the corner. A pin on the left corner would have dragged that
-       same line diagonally across the fields the visitor has to read. */
-    /* 8 contact postcard. It was the FORM's pin until the two swapped places
-       in the contact zone; the postcard moved up into this spot and the form
-       went below, so this pin now sits on the postcard and pin 7 sits on the
-       form. Both still land on paper, which is what matters, but the label
-       was stale and misleading. */
-    { x: 952,  y: 1024 }
+    { x: 590, y: 294 },  /* 0 Level Up card */
+    { x: 1510, y: 322 },  /* 1 Level Up recording */
+    { x: 2215, y: 370 },  /* 2 Level Up phone */
+    { x: 690, y: 770 },  /* 3 Level Up recap */
+    { x: 2820, y: 312 },  /* 4 tools card */
+    { x: 2900, y: 762 },  /* 5 open spot */
+    { x: 490, y: 1512 }, /* 6 wing card */
+    { x: 1150, y: 1502 }, /* 7 wing recording */
+    { x: 1615, y: 1540 }, /* 8 wing phone */
+    { x: 2200, y: 1512 }, /* 9 SciStudy front door */
+    { x: 2655, y: 1550 }, /* 10 SciStudy phone */
+    { x: 3060, y: 1502 }, /* 11 SciStudy card */
+    { x: 3040, y: 1852 }  /* 12 SciStudy memory */
   ];
 
   /* empty holes from whatever hung here before */
@@ -286,20 +240,8 @@
      an input someone has to fill is just in the way. The postcard keeps its
      pin unstrung, like the two stray pins already on the board. */
   var STRINGS = [
-    /* [0, 1], the sticker to the About card, is deliberately absent. The
-       founder polaroid sits squarely between those two pins, so ANY line
-       between them crosses it: measured, that one ran from (1445, 670) to
-       (1064, 472), straight over the photograph's face. There is no routing
-       that avoids it, because a string here is a straight run between two
-       fixed points and the photo is in the middle of it. The About corner
-       keeps its own [1, 2], which clips only the polaroid's top edge above
-       the picture. Do not "restore the missing string". */
-    [0, 3], [0, 4], [0, 8],
-    [4, 5], [5, 6], [1, 2],
-    /* About across to the services cluster. Runs high, above the founder
-       polaroid rather than over it, which is why this pairing works where the
-       sticker-to-About line did not. */
-    [1, 3]
+    /* One short run per cluster, card to its main print, over open cork. */
+    [0, 1], [6, 7], [9, 11]
   ];
 
   /* Build string paths + pin elements once. */
@@ -794,11 +736,10 @@
      is handled separately below by going to the top of the document, which is
      what "the whole board" means once the board is a column. */
   var STOP_TARGET = {
-    2: ".about-card",
-    3: ".service-sticky",
-    4: ".work-postcard",
-    5: ".quote-card",
-    6: ".contact-postcard"
+    1: ".pf-levelup",
+    2: ".pf-wings",
+    3: ".pf-sci",
+    4: ".pf-tools"
   };
 
   /* ==================================================================
@@ -1294,4 +1235,37 @@
      is already at stop 0 the first time it is painted, faded or not. */
   measure();
   update();
+
+  /* ==================================================================
+     PORTFOLIO RECORDINGS (2026-12-05)
+     The looping screen recordings only load and play while the board is
+     actually on screen. On the clean site (and on phones, where the board
+     never shows) they stay unloaded: preload="none" and no src until here.
+     Reduced motion gets the poster and native controls instead of a loop. */
+  (function () {
+    var clips = document.querySelectorAll(".pf-clip");
+    if (!clips.length) return;
+    var corkboard = document.getElementById("corkboard");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function shown() {
+      return !!corkboard && getComputedStyle(corkboard).display !== "none";
+    }
+    function sync() {
+      var on = shown() && !document.hidden;
+      clips.forEach(function (v) {
+        if (still) { v.controls = true; if (on && !v.src) v.src = v.getAttribute("data-src"); return; }
+        if (on) {
+          if (!v.src) v.src = v.getAttribute("data-src");
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("resize", sync);
+    sync();
+  })();
 })();

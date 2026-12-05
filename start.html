@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project - WhittWorks Studios</title>
+<meta name="description" content="Tell WhittWorks Studios about your business and the website you need. One person designs, builds and looks after it, in Birmingham, Alabama.">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WhittWorks Studios">
+<meta property="og:title" content="Start a project - WhittWorks Studios">
+<meta property="og:description" content="Tell WhittWorks Studios about your business and the website you need. One person designs, builds and looks after it, in Birmingham, Alabama.">
+<meta property="og:url" content="https://whittworkstudios.com/start.html">
+<meta property="og:image" content="https://whittworkstudios.com/assets/og-thumbnail.jpg">
+<meta property="og:image:alt" content="WhittWorks Studios logo.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- The home page's policy without its inline-script hash and without
+     analytics: this page posts the contact form to Formspree (js/form.js)
+     and runs nothing inline. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
+
+<link rel="canonical" href="https://whittworkstudios.com/start.html">
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- css/style.css is where every @font-face on this site lives (Anton and
+     Inter included, the two the editorial design needs), and css/editorial.css
+     is the design itself, scoped entirely under .editorial so it cannot
+     collide with the board's own rules. This page never loads js/board.js,
+     js/hand.js, or any board markup: there is no camera here and nothing to
+     drive one, so it is plain, typeset HTML the same way the home page is
+     for a visitor with scripting off. -->
+<script src="js/reveal.js?v=1"></script>
+<link rel="stylesheet" href="css/style.css?v=131">
+<link rel="stylesheet" href="css/editorial.css?v=38">
+<script src="js/validate.js?v=3" defer></script>
+<script src="js/form.js?v=3" defer></script>
+<script src="js/stamp.js?v=2" defer></script>
+
+
+</head>
+<body>
+
+<div class="editorial">
+
+  <header class="privacy-head work-head">
+    <p class="meta">WhittWorks Studios</p>
+    <h1>Start a project</h1>
+    <p class="work-intro">Tell me about your business and what the site needs to do. I reply within one business day.</p>
+    <p class="meta"><a href="index.html">&larr; Back to the site</a></p>
+  </header>
+
+  <main id="main">
+
+    <section class="band band-contact" aria-label="Project form">
+      <form class="cf ecf" id="editorial-form" action="https://formspree.io/f/xyegnvzd" method="POST" data-cf data-status="ecf-status">
+        <div class="ecf-grid">
+          <div class="cf-field">
+            <label class="ecf-label cf-required" for="ecf-name">Name</label>
+            <input class="ecf-input" type="text" id="ecf-name" name="name" autocomplete="name" maxlength="120" required>
+            <p class="cf-error" id="ecf-name-error" hidden></p>
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label cf-required" for="ecf-email">Email</label>
+            <input class="ecf-input" type="email" id="ecf-email" name="email" autocomplete="email" maxlength="254" required>
+            <p class="cf-error" id="ecf-email-error" hidden></p>
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label" for="ecf-phone">Phone</label>
+            <input class="ecf-input" type="tel" id="ecf-phone" name="phone" autocomplete="tel" maxlength="40"
+                   aria-describedby="ecf-consent-note">
+          </div>
+          <div class="cf-field">
+            <label class="ecf-label" for="ecf-heard">How Did You Find Me?</label>
+            <input class="ecf-input" type="text" id="ecf-heard" name="heard-from" maxlength="200">
+          </div>
+        </div>
+
+        <p class="ecf-note" id="ecf-consent-note">Optional. By giving your phone number, you agree that WhittWorks Studios may call or text you about this inquiry. Message and data rates may apply. Your number is never sold or used for marketing.</p>
+
+        <div class="cf-field ecf-wide">
+          <label class="ecf-label cf-required" for="ecf-project">Project Description</label>
+          <textarea class="ecf-input ecf-textarea" id="ecf-project" name="project" minlength="20" maxlength="5000" required></textarea>
+          <p class="cf-error" id="ecf-project-error" hidden></p>
+        </div>
+
+        <div class="cf-hp" aria-hidden="true">
+          <input type="text" id="ecf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="ecf-actions">
+          <button class="cf-submit stamp" type="submit">Send</button>
+          <p class="ecf-note">Read the <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </form>
+      <p class="cf-status ecf-status" id="ecf-status" role="status" aria-live="polite" hidden></p>
+
+      <p class="meta contact-address">Or email <a href="mailto:caden@whittworkstudios.com">caden@whittworkstudios.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-meta">
+      <p class="meta">&copy; 2026 WhittWorks Studios</p>
+      <p class="meta meta-end"><a href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

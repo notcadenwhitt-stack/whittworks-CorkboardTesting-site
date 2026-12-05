@@ -162,12 +162,10 @@
      way there was for js/menu.js's capture-phase listener on document. */
   backdrop.addEventListener("click", function () { close(); });
 
-  if (boardShowing() && !seenAlready()) {
-    /* Marked the instant the panel is decided to be shown, not on close --
-       a visitor who never explicitly dismisses it (closes the tab, clicks
-       a link, whatever) has still been shown it once, which is all the
-       brief asks for. */
-    markSeen();
-    open(null);
-  }
+  /* 2026-12-04: the panel no longer opens by itself on a first visit. A
+     site that opens on its own instruction sheet loses people, so the first
+     view is now the cover (js/cover.js), which carries the two lines of
+     how-to that matter and the cookie question. This sheet is the Help
+     button's, on request only. seenAlready()/markSeen() stay for the day
+     someone wants a first-visit behaviour back. */
 })();

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio - WhittWorks Studios</title>
+<meta name="description" content="Websites designed and built by WhittWorks Studios in Birmingham, Alabama, shown in motion: the Level Up Conference site and a pickup ordering concept.">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WhittWorks Studios">
+<meta property="og:title" content="Portfolio - WhittWorks Studios">
+<meta property="og:description" content="Websites designed and built by WhittWorks Studios in Birmingham, Alabama, shown in motion: the Level Up Conference site and a pickup ordering concept.">
+<meta property="og:url" content="https://whittworkstudios.com/work.html">
+<meta property="og:image" content="https://whittworkstudios.com/assets/og-thumbnail.jpg">
+<meta property="og:image:alt" content="WhittWorks Studios logo.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- The legal pages' policy with one change: script-src 'self', because
+     js/work.js starts each clip as it scrolls into view. No inline script,
+     no connect-src. The clips are same-origin, so default-src 'self' covers
+     them. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+
+<link rel="canonical" href="https://whittworkstudios.com/work.html">
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- css/style.css is where every @font-face on this site lives (Anton and
+     Inter included, the two the editorial design needs), and css/editorial.css
+     is the design itself, scoped entirely under .editorial so it cannot
+     collide with the board's own rules. This page never loads js/board.js,
+     js/hand.js, or any board markup: there is no camera here and nothing to
+     drive one, so it is plain, typeset HTML the same way the home page is
+     for a visitor with scripting off. -->
+<script src="js/reveal.js?v=1"></script>
+<link rel="stylesheet" href="css/style.css?v=131">
+<link rel="stylesheet" href="css/editorial.css?v=38">
+<script src="js/work.js?v=1" defer></script>
+<script src="js/stamp.js?v=2" defer></script>
+
+
+</head>
+<body>
+
+<div class="editorial">
+
+  <header class="privacy-head work-head">
+    <p class="meta">WhittWorks Studios</p>
+    <h1>Portfolio</h1>
+    <p class="work-intro">Sites I designed and built, shown the way visitors see them.</p>
+    <p class="meta"><a href="index.html">&larr; Back to the site</a></p>
+  </header>
+
+  <main id="main">
+
+    <article class="band case" aria-labelledby="case-levelup">
+      <figure class="case-clip">
+        <div class="plate-frame">
+          <video class="clip" muted loop playsinline preload="none" width="720" height="450"
+                 poster="assets/levelup-site-900.webp" data-src="assets/levelup-loop.mp4"
+                 aria-label="Screen recording of the Level Up Conference home page: event video plays behind the headline Real Men. Real Faith. Next Level."></video>
+        </div>
+        <button class="clip-toggle" type="button" hidden>Pause</button>
+      </figure>
+      <div class="case-text">
+        <p class="meta case-kind">Client site &middot; Live</p>
+        <h2 class="case-title" id="case-levelup">Level Up Conference</h2>
+        <p>A men's conference with events in Knoxville, Tennessee and the Shoals, Alabama. I designed, built and launched the site, and I keep it running.</p>
+        <ul class="case-list">
+          <li>Event video playing behind the headline</li>
+          <li>Events, leaders, schedule and questions on one page</li>
+          <li>A register button that stays in reach</li>
+        </ul>
+        <p><a class="case-link" href="https://levelup-men.com" target="_blank" rel="noopener">Visit levelup-men.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </article>
+
+    <article class="band case case-flip" aria-labelledby="case-wings">
+      <figure class="case-clip">
+        <div class="plate-frame">
+          <video class="clip" muted loop playsinline preload="none" width="720" height="450"
+                 poster="assets/concept-wings-hero-900.webp" data-src="assets/concept-wings-loop.mp4"
+                 aria-label="Screen recording of a concept home page for a wing shop: the page swipes through six flavors, each with its own color and photo."></video>
+        </div>
+        <button class="clip-toggle" type="button" hidden>Pause</button>
+      </figure>
+      <div class="case-text">
+        <p class="meta case-kind">Concept &middot; Not a launched client site</p>
+        <h2 class="case-title" id="case-wings">Pickup ordering for a wing shop</h2>
+        <p>A design concept for a local wing and taco shop that wants customers to order ahead and pick up at the counter.</p>
+        <ul class="case-list">
+          <li>A swipeable flavor menu as the first screen</li>
+          <li>Sauces sorted by heat</li>
+          <li>Build an order, pick a time, pay at pickup</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="band case-cta" aria-labelledby="cta-title">
+      <h2 class="case-title" id="cta-title">Want yours here?</h2>
+      <p>Tell me about your business and what the site needs to do.</p>
+      <p><a class="stamp" href="start.html">Start a project</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-meta">
+      <p class="meta">&copy; 2026 WhittWorks Studios</p>
+      <p class="meta meta-end"><a href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

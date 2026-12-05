@@ -942,3 +942,115 @@ deleting the file).
 
 Worst frame in/out by profile: GPU unthrottled 18.5/18.5, GPU 4x 18.4/18.7,
 GPU 6x 18.4/64.7, software raster 33.4/33.3. All were 100-150ms before.
+
+## 2026-12-04 audit fix pass (NOT released, NOT committed)
+
+Fixes from the Dec 4 site audit, made by Claude at Caden's request. The files
+are in the working tree only. Nothing is committed or pushed; a production
+release waits for Caden's explicit go.
+
+- Board: a first-view cover (`#board-cover`, `js/cover.js`) replaces the
+  auto-opening welcome panel (Help still opens it). A fixed "Start a project"
+  button flies to stop 6. The title strip compacts once zoomed in.
+- New care plans card at stop 3 (Bare Bones $49, Essentials $149, Priorities
+  $299) and one "Concept" print at stop 4 (wing shop ordering concept, name
+  and logo removed; the spot beside it is held for a later client piece). STOPS[3] and STOPS[4] were re-framed; PINS gained index 9
+  and STRINGS `[0, 3]` became `[9, 3]`.
+- Editorial: hero statement and button, Plans band, How it works, concept
+  plates, phone testimonial layout, 44px tap targets, a shorter cookie bar.
+- Copy, title, description and JSON-LD now say what is sold and where.
+- `tools/verify/cdp.mjs snapshot` hides the cover and CTA button; the snapshot
+  is encoded at quality 50 (was 65) and was regenerated.
+- Portfolio rule from Caden: Level Up plus the wing shop concept only. No
+  template samples and no Alpha EDU.
+
+Before releasing: this folder is one commit behind origin/board-edits (the CI
+commit bf7b97c). `git pull` first; none of the files above are touched by that
+commit. Then set `tools/ci/tripwires.json` lengths to board 2208, editorial
+3188, reading 1779, noJsWide 2957, noJsNarrow 2956 and update the tripwire
+paragraph in HANDOFF.md to match (measured on a built copy on 2026-12-04, CSP
+hash unchanged, `site_checks.py` links and csp both ok).
+
+Later the same night:
+- Level Up image replaced with a shot of the site as launched Dec 3
+  (`assets/levelup-site-900.webp`). `assets/levelup-card-900.webp` and
+  `assets/concept-wings-sauces-900.webp` are no longer referenced; delete both,
+  then re-run `python3 tools/release/make_snapshot.py` (the hash covers every
+  image in assets/).
+- Body font: Source Serif 4 replaces Inter in the editorial (`--body` in
+  css/editorial.css, face in css/style.css, file in assets/fonts/). Headings
+  stay League Spartan. Awaiting Caden's final say on the font.
+- `assets/board-snapshot.json` was re-hashed in this folder after the files
+  were copied in, because the copy route re-wraps .webp files (same pixels,
+  different bytes).
+
+- New page `work.html` (Portfolio): one case study per project with a looping
+  screen recording (`assets/levelup-loop.mp4`, `assets/concept-wings-loop.mp4`),
+  started by `js/work.js` when the case scrolls into view; posters without JS,
+  no autoplay under reduced motion, a Pause button per clip. Its CSP is the
+  legal pages' with `script-src 'self'`. Added to PAGES in
+  tools/release/build.py and to sitemap.xml. The cover's "See the work", a
+  hand-written pointer at stop 4 and a button in the editorial Portfolio band
+  link to it. After `git pull`, add a `work.html` entry to
+  `tools/ci/csp-baseline.json` (copy privacy.html's, with script-src 'self'
+  and form-action 'none'). Planned next pieces, pending Caden: SciStudy, the
+  booking tools and client portal (demo data only), Alpha EDU when permitted.
+- 2026-12-05, Caden's type choices (editorial only): WHITTWORKS wordmark in
+  Abril Fatface (assets/fonts/abril-fatface-latin.woff2), section headers at
+  League Spartan 300 and a step larger, prices and buttons kept heavy. The
+  board's title strip still uses League Spartan.
+
+### 2026-12-05 type change (NOT released, NOT committed)
+- Caden picked Abril Fatface + Bricolage Grotesque. Abril: the WHITTWORKS title and section headers (sentence case). Bricolage Grotesque: body text, labels, buttons.
+- Title size trimmed: `clamp(1.9rem, 10.2vw, 10.2rem)` in css/editorial.css.
+- New: assets/fonts/bricolage-grotesque-latin.woff2 + OFL license. Source Serif 4 font file is now unused (could not delete from here).
+- Versions: style.css?v=130, editorial.css?v=18, reading.css?v=18, board-snapshot.webp?v=9. Snapshot regenerated; json re-hashed on this Mac.
+- Open: title casing (all caps vs "WhittWorks"), board title strip still League Spartan.
+- Later Dec 5 (Caden): name is mixed case "WhittWorks" in Abril (markup: `.wm-line.wm-name`), Abril on the name ONLY; section headers are Bricolage Grotesque 700. Logo lockup: mark beside the name, as tall as the two lines; STUDIOS spread to the name's width. Spacing scale `--s1..--s6` (8/16/24/40/64/104px) on `.editorial`, applied to hero and band edges on phones so far. editorial.css?v=19.
+- Dec 5, later still (Caden's picks): section headers = Fraunces 800 (assets/fonts/fraunces-latin.woff2), near-black, blue kept as accent (step numbers, card tops, links, buttons). Main button `.stamp` = near-black pill with the arrow in a white disc on the LEFT; hover turns it blue. New js/stamp.js: on click the button sinks, the disc slides right, the button snaps up big (Caden: "like a Switch controller clicking in"), then an eased "waterfall" scroll to the target section; skipped under reduced motion. Loaded on index.html and work.html. style.css?v=131, editorial.css?v=20.
+- Dec 5, multi-page direction (Caden): Start a project is its own page, start.html (form posts to the same Formspree inbox; added to build.py PAGES and sitemap.xml). Hero and portfolio "Start a project" buttons go there. Page-to-page animation in css/editorial.css uses cross-document view transitions: default is a curtain drop; arriving through the main button gives the two-layer disc (blue disc, then the page inside it), driven by js/reveal.js in <head> reading the disc position js/stamp.js stores in sessionStorage. Firefox just loads the page. Button arrow is now a drawn SVG (thicker). editorial.css?v=21, stamp.js?v=2. STILL OPEN: home page still has its old contact section; Booking page not built (purpose unknown); board (laptop) untouched; tools/ci csp-baseline needs a start.html entry when the CI commit is pulled (connect-src and form-action formspree).
+- Dec 5: phone/tablet home page no longer carries the contact form; its Contact band ends on one Start a project button to start.html (nav "Contact" goes there too). The board keeps its own form. tools/ci tripwire text lengths will need re-measuring.
+- Dec 5 PLAN APPROVED BY CADEN: clean (editorial) site becomes home on EVERY screen; the cork board becomes the laptop Portfolio (scroll moves the camera project to project, recordings autoplay); phones keep work.html. SciStudy real screens OK and Jake may be named. Tools (booking suite) get their own page with an animated walkthrough (form -> ticked -> onto calendar -> job complete -> review text -> stars; money beat wording undecided, payments are parked).
+  Stage 1 started: `@media (min-width: 901px)` laptop layout in css/editorial.css (1200px column, two-part hero with a pinned Level Up print `.hero-pin` linking to work.html, client and concept work side by side `.work-pair`). The board is STILL the laptop home; the switch-over is the next step. editorial.css?v=22.
+- Dec 5: tools.html added (Tools page): booking suite walkthrough as a live looping animation (js/tools.js steps `.tool-stage[data-step]` 1-4; styles at the end of css/editorial.css). In build.py PAGES and sitemap.xml. Not linked from the home page nav yet. Hero pin note now reads "See my work" (Caden rejected "on the board" wording). editorial.css?v=23. tools/ci csp-baseline also needs a tools.html entry (same as work.html).
+- Dec 5: hero work frame on laptops is straight, no pin, no tilt, no handwriting (Caden: pinned looked weird). editorial.css?v=24.
+- Dec 5 1 AM: booking walkthrough screens redesigned one by one (Caden: perfect each still first, transitions between them only after). Each panel has a "whose screen" label; form uses day/time chips; calendar is a real week view; job card; text thread + review card. editorial.css?v=25, tools.js?v=2. Awaiting his per-frame notes.
+
+- Dec 5 (tools walkthrough v3 stills): five frames drawn to look like the real products: booking page inside the client site, Google-Calendar-style week view, portal-style Bookings panel (Job complete), phone message thread, Google-style review listing. No third-party logos. editorial.css?v=26, tools.js?v=3. Awaiting Caden per-frame notes; card heights still uneven; transitions between frames come after the stills are approved. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough v4 stills, Caden notes): example business is now WhittWorks Studios / free 30 min consultation in all frames; frame 3 redrawn as a Bookings section of the real client portal (top bar with W mark, League Spartan + Inter, portal cards, blue button, bottom tabs with a new Bookings tab) = the screen to build later; frame 4 is the sent view (blue, right, to Maria Lopez); added a "sample data" line under the steps. editorial.css?v=27. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough v5 stills): six frames, call first (Caden: many clients book a consultation before the real service). New frame 3 = portal after the call: "How did it go?" with Book the job / Follow up later / Not going ahead; Book the job adds the Website build for the same customer. Frame 4 = Job complete on the job (dollar signs), 5 text, 6 review. editorial.css?v=28, tools.js?v=4. Awaiting Caden: six frames or five. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough v6 stills): W mark in the text link preview and in the booking page nav. editorial.css?v=29. Caden wants the page to read as a service clients can buy, not how Caden books; Claude proposed client-business example + "same setup I use" line + price shown, awaiting answer. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough v7 stills, Caden approved all five): review count 128 with a green +1 (JS ticks 127 to 128), same orange M avatar for Maria in portal/text/review, "Reminder sent to Maria the day before" in frame 3, all cards one height (31rem min, stage 37.5rem), text labelled Text Message / Message, second older review fills frame 6. editorial.css?v=30, tools.js?v=5. Open: text delivery route (Claude recommends one-tap send from the owner phone + email, registered automatic text as upgrade; then reword frame 4 note), client-business example. Staging build passes. Not committed.
+
+- Dec 5 (tools page v8): Caden picked review request "by text or email", text = one-tap send from the owner phone (no carrier registration). Copy now sells it as a service: heading "Booking, set up on your site", "Your customer books", line "I run my own bookings on this...", price line $50 a month plus $150 setup, button "Add this to my site"; frame 4 note "Gets the review text ready to send"; laptop stage stretches to the copy column height; +1 beside the review count is plain blue text in the listing font (Caden). editorial.css?v=32. Staging build passes. Not committed.
+
+- Dec 5: Caden settled the framing: keep WhittWorks as the example ("personable because I use it"), label it a booking suite for clients, price shown. Kicker now "Booking suite for clients"; line "I use it for my own bookings...". Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough transitions, first pass): frames slide forward (is-past leaves left); js/tools.js carry() lifts one token out of each frame, hangs while frames change, lands in the next (Maria chip to calendar, M avatar to portal, Website build tag to the job, message bubble to the thread, star to the review); laptop card scaled 1.12 (--k). editorial.css?v=33, tools.js?v=6. Videos in project files booking-suite-transitions-*. Awaiting Caden notes. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough story v2): Caden called the carried-token transitions "bland, boring, repetitive, a stamp" and frame 1 not a real booking page. Rebuilt: frame 1 = browser bar + site header + full December 2026 month, three phases (pick a time / your details / you are booked), dates corrected (Thu Dec 10 2026). Each handoff is now its own event in js/tools.js: ghost() folds the booking into the calendar event; now-line + portal notification (.ts-banner) opening into the portal; calendar leaf (.ts-leaf) flipping to launch day; messages sheet sliding up with the draft then sent; link opening into the listing. editorial.css?v=34, tools.js?v=7. Videos booking-suite-story-v2-*. Awaiting Caden. Staging build passes. Not committed.
+
+- Dec 5 (tools walkthrough story v3): Caden approved story v2 ("bro i fuck with it") and asked for a real calendar flipping animation on the days. .ts-leaf is now a ringed desk calendar; flip() clones the top .ts-page and turns it over the rings; riffles Dec 11/12/14 to Dec 15 Build starts, then Dec 22/29/Jan 5/Jan 8 to Jan 9 Launch day. editorial.css?v=35, tools.js?v=8. Staging build passes. Not committed.
+
+- Dec 5: Tools added to the editorial home nav (index.html), with tighter tracking under 480px so six links fit one row. editorial.css?v=36. Staging build passes. Not committed.
+
+- Dec 5 (story v4): Caden: no stop at Build starts; calendar leaf now riffles straight through 18 working days (Dec 11 to Jan 9), slow-fast-slow, page turn 0.36s. editorial.css?v=37, tools.js?v=9. Staging build passes. Not committed. NEXT (approved, not started): clean site as home on every screen; board opens as the laptop Portfolio. Finding: index.html already has board-open/board-shut classes (js/peek.js) and the board is already scroll-driven, so the switch = stop the head script adding board-first, and have laptop Portfolio links open the board; board CONTENT (currently the whole site pinned up) still needs redesigning into portfolio pieces with Caden.
+
+- Dec 5 (home switch, stage 1+2 plumbing): the clean site is now the home page on every screen. index.html head script only adds board-first when the address is #board or the visitor already opened the board this visit (CSP hash updated in the meta; tools/ci/csp-baseline.json needs the same hash in the repo copy: sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY=). js/peek.js?v=8: on laptops, links to work.html in the clean site open the board in place and push #board; Back and the new laptop "back to the site" pill (style.css?v=132) return. Phones still go to work.html. Board CONTENT is unchanged (still the whole site pinned up + welcome cover): redesign into portfolio pieces is the next step with Caden. Also: phone number field added to the booking walkthrough details (tools.js?v=10, editorial.css?v=38). Staging build passes. Not committed.
+
+- Dec 5: Maria phone number in the walkthrough is now (205) 867-5309 at Caden request (the song). Staging build passes.
+
+- Dec 5: Maria number now (000) 867-5309 (Caden: use a non-real area code). Staging build passes.
+
+## 2026-12-05 ~2:25 AM CT: the board is the laptop Portfolio (Claude, uncommitted)
+
+- index.html: every old pinned site section and the welcome cover are off the board. Four clusters instead, each paper carrying data-zone-stop: 1 Level Up (card, recording, phone feed, recap, Live now sticky), 2 wing shop concept (card, recording, phone, Concept sticky), 3 SciStudy (front door, study session, card naming Jake Whitley, memory screen), 4 Tools card (links tools.html) and the dashed "yours next?" spot (links start.html, reserved for Alpha EDU). Board menu lists the four plus Whole Board. Start a project button now goes to start.html. The contact form is no longer on the board (start.html has it).
+- js/board.js (v77): STOPS, PINS, STRINGS, STOP_TARGET rewritten for the clusters (6 stops). New block at the end loads and plays .pf-clip recordings only while the board is on screen; reduced motion gets poster plus controls.
+- css/style.css (v133): "THE PORTFOLIO BOARD" block at the end. Smaller index cards use CSS zoom.
+- New assets: levelup-phone-feed.webp, levelup-recap-800.webp, concept-wings-phone.webp, scistudy-front-1100.webp, scistudy-phone-question.webp, scistudy-memory-800.webp (SciStudy shots come from troylet-app/docs, test account only).
+- tools/verify/cdp.mjs snapshot: sets sessionStorage ww-board-open so it renders the board, not the clean home page (the home switch had silently broken it), and shows recording posters. Snapshot rebuilt in the cloud (v10) and the manifest re-hashed here. The other cdp.mjs checks still open the clean home page and need the same fix before they mean anything.
+- Staging build passes here; link and CSP checks pass in the cloud. Nothing committed, nothing released.
