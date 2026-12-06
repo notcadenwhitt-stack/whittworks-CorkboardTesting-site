@@ -1192,3 +1192,8 @@ Caden: "go ahead with everything", then "yes do all of those things please. no d
 - New pages: web-design.html, consulting.html, level-up.html (case study). The spot for Josh's quote is an HTML comment; never write one for him. Caden said no to an event coordination page.
 - editorial.css?v=71. Tripwires re-measured (board 3194, editorial 3104, reading 3104, noJs 2935 / 2847).
 - Caden's side: mark generate_lead as a key event in GA4, link GA4 to Google Ads, set Cal.com Redirect on booking to /thanks.html.
+
+## Dec 6 2026, ~4:55 PM CT: Event coordination row removed (ninth release)
+Caden chose "Commit and release now" on the decision card.
+- The "Event Management & Coordination" row is gone from the home page Services list and from services.html. The Services descriptions end "add-on tools and consulting."
+- Tripwires re-measured (board 3094, editorial 3004, reading 3004, noJs 2835 / 2747).
