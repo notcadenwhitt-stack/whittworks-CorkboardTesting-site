@@ -58,16 +58,6 @@
     set(false, true);
   });
 
-  var wide = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
-  document.addEventListener("click", function (e) {
-    if (!wide || !wide.matches || !root.classList.contains("board-live")) return;
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var a = e.target.closest ? e.target.closest('.editorial a[href="work.html"]') : null;
-    if (!a) return;
-    e.preventDefault();
-    try { history.pushState({ board: 1 }, "", "#board"); } catch (err) {}
-    swap(true, false, e);
-  });
   window.addEventListener("popstate", function () {
     var open = location.hash === "#board";
     if (open !== root.classList.contains("board-open")) set(open, !open);

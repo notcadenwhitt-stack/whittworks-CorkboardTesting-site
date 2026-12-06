@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY='; font-src 'self'; connect-src https://formspree.io https://us.i.posthog.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>.corkboard{display:none}</style>
@@ -144,7 +143,8 @@
 
 <link rel="stylesheet" href="css/reading.css?v=18"
       media="(max-width: 900px), (max-height: 540px)">
-<link rel="stylesheet" href="css/editorial.css?v=54">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/editorial.css?v=63">
 
 <link rel="preload" as="image" href="assets/cork.webp" fetchpriority="high" media="(min-width: 901px)">
 
@@ -225,10 +225,7 @@
       <p class="meta">Web Design &amp; Consulting</p>
       <nav class="hero-nav" aria-label="Primary">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#plans">Plans</a></li>
-          <li><a href="#portfolio">Work</a></li>
+          <li><a href="work.html">Portfolio</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="book.html">Book a call</a></li>
         </ul>
@@ -377,8 +374,8 @@
       </div>
       <div class="work-col">
       <h3 class="concepts-title">Concept work</h3>
-      <p class="concepts-lead">A pickup ordering concept for a wing shop. Not a launched client site.</p>
-      <figure class="plate"><div class="plate-frame"><img src="assets/concept-wings-hero-900.webp" width="900" height="562" loading="lazy" decoding="async" alt="Concept home page for a wing shop: a pile of buffalo wings over the word Buffalo on an orange background, with an Order pickup button."></div><figcaption>Concept &middot; Home page</figcaption></figure>
+      <p class="concepts-lead">A restaurant concept with pickup ordering. Not a launched client site.</p>
+      <figure class="plate"><div class="plate-frame"><img src="assets/concept-wings-hero-900.webp" width="900" height="562" loading="lazy" decoding="async" alt="Restaurant concept home page: a pile of buffalo wings over the word Buffalo on an orange background, with an Order pickup button."></div><figcaption>Concept &middot; Home page</figcaption></figure>
       </div>
       </div>
       <p class="work-more"><a class="case-link" href="work.html">See the work in motion</a></p>
@@ -395,9 +392,8 @@
 
     <section class="band band-contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-copy">
-        <h2 class="band-label">Contact</h2>
+        <h2 class="band-label visually-hidden">Contact</h2>
         <p class="contact-head" id="contact-title">Have something you want built?</p>
-        <p class="contact-line">Start with a free 30 minute call. No pitch, just your business and what the site needs to do.</p>
       </div>
       <ul class="contact-rows">
         <li><a href="book.html"><span class="contact-row-name">Book a call</span> <span class="contact-row-note">Free, 30 minutes, by phone</span></a></li>
@@ -412,7 +408,7 @@
     <div class="footer-meta">
       <p class="meta">&copy; 2026 WhittWorks Studios</p>
       <p class="meta meta-end">Birmingham, Alabama</p>
-      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.whittworkstudios.com/" rel="noopener">Client login</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
+      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.whittworkstudios.com/" rel="noopener">Client login</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/company/whittworks-studios" rel="noopener">LinkedIn</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
     </div>
   </footer>
 
@@ -697,6 +693,6 @@
 <button class="board-exit" type="button" aria-controls="corkboard">
   <span aria-hidden="true">&larr;</span> back to the site
 </button>
-<script src="js/peek.js?v=9"></script><script src="js/board.js?v=77"></script><script src="js/hand.js?v=8"></script><script src="js/menu.js?v=1" defer></script><script src="js/stamp.js?v=3" defer></script><script src="js/motion.js?v=5" defer></script><script src="js/validate.js?v=3" defer></script><script src="js/form.js?v=3" defer></script><script src="js/consent.js?v=4" defer></script><script src="js/welcome.js?v=5" defer></script><script src="js/cover.js?v=1" defer></script><script src="js/analytics.js?v=2" defer></script>
+<script src="js/peek.js?v=10"></script><script src="js/board.js?v=77"></script><script src="js/hand.js?v=8"></script><script src="js/menu.js?v=1" defer></script><script src="js/stamp.js?v=3" defer></script><script src="js/motion.js?v=10" defer></script><script src="js/validate.js?v=3" defer></script><script src="js/form.js?v=3" defer></script><script src="js/consent.js?v=4" defer></script><script src="js/welcome.js?v=5" defer></script><script src="js/cover.js?v=1" defer></script><script src="js/analytics.js?v=2" defer></script>
 </body>
 </html>
