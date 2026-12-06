@@ -107,19 +107,9 @@
     set(false, true);
   });
 
-  /* On a laptop the board is the Portfolio. Links to the portfolio in the
-     clean site open it in place; the address gains #board so Back returns to
-     the site and a reload stays put. Phones keep the plain work.html page. */
-  var wide = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
-  document.addEventListener("click", function (e) {
-    if (!wide || !wide.matches || !root.classList.contains("board-live")) return;
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var a = e.target.closest ? e.target.closest('.editorial a[href="work.html"]') : null;
-    if (!a) return;
-    e.preventDefault();
-    try { history.pushState({ board: 1 }, "", "#board"); } catch (err) {}
-    swap(true, false, e);
-  });
+  /* The Portfolio is the clean work.html page on every screen (Dec 5 2026).
+     The board is no longer linked from the site; it is still here, and
+     index.html#board opens it on a laptop. */
   window.addEventListener("popstate", function () {
     var open = location.hash === "#board";
     if (open !== root.classList.contains("board-open")) set(open, !open);

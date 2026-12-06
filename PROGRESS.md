@@ -1163,3 +1163,12 @@ Caden's calls tonight. He said "go ahead and commit"; release still needs his go
 - editorial.css?v=60, motion.js?v=9. Tripwires re-measured (board 3127, editorial 3080, reading 3080, noJs 2892 / 2847). Tripwires, CSP and links checks pass locally.
 - ~10:55 PM CT, Caden "yes to all": phone scan fixes (the founder line under the hero is hidden on phones since the portrait caption repeats it; legal pages have tighter sections and taller links) and 404.html restyled to the clean look (off-white, Fraunces heading "That page is not here.", ink pill back to the site, links to Portfolio and Book a call; no scripts). editorial.css?v=61. Tripwires editorial/reading 3036, noJsNarrow 2803. Committed, NOT released.
 - Cork board: an agent wrote a visual improvement plan (project files whittworks-site-fixes/board-plan/). It recommends retiring the board as the laptop Portfolio in favour of the clean Portfolio page. Nothing decided.
+
+## Dec 6 2026: Portfolio page for every screen, scroll recordings, real-page menu (sixth release)
+Caden's calls Dec 5 night and Dec 6; his go to commit and release: "yeah lets do both" (Dec 6, 1:51 PM CT).
+- CORK BOARD: retired as the laptop Portfolio (Caden, reluctantly). Portfolio links open work.html on every screen; js/peek.js?v=10 no longer intercepts them. The board is NOT deleted and still opens at index.html#board on laptop. Do not delete board code without his say.
+- work.html: each project shows its phone view beside the main picture. The wing shop project is now called "Restaurant concept".
+- Recordings: Level Up and the restaurant concept play for 5 seconds, then scroll slowly down the page (assets/levelup-scroll.mp4, assets/concept-wings-scroll.mp4; the old *-loop.mp4 files still serve the board). The restaurant scroll hides the logo and stops at the sauce list, before the real shop's address, phone and reviews. Home page hover uses the same files (motion.js?v=10).
+- "Back to the site" is pinned in a slim bar at the top of work, tools and the legal pages (editorial.css?v=63).
+- Home top menu holds only real pages (Portfolio, Tools, Book a call). Caden: menu links that only scroll the same page are useless. Never add same-page jump links to the menu.
+- Tripwires re-measured (board 3111, editorial 3020, reading 3020, noJs 2876 / 2787). Tripwires, CSP and links checks pass locally.

@@ -159,10 +159,11 @@
     });
   }
 
-  /* 10. Hovering a project that has a recording plays it, slowly, inside
-     the frame. Pointer devices only. */
+  /* 10. Hovering a project that has a recording plays it inside the frame:
+     five seconds of the page in use, then a slow scroll down it. Pointer
+     devices only. */
   if (window.matchMedia('(hover: hover)').matches) {
-    var clips = { 'levelup-site': 'assets/levelup-loop.mp4', 'concept-wings-hero': 'assets/concept-wings-loop.mp4' };
+    var clips = { 'levelup-site': 'assets/levelup-scroll.mp4', 'concept-wings-hero': 'assets/concept-wings-scroll.mp4' };
     each('.plate-frame', function (frame) {
       var img = frame.querySelector('img'); if (!img) return;
       var src = null;
@@ -179,8 +180,7 @@
           v.className = 'plate-clip'; v.src = src;
           hold.appendChild(v);
         }
-        v.playbackRate = 0.6;
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
+                var p = v.play(); if (p && p.catch) p.catch(function () {});
         frame.classList.add('is-playing');
       });
       frame.addEventListener('pointerleave', function () {

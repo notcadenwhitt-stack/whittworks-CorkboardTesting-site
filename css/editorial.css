@@ -871,6 +871,12 @@ html:not(.js) .footer-cookie-item { display: none; }
 .case-flip { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .case-flip .case-clip { order: 2; }
 .case-clip { margin: 0; }
+/* Each project shows its desktop view with its phone view beside it, the
+   same height, in matching frames (moved here from the cork board). */
+.case-shots { display: flex; align-items: stretch; gap: clamp(0.5rem, 1.2vw, 1rem); }
+.case-shots > .plate-frame { flex: 1.6 1 0; min-width: 0; }
+.case-shots > .case-phone { flex: 0.5 1 0; position: relative; }
+.case-shots > .case-phone img { position: absolute; inset: clamp(0.4rem, 1vw, 0.85rem); width: calc(100% - 2 * clamp(0.4rem, 1vw, 0.85rem)); height: calc(100% - 2 * clamp(0.4rem, 1vw, 0.85rem)); object-fit: cover; object-position: top; }
 .case-clip img { display: block; width: 100%; height: auto; }
 .case-clip video {
   display: block;
@@ -2132,3 +2138,28 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   .contact-brand-name { font-family: "Abril Fatface", "Fraunces", serif; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; align-self: end; }
   .contact-brand-sub { font-family: var(--display); font-size: clamp(0.8rem, 1.2vw, 1.05rem); letter-spacing: 0.72em; text-transform: uppercase; align-self: start; margin-top: 0.5em; }
 }
+
+/* --- "Back to the site" stays pinned to the top of every inner page
+   (Portfolio, Tools, the legal pages), so the way home never scrolls away
+   (Caden, Dec 5). The bar is the header's last line lifted out of the flow;
+   the header leaves room for it. */
+.editorial .privacy-head { padding-top: calc(clamp(1.5rem, 4vw, 3rem) + 2.75rem); }
+.editorial .privacy-head > .meta:last-child {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 0;
+  padding-left: inherit;
+  padding-right: inherit;
+  background: rgba(250, 249, 246, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.editorial .privacy-head > .meta:last-child a {
+  border-bottom: 0;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+@media print { .editorial .privacy-head > .meta:last-child { position: static; } }
