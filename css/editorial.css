@@ -1977,3 +1977,38 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
 body.book-body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 body.book-body > .editorial.book-page { flex: 1 1 0; height: auto; min-height: 0; }
 body.book-body > .editorial.cookie-top { flex: none; }
+
+.cookie-banner { padding: 0.5rem var(--pad); background: var(--paper); border-bottom: 1px solid var(--rule); }
+.cookie-banner .cookie-question {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.4rem 1.5rem; max-width: none;
+}
+.cookie-banner .cookie-question > p { flex: 1 1 24rem; margin: 0; font-size: 0.85rem; line-height: 1.4; color: var(--ink); }
+.cookie-banner .cookie-actions { flex: none; flex-wrap: nowrap; gap: 0.5rem; margin: 0; }
+.cookie-banner .cookie-btn {
+  flex: none; width: 6.25rem; min-width: 0; min-height: 36px; padding: 0 0.75rem;
+  font-family: var(--body); font-weight: 500; font-size: 0.85rem; line-height: 1;
+  color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.cookie-banner .cookie-btn:hover,
+.cookie-banner .cookie-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.cookie-banner .cookie-link { padding: 0.5rem 0 0.5rem 0.6rem; font-size: 0.85rem; color: var(--ink); white-space: nowrap; }
+@media (max-width: 720px) {
+  .cookie-banner { padding: 0.7rem var(--pad) 0.75rem; }
+  .cookie-banner .cookie-question > p { flex-basis: 100%; }
+  .cookie-banner .cookie-actions { flex: 1 1 100%; }
+  .cookie-banner .cookie-btn { flex: 1 1 0; width: auto; min-height: 44px; }
+  .cookie-banner .cookie-link { padding: 0.75rem 0 0.75rem 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cookie-banner .cookie-btn { transition: none; } }
+
+.case-quote { margin: 0; }
+.case-quote blockquote { margin: 0; }
+.case-quote blockquote p {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 1.1vw, 1.75rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.case-quote figcaption { margin-top: 1.1rem; }
