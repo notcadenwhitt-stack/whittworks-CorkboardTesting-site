@@ -70,8 +70,32 @@
     window.dispatchEvent(new Event("resize"));
   }
 
-  if (peek) peek.addEventListener("click", function () { set(true, false); });
-  if (exit) exit.addEventListener("click", function () { set(false, true); });
+  /* Opening or closing the board from a click plays the same blue disc the
+     main button uses between pages: a blue ring opens from the click and the
+     other design is inside it. css/editorial.css holds the animation. Without
+     view transitions, or with reduced motion, the swap is instant. */
+  function swap(open, focusBack, e) {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || still || !e) { set(open, focusBack); return; }
+    var x = e.clientX, y = e.clientY;
+    if (!x && !y && e.target && e.target.getBoundingClientRect) {
+      var r = e.target.getBoundingClientRect();
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+    }
+    root.style.setProperty("--rx", Math.round(x) + "px");
+    root.style.setProperty("--ry", Math.round(y) + "px");
+    var clear = function () { root.removeAttribute("data-reveal-board"); };
+    try {
+      var t = document.startViewTransition(function () {
+        root.setAttribute("data-reveal-board", "");
+        set(open, focusBack);
+      });
+      t.finished.then(clear, clear);
+    } catch (err) { clear(); set(open, focusBack); }
+  }
+
+  if (peek) peek.addEventListener("click", function (e) { swap(true, false, e); });
+  if (exit) exit.addEventListener("click", function (e) { swap(false, true, e); });
 
   /* Escape closes it, the way it closes anything else that took over the
      screen. Only below 900px: above that the board is the site, and there is
@@ -94,7 +118,7 @@
     if (!a) return;
     e.preventDefault();
     try { history.pushState({ board: 1 }, "", "#board"); } catch (err) {}
-    set(true, false);
+    swap(true, false, e);
   });
   window.addEventListener("popstate", function () {
     var open = location.hash === "#board";

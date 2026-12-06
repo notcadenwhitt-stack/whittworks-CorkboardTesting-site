@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Animation ideas - WhittWorks Studios (internal)</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("../../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url("../../assets/fonts/fraunces-latin.woff2") format("woff2"); }
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+:root { --ink: #0B1B33; --brand: #004AAD; --deep: #04367B; --tint: #EEF3FB; --gold: #C9A227; --rule: rgba(11,27,51,.18); --muted: rgba(11,27,51,.66); --ease: cubic-bezier(.2,.7,.2,1); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Bricolage Grotesque", sans-serif; color: var(--ink); background: #FAF8F3; line-height: 1.45; }
+.serif { font-family: "Fraunces", serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; }
+header { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3.2vw, 3rem) 1.5rem; border-bottom: 1px solid var(--deep); }
+header h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 0 0 .6rem; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); }
+.label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 0; }
+.idea { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); padding: 1.25rem clamp(1rem, 2vw, 1.75rem) 1.5rem; display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+.idea-top { display: flex; align-items: baseline; gap: .75rem; }
+.idea-num { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.5rem; color: var(--brand); min-width: 2ch; }
+.idea h2 { font-size: 1.05rem; margin: 0; font-weight: 700; flex: 1; }
+.pick { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: #fff; padding: .2rem .5rem; border-radius: 3px; }
+.replay { font: inherit; font-size: .8rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); border-radius: 6px; padding: .3rem .65rem; cursor: pointer; }
+.replay:hover { border-color: var(--brand); color: var(--brand); }
+.stage { position: relative; height: 230px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; display: grid; place-items: center; padding: 1.25rem; background: #fff; }
+.stage.blue { background: var(--brand); color: #fff; border-color: var(--brand); }
+.stage.tint { background: var(--tint); }
+.where { margin: 0; font-size: .9rem; color: var(--muted); }
+.where b { color: var(--ink); font-weight: 600; }
+.big { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin: 0; text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+/* 1 line rise */
+.d1 .ln { display: block; overflow: hidden; }
+.d1 .ln span { display: block; transform: translateY(110%); }
+.play .d1 .ln span { animation: rise .9s var(--ease) forwards; }
+.play .d1 .ln:nth-child(2) span { animation-delay: .12s; }
+@keyframes rise { to { transform: none; } }
+/* 2 words */
+.d2 span { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(6px); }
+.play .d2 span { animation: word .7s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes word { to { opacity: 1; transform: none; filter: none; } }
+/* 3 rule draw */
+.d3 { width: 100%; }
+.d3 .rule { height: 1px; background: var(--deep); transform: scaleX(0); transform-origin: 0 50%; }
+.d3 .label { display: block; margin-top: .8rem; opacity: 0; }
+.d3 .big { text-align: left; margin-top: .6rem; opacity: 0; }
+.play .d3 .rule { animation: draw 1s var(--ease) forwards; }
+.play .d3 .label { animation: fade .6s .5s forwards; }
+.play .d3 .big { animation: fade .8s .7s forwards; }
+@keyframes draw { to { transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+/* 4 count up */
+.d4 { display: flex; gap: 2.5rem; }
+.d4 div { text-align: left; }
+.d4 .num { font-family: "Fraunces", serif; font-weight: 800; font-size: 2.6rem; line-height: 1; counter-reset: n var(--n); }
+.d4 .num::after { content: counter(n); }
+.d4 .num.usd::before { content: "$"; }
+.play .d4 .num { animation: count 1.6s var(--ease) forwards; }
+@keyframes count { from { --n: 0; } to { --n: var(--to); } }
+.d4 small { color: var(--muted); }
+/* 5 link underline */
+.d5 a { font-weight: 600; font-size: 1.3rem; color: var(--ink); text-decoration: none; display: inline-flex; gap: .5em; background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 100% / 0 2px; padding-bottom: 4px; transition: background-size .45s var(--ease), color .2s; }
+.d5 a::after { content: "\2192"; transition: transform .35s var(--ease); }
+.d5 a:hover { background-size: 100% 2px; color: var(--brand); }
+.d5 a:hover::after { transform: translateX(8px); }
+/* 6 row fill */
+.d6 { width: 100%; }
+.d6 a { display: flex; justify-content: space-between; align-items: center; padding: 1rem .9rem; border-top: 1px solid rgba(255,255,255,.4); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.3rem; background: linear-gradient(#fff, #fff) no-repeat 0 0 / 0 100%; transition: background-size .45s var(--ease), color .3s, padding .45s var(--ease); }
+.d6 a:last-child { border-bottom: 1px solid rgba(255,255,255,.4); }
+.d6 a::after { content: "\2192"; }
+.d6 a:hover { background-size: 100% 100%; color: var(--brand); padding-left: 1.4rem; }
+/* 7 magnetic */
+.pill { display: inline-flex; align-items: center; gap: .8rem; background: var(--ink); color: #fff; border-radius: 999px; padding: .45rem 1.5rem .45rem .45rem; font-weight: 600; text-decoration: none; transition: transform .25s var(--ease); will-change: transform; }
+.pill i { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-style: normal; transition: transform .25s var(--ease); }
+/* 8 marquee */
+.d8 { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.d8 div { display: flex; gap: 2.5rem; width: max-content; animation: marq 22s linear infinite; font-family: "Fraunces", serif; font-weight: 800; font-size: 2rem; white-space: nowrap; }
+.d8 div span:nth-child(even) { color: var(--brand); }
+.d8:hover div { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+/* 9 rotating word */
+.d9 .slot { display: inline-block; height: 1.1em; overflow: hidden; vertical-align: bottom; color: var(--brand); }
+.d9 .slot span { display: block; height: 1.1em; animation: slot 8s var(--ease) infinite; }
+@keyframes slot { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-100%); } 50%, 70% { transform: translateY(-200%); } 75%, 95% { transform: translateY(-300%); } 100% { transform: translateY(-400%); } }
+/* 10 browser scroll */
+.browser { width: 78%; height: 190px; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 30px rgba(11,27,51,.22); background: #111; align-self: end; }
+.browser .bar { height: 18px; background: #e8ecf2; display: flex; gap: 4px; align-items: center; padding-left: 8px; }
+.browser .bar b { width: 6px; height: 6px; border-radius: 50%; background: #b8c0cc; }
+.browser .shot { height: 100%; background: url("../../assets/levelup-recap-800.webp") top / cover; transition: background-position 3.5s ease-in-out; }
+.stage:hover .browser .shot { background-position: bottom; }
+/* 11 wipe */
+.d11 { position: relative; width: 78%; height: 170px; border-radius: 8px; overflow: hidden; }
+.d11 img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.15); }
+.d11::after { content: ""; position: absolute; inset: 0; background: var(--brand); transform-origin: 100% 50%; }
+.play .d11::after { animation: wipe 1s cubic-bezier(.7,0,.2,1) forwards; }
+.play .d11 img { animation: settle 1.4s var(--ease) forwards; }
+@keyframes wipe { to { transform: scaleX(0); } }
+@keyframes settle { to { transform: none; } }
+/* 12 tilt */
+.d12 { perspective: 800px; }
+.d12 img { width: 300px; max-width: 100%; border-radius: 8px; box-shadow: 0 18px 40px rgba(11,27,51,.28); transition: transform .2s ease-out; display: block; }
+/* 13 spotlight */
+.d13 { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 70%); }
+/* 14 highlighter */
+.d14 mark { background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 88% / 0 .16em; color: inherit; }
+.play .d14 mark { animation: hl .9s .4s var(--ease) forwards; }
+@keyframes hl { to { background-size: 100% .16em; } }
+/* 15 stagger */
+.d15 { width: 100%; list-style: none; margin: 0; padding: 0; }
+.d15 li { display: flex; justify-content: space-between; padding: .7rem 0; border-top: 1px solid var(--rule); opacity: 0; transform: translateX(-24px); font-weight: 600; }
+.d15 li span { color: var(--muted); font-weight: 400; }
+.play .d15 li { animation: slidein .7s var(--ease) forwards; animation-delay: calc(var(--i) * 110ms); }
+@keyframes slidein { to { opacity: 1; transform: none; } }
+/* 16 blueprint */
+.d16 { position: absolute; inset: 0; }
+.d16 svg { width: 100%; height: 100%; }
+.d16 path, .d16 rect, .d16 line { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.play .d16 * { animation: dash 1.6s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes dash { to { stroke-dashoffset: 0; } }
+.over { position: relative; }
+/* 17 wireframe to finished */
+.d17 { width: 250px; height: 180px; border-radius: 8px; border: 1px solid var(--rule); background: #fff; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 10px 1fr 26px; gap: 10px; box-shadow: 0 10px 26px rgba(11,27,51,.12); }
+.d17 i { border-radius: 4px; background: #dfe5ee; animation: 6s ease-in-out infinite; }
+.d17 .a { grid-column: 1 / 3; width: 40%; animation-name: w-a; }
+.d17 .b { animation-name: w-b; }
+.d17 .c { animation-name: w-c; background-size: cover; background-position: top; }
+.d17 .d { grid-column: 1 / 3; width: 45%; border-radius: 999px; animation-name: w-d; }
+@keyframes w-a { 30%, 85% { background: var(--brand); } }
+@keyframes w-b { 0%, 35% { background: #dfe5ee; } 42%, 85% { background: var(--ink); } }
+@keyframes w-c { 0%, 45% { background-color: #dfe5ee; background-image: none; } 52%, 85% { background-image: url("../../assets/levelup-site-900.webp"); } }
+@keyframes w-d { 0%, 55% { background: #dfe5ee; } 62%, 85% { background: var(--gold); } }
+/* 18 progress */
+.d18 { position: absolute; inset: 0; overflow-y: auto; padding: 1.5rem 1.25rem; scroll-timeline: --d18 block; }
+.d18 p { margin: 0 0 1rem; color: var(--muted); }
+.d18bar { position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); z-index: 2; }
+/* 19 disc band */
+.d19 { position: absolute; inset: 0; background: var(--brand); color: #fff; display: grid; place-items: center; clip-path: circle(0 at 18% 78%); }
+.play .d19 { animation: disc 1.1s cubic-bezier(.7,0,.2,1) forwards; }
+@keyframes disc { to { clip-path: circle(150% at 18% 78%); } }
+/* 20 status */
+.d20 { display: flex; align-items: center; gap: .7rem; font-size: 1.05rem; }
+.d20 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); position: relative; }
+.d20 .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); animation: ping 2s ease-out infinite; }
+@keyframes ping { to { transform: scale(3.2); opacity: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="label">Internal, not part of the live site</p>
+  <h1 class="serif">20 animation ideas</h1>
+  <p>Each one runs live in the site's fonts and colors. Ones that react to the pointer say so. Press Replay to see an entrance again. My three picks are marked.</p>
+</header>
+<main id="ideas"></main>
+<script>
+var shot = '../../assets/levelup-site-900.webp';
+var ideas = [
+ ['Headline rises line by line', 'Every section headline as it scrolls into view.', '<p class="big serif d1"><span class="ln"><span>Have something</span></span><span class="ln"><span>you want built?</span></span></p>', '', 1, 1],
+ ['Words focus in one at a time', 'The home hero sentence only. Softer than the line rise.', '<p class="big serif d2">' + 'Websites built and looked after by one person'.split(' ').map(function (w, i) { return '<span style="--i:' + i + '">' + w + '&nbsp;</span>'; }).join('') + '</p>', '', 0, 1],
+ ['Section rule draws itself', 'The thin line above each section draws across, then the label and headline arrive.', '<div class="d3"><div class="rule"></div><span class="label">Plans</span><p class="big serif">Care after launch</p></div>', '', 1, 1],
+ ['Numbers count up', 'The 30 min and $49 figures on Book a call and Plans.', '<div class="d4"><div><div class="num" style="--to:30"></div><small>minute call</small></div><div><div class="num usd" style="--to:49"></div><small>a month to start</small></div></div>', '', 0, 1],
+ ['Underline draws on hover', 'All the plain arrow links. Hover it.', '<div class="d5"><a href="#" onclick="return false">See the work in motion</a></div>', '', 0, 0],
+ ['Row fills on hover', 'The three rows in the blue closing band. Hover each row.', '<div class="d6"><a href="#" onclick="return false">Book a call</a><a href="#" onclick="return false">Send a message</a></div>', 'blue', 1, 0],
+ ['Button leans toward the pointer', 'The one pill button on each page. Move the pointer near it.', '<a class="pill" id="mag" href="#" onclick="return false"><i>&rarr;</i>Book a call</a>', '', 0, 0],
+ ['Slow running line of services', 'One strip between the hero and About. Pauses on hover.', '<div class="d8"><div><span>Websites</span><span>Booking</span><span>Care plans</span><span>Review requests</span><span>Hosting</span><span>Websites</span><span>Booking</span><span>Care plans</span><span>Review requests</span><span>Hosting</span></div></div>', 'tint', 0, 0],
+ ['One word that changes', 'The closing question, so it speaks to more kinds of client.', '<p class="big serif d9">Need a <span class="slot"><span>website</span><span>booking page</span><span>menu online</span><span>fresh start</span><span>website</span></span><br>built?</p>', '', 0, 0],
+ ['Project scrolls inside its frame', 'Portfolio cards: hover and the real site scrolls top to bottom.', '<div class="browser"><div class="bar"><b></b><b></b><b></b></div><div class="shot"></div></div>', 'tint', 0, 0],
+ ['Image uncovered by a blue panel', 'Project images on the home page and work page as they scroll in.', '<div class="d11"><img src="' + shot + '" alt=""></div>', '', 0, 1],
+ ['Card tilts with the pointer', 'The hero project image. Move the pointer over it.', '<div class="d12"><img id="tilt" src="' + shot + '" alt=""></div>', 'tint', 0, 0],
+ ['Soft light follows the pointer', 'The blue closing band. Move the pointer around.', '<div class="d13" id="spot"><p class="big serif">Have something<br>you want built?</p></div>', 'blue', 0, 0],
+ ['Gold line under the key words', 'One phrase per page at most. This is where gold would live.', '<p class="big serif d14">Designed, built and<br><mark>looked after</mark> by one person</p>', '', 0, 1],
+ ['List rows arrive in turn', 'Care plans, process steps, the contact rows.', '<ul class="d15"><li style="--i:0">Bare Bones <span>$49 a month</span></li><li style="--i:1">Essentials <span>$149 a month</span></li><li style="--i:2">Priorities <span>$299 a month</span></li></ul>', '', 0, 1],
+ ['Wireframe lines draw behind', 'Behind the closing question: a page layout sketches itself in thin lines.', '<div class="d16"><svg viewBox="0 0 430 230" preserveAspectRatio="none"><rect pathLength="1" x="20" y="18" width="390" height="194"/><line pathLength="1" style="--i:1" x1="20" y1="48" x2="410" y2="48"/><rect pathLength="1" style="--i:2" x="36" y="64" width="150" height="132"/><rect pathLength="1" style="--i:3" x="202" y="64" width="192" height="58"/><rect pathLength="1" style="--i:4" x="202" y="138" width="88" height="58"/><rect pathLength="1" style="--i:5" x="306" y="138" width="88" height="58"/></svg></div><p class="big serif over">Have something<br>you want built?</p>', 'blue', 0, 1],
+ ['Sketch turns into a finished page', 'A small loop beside Process: grey blocks become a real site.', '<div class="d17"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>', 'tint', 0, 0],
+ ['Reading progress line', 'A thin blue line across the top of long pages. Scroll inside the box.', '<div class="d18bar" id="bar"></div><div class="d18" id="scr"><p>Scroll this box.</p><p>The line at the top fills as you move down the page, so a visitor knows how much is left.</p><p>It suits the home page and the work page, which are the long ones.</p><p>It stays out of the way on Book a call, which is one screen.</p><p>End of the page.</p></div>', '', 0, 0],
+ ['Blue band opens from a disc', 'The closing band arrives the way pages change: the blue opens from a point.', '<div class="d19"><p class="big serif">Have something<br>you want built?</p></div>', '', 0, 1],
+ ['Live status line', 'Footer or Book a call: local time and whether I am replying today.', '<div class="d20"><span class="dot"></span><span>Birmingham, <span id="clock"></span> &middot; replying today</span></div>', '', 0, 0]
+];
+var main = document.getElementById('ideas');
+ideas.forEach(function (d, i) {
+  var s = document.createElement('section');
+  s.className = 'idea';
+  s.innerHTML = '<div class="idea-top"><span class="idea-num">' + (i + 1) + '</span><h2>' + d[0] + '</h2>' + (d[4] ? '<span class="pick">My pick</span>' : '') + (d[5] ? '<button class="replay" type="button">Replay</button>' : '') + '</div><div class="stage ' + d[3] + '">' + d[2] + '</div><p class="where"><b>Where:</b> ' + d[1] + '</p>';
+  main.appendChild(s);
+  var b = s.querySelector('.replay');
+  if (b) b.addEventListener('click', function () { s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); });
+});
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } }); }, { threshold: 0.5 });
+document.querySelectorAll('.idea').forEach(function (s) { io.observe(s); });
+
+var mag = document.getElementById('mag'), ms = mag.closest('.stage');
+ms.addEventListener('pointermove', function (e) { var r = mag.getBoundingClientRect(); var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); mag.style.transform = 'translate(' + dx * 0.25 + 'px,' + dy * 0.25 + 'px)'; mag.firstChild.style.transform = 'translate(' + dx * 0.06 + 'px,' + dy * 0.06 + 'px)'; });
+ms.addEventListener('pointerleave', function () { mag.style.transform = ''; mag.firstChild.style.transform = ''; });
+var tilt = document.getElementById('tilt'), ts = tilt.closest('.stage');
+ts.addEventListener('pointermove', function (e) { var r = ts.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; tilt.style.transform = 'rotateY(' + x * 16 + 'deg) rotateX(' + -y * 16 + 'deg)'; });
+ts.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+var spot = document.getElementById('spot');
+spot.addEventListener('pointermove', function (e) { var r = spot.getBoundingClientRect(); spot.style.setProperty('--mx', e.clientX - r.left + 'px'); spot.style.setProperty('--my', e.clientY - r.top + 'px'); });
+var scr = document.getElementById('scr'), bar = document.getElementById('bar');
+scr.addEventListener('scroll', function () { bar.style.transform = 'scaleX(' + scr.scrollTop / (scr.scrollHeight - scr.clientHeight) + ')'; });
+function tick() { document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }); }
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>

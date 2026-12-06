@@ -1142,3 +1142,14 @@ Caden's go ("do it") at 5:14 PM CT.
 - Production: whittworks-site main 0cb5a82 (previous ba5ce64). All checks green, Pages deployed, verified in a real browser: home, book.html with the real Cal.com calendar, start.html forwarding. Rollback: git revert 0cb5a82 and push (the tag pre-book-a-call-20261205 did not reach GitHub; the proxy would not push tags).
 - Netlify: Caden stopped builds on the unused Netlify site "whittworks" before the push, so releases no longer cost credits.
 - Open: safety-gate secret-scan on board-edits is red from OLD commit 8450233 on the booking-pages branch (not in this history). Safari pass and Caden's real test booking still to do.
+
+## Dec 5 2026, ~6:15 PM CT: disc everywhere, blue closing band, motion, off-white paper (fifth release)
+Caden's calls tonight, all approved by him before release:
+- Disc transition: it only fired from the pill button. js/stamp.js now marks every in-site link click, and js/peek.js plays a ring disc when the board opens or closes in place. js/reveal.js no longer honours the old ww-reveal-kind test switch.
+- Closing section on the home page is a solid blue band: the question starts centered with a page sketch drawing behind it, becomes the WhittWorks Studios logo, the logo slides left and three rows arrive on the right (Book a call, Send a message, Email). Phones: stacked, no slide. Rings with a gold bead were tried and rejected ("not professional").
+- LOGO: the white mark is two tones (white faces, #9FC0EF shaded faces), matched to Desktop/Logo/whittworks-avatar.png. Never flatten it to one colour.
+- New js/motion.js (index, work, tools): hero sentence word by word, big headlines rise by line, section rules draw, list rows arrive in turn, prices count up, arrow links draw an underline, Services rows fill blue on hover, hero image tilts with the pointer, Level Up and wing shop recordings play slowly inside their frames on hover, live status line in the footer (says "replying today" only Mon to Fri 9 to 5 Central; rendered through CSS attr() so the tripwire text length stays fixed). Rejected: blue wipe over images, magnetic button, marquee, spotlight, gold underline, wireframe loop, progress line.
+- Paper is #FAF9F6 (the off-white Intercom uses), no longer pure white.
+- tools/lab/animation-ideas.html and tools/lab/whites.html are internal pick-lists, not built into the site.
+- editorial.css?v=54, motion.js?v=5, reveal.js?v=3, stamp.js?v=3, peek.js?v=9. Tripwires re-measured (board 3211, editorial 3187, reading 3187, noJs 2976 / 2954). All CI checks pass locally.
+- Open: Caden says the hero Book a call pill does not play the disc for him on localhost in Opera GX; it plays in headless Chrome and the Mac browser pane. Check on the live site after release.
