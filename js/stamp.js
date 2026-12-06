@@ -26,6 +26,14 @@
   }
 
   document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href]');
+    if (!l || l.classList.contains('stamp') || l.target === '_blank' || l.hasAttribute('download')) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (l.origin !== location.origin || (l.pathname === location.pathname && l.search === location.search)) return;
+    try { sessionStorage.setItem('ww-reveal-at', Math.round(e.clientX) + ',' + Math.round(e.clientY)); } catch (err) {}
+  });
+
+  document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.editorial a.stamp');
     if (!a || a.classList.contains('is-go')) return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

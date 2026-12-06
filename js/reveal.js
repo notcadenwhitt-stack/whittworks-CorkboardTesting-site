@@ -1,11 +1,13 @@
 (function () {
   try {
     var root = document.documentElement;
-    var kind = sessionStorage.getItem('ww-reveal-kind');
-    if (kind) root.setAttribute('data-reveal', kind);
+
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) root.classList.add('m-on');
+
+    sessionStorage.removeItem('ww-reveal-kind');
     var at = sessionStorage.getItem('ww-reveal-at');
     sessionStorage.removeItem('ww-reveal-at');
-    if (!at || kind) return;
+    if (!at) return;
     var p = at.split(',');
     root.style.setProperty('--rx', p[0] + 'px');
     root.style.setProperty('--ry', p[1] + 'px');
