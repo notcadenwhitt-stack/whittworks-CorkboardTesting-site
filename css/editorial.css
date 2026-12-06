@@ -2163,3 +2163,38 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   padding-bottom: 0.75rem;
 }
 @media print { .editorial .privacy-head > .meta:last-child { position: static; } }
+
+/* --- services.html: service rows that carry a short list or a link. */
+.index-deep .index-note p { margin: 0 0 0.6rem; }
+.index-deep .index-note > :last-child { margin-bottom: 0; }
+.index-deep .index-note .case-list { margin: 0.4rem 0 0; }
+@media (hover: hover) {
+  .index-deep .index-row:hover .case-link,
+  .index-deep .index-row:hover .case-list li { color: #fff; }
+  .index-deep .index-row:hover .case-link { border-bottom-color: rgba(255, 255, 255, 0.6); }
+  .index-deep .index-row:hover .case-list li::before { background: #fff; }
+}
+
+/* --- plan cards: "a month" stays on the price line at every width, so the
+   three cards line up (it used to drop under $149 and $299 on tablets). */
+.plan-price { white-space: nowrap; }
+@media (max-width: 1000px) { .plans .plan-amount { font-size: clamp(1.7rem, 0.9rem + 2.6vw, 2.4rem); } }
+/* On tablets the "For..." line wraps on some cards and not others; hold two
+   lines for it there so the rules under it line up across the three cards. */
+@media (min-width: 721px) and (max-width: 1059px) { .plans .plan-for { min-height: 2lh; } }
+
+/* --- thanks.html: the page a visitor lands on after booking a call. One
+   screen: the header bar, the message centred in what is left, the footer. */
+.thanks-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.thanks-main {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--pad);
+}
+.thanks-title {
+  font-family: "Fraunces", Georgia, serif; font-weight: 800;
+  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.8rem); line-height: 1.04;
+  color: var(--ink); margin: 0.6rem 0 1rem; letter-spacing: -0.01em;
+}
+.thanks-lead { font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin: 0 0 2rem; }
+.thanks-main > p:last-child { margin: 0; }

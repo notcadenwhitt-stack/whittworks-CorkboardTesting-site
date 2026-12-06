@@ -1172,3 +1172,12 @@ Caden's calls Dec 5 night and Dec 6; his go to commit and release: "yeah lets do
 - "Back to the site" is pinned in a slim bar at the top of work, tools and the legal pages (editorial.css?v=63).
 - Home top menu holds only real pages (Portfolio, Tools, Book a call). Caden: menu links that only scroll the same page are useless. Never add same-page jump links to the menu.
 - Tripwires re-measured (board 3111, editorial 3020, reading 3020, noJs 2876 / 2787). Tripwires, CSP and links checks pass locally.
+
+## Dec 6 2026, ~3:35 PM CT: Services, Care plans and thank-you pages (seventh release)
+Caden's go: "check it, then push. Then give me the link so that I can give it to Google Ads."
+- services.html and plans.html are new pages (Caden: "yeah lets do both"). Home top menu: Services, Care plans, Portfolio, Tools, Book a call, all real pages. The home page keeps its own About, Services and Care plans sections.
+- thanks.html: the page a visitor sees after booking (Google Ads asks for it). Caden wanted it bare: heading, one line, one Back to the site pill. noindex, not in the sitemap.
+- js/booked.js on book.html sends the visitor to thanks.html when the Cal.com frame reports a finished booking (only cal.com origins trusted). Tested with a stand-in frame, never a real booking. Caden still needs to set Cal.com > Intro Call > Advanced > Redirect on booking to https://whittworkstudios.com/thanks.html.
+- The site has no Google tag (PostHog only, behind consent), so Google Ads cannot count conversions yet. Caden's decision.
+- Plan cards: "a month" stays on the price line and the cards line up at every width.
+- editorial.css?v=68. Tripwires re-measured (board 3131, editorial 3040, reading 3040, noJs 2896 / 2807). New pages added to build.py PAGES and the CSP baseline.
