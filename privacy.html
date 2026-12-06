@@ -37,7 +37,11 @@
      drive one, so it is plain, typeset HTML the same way the home page is
      for a visitor with scripting off. -->
 <link rel="stylesheet" href="css/style.css?v=131">
-<link rel="stylesheet" href="css/editorial.css?v=54">
+<!-- The page-to-page animation is switched on here, in the page itself,
+     as well as in css/editorial.css. Opera skipped the animation on arrival
+     when the switch was only in the stylesheet file (tested Dec 6 2026). -->
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/editorial.css?v=60">
 
 <!-- The handful of rules the editorial design does not already have, for a
      single plain page rather than the home page's poster hero: a small

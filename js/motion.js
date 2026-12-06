@@ -123,7 +123,7 @@
   }
   var showContactRows = null;
   each('.index, .plans, .process, .contact-rows', function (list) {
-    if (wideBand && list.classList.contains('contact-rows')) { showContactRows = rows(list, true); return; }
+    if (list.classList.contains('contact-rows')) { showContactRows = rows(list, true); return; }
     rows(list);
   });
 
@@ -191,14 +191,15 @@
   }
 
   /* 16. The closing band: a page layout sketches itself behind the
-     question, fills in as if being built, then the whole thing gives way
-     to the WhittWorks Studios name. */
+     question, the words fall away, then the outline gives way to the
+     WhittWorks Studios name. */
   each('.band-contact .contact-copy', function (copy) {
     var NS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'contact-sketch'); svg.setAttribute('viewBox', '0 0 600 360');
     svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
-    [[8, 8, 584, 344], [8, 8, 584, 44], [28, 76, 250, 256], [300, 76, 272, 112], [300, 208, 126, 124], [446, 208, 126, 124]].forEach(function (r, i) {
+    var SK = [[8, 8, 584, 344], [8, 8, 584, 44], [28, 76, 250, 256], [300, 76, 272, 112], [300, 208, 126, 124], [446, 208, 126, 124]];
+    SK.forEach(function (r, i) {
       var el = document.createElementNS(NS, 'rect');
       el.setAttribute('x', r[0]); el.setAttribute('y', r[1]); el.setAttribute('width', r[2]); el.setAttribute('height', r[3]);
       el.setAttribute('pathLength', '1'); el.style.setProperty('--i', i);
@@ -226,14 +227,55 @@
       var b = band.getBoundingClientRect(), r = el.getBoundingClientRect();
       return Math.round(b.left + b.width / 2 - (r.left + r.width / 2));
     }
-    if (wideBand) {
-      band.classList.add('m-stage');
-      copy.style.transform = 'translateX(' + mid(copy) + 'px)';
+    /* On a phone the same thing happens top to bottom: the question
+       starts in the middle of the band, and the logo rises to the top as
+       the rows arrive under it. */
+    function midY(el) {
+      var b = band.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return Math.round(b.top + b.height / 2 - (r.top + r.height / 2));
     }
+    band.classList.add('m-stage');
+    function place() { copy.style.transform = wideBand ? 'translateX(' + mid(copy) + 'px)' : 'translateY(' + midY(copy) + 'px)'; }
+    place(); fontsReady.then(function () { if (!copy.classList.contains('m-draw')) { copy.style.transform = ''; place(); } });
+    /* The question sits alone for a second, the outline draws around it,
+       the words fall away (the hero sentence in reverse) leaving only the
+       outline, then the outline fades and the name comes in. */
+    var head = copy.querySelector('.contact-head');
     seen(copy, function () {
-      copy.classList.add('m-draw');
-      setTimeout(function () { copy.classList.add('m-build'); }, 1500);
       setTimeout(function () {
+        if (head) {
+          /* The outline follows the question, which is wider than the column. */
+          svg.style.left = '50%'; svg.style.right = 'auto'; svg.style.translate = '-50% 0';
+          svg.style.width = (head.offsetWidth + (wideBand ? 48 : 20)) + 'px';
+        }
+        /* Redraw the layout at the outline's real size, so nothing is
+           stretched and every line draws the whole way round. */
+        var bw = svg.getBoundingClientRect().width, bh = svg.getBoundingClientRect().height;
+        if (bw && bh) {
+          svg.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
+          Array.prototype.forEach.call(svg.children, function (el, i) {
+            var r = SK[i];
+            el.setAttribute('x', r[0] * bw / 600); el.setAttribute('y', r[1] * bh / 360);
+            el.setAttribute('width', r[2] * bw / 600); el.setAttribute('height', r[3] * bh / 360);
+          });
+        }
+        copy.classList.add('m-draw');
+      }, 2100);
+      setTimeout(function () {
+        if (!head) return;
+        var ws = words(head);
+        ws.forEach(function (w, i) { w.style.animationDelay = ((ws.length - 1 - i) * 70) + 'ms'; });
+        head.classList.add('m-fall');
+      }, 4500);
+      /* With the words gone, the cells of the outline shade in. */
+      setTimeout(function () { copy.classList.add('m-build'); }, 5500);
+      setTimeout(function () {
+        if (!wideBand) {
+          copy.style.transform = '';
+          var y = midY(copy), cw = copy.getBoundingClientRect().width;
+          brand.style.transform = 'translate(' + Math.round((cw - brand.offsetWidth) / 2) + 'px, calc(-50% + ' + y + 'px))';
+          Array.prototype.forEach.call(copy.children, function (k) { if (k !== brand) k.style.transform = 'translateY(' + y + 'px)'; });
+        }
         if (wideBand) {
           /* The copy block stops moving; the logo takes over the centre. */
           copy.style.transform = '';
@@ -243,13 +285,12 @@
           Array.prototype.forEach.call(copy.children, function (k) { if (k !== brand) k.style.transform = 'translateX(' + x + 'px)'; });
         }
         copy.classList.add('m-brand');
-      }, 3600);
+      }, 7400);
       setTimeout(function () {
-        if (!wideBand) return;
         band.classList.add('m-left');
         brand.style.transform = 'translate(0, -50%)';
         setTimeout(function () { band.classList.add('m-rows'); if (showContactRows) showContactRows(); }, 450);
-      }, 5200);
+      }, 9400);
     }, 0.6);
   });
 })();

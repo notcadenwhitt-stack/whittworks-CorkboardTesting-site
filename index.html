@@ -310,7 +310,11 @@
      display:none anyway and the rules would style something nobody can see. -->
 <link rel="stylesheet" href="css/reading.css?v=18"
       media="(max-width: 900px), (max-height: 540px)">
-<link rel="stylesheet" href="css/editorial.css?v=54">
+<!-- The page-to-page animation is switched on here, in the page itself,
+     as well as in css/editorial.css. Opera skipped the animation on arrival
+     when the switch was only in the stylesheet file (tested Dec 6 2026). -->
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/editorial.css?v=60">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
      Google Fonts stylesheet (measured: assets start at 219ms, the font CSS
@@ -679,9 +683,8 @@
 
     <section class="band band-contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-copy">
-        <h2 class="band-label">Contact</h2>
+        <h2 class="band-label visually-hidden">Contact</h2>
         <p class="contact-head" id="contact-title">Have something you want built?</p>
-        <p class="contact-line">Start with a free 30 minute call. No pitch, just your business and what the site needs to do.</p>
       </div>
       <ul class="contact-rows">
         <li><a href="book.html"><span class="contact-row-name">Book a call</span> <span class="contact-row-note">Free, 30 minutes, by phone</span></a></li>
@@ -696,7 +699,7 @@
     <div class="footer-meta">
       <p class="meta">&copy; 2026 WhittWorks Studios</p>
       <p class="meta meta-end">Birmingham, Alabama</p>
-      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.whittworkstudios.com/" rel="noopener">Client login</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
+      <p class="meta footer-links"><a href="privacy.html">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="terms.html">Terms</a> <span aria-hidden="true">&middot;</span> <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">&middot;</span> <a href="https://portal.whittworkstudios.com/" rel="noopener">Client login</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/company/whittworks-studios" rel="noopener">LinkedIn</a> <span class="footer-cookie-item"><span aria-hidden="true">&middot;</span> <button class="footer-cookie" type="button" data-consent-open>Cookie settings</button></span></p>
     </div>
   </footer>
 
@@ -1324,7 +1327,7 @@
      it, and defer preserves it running after the three above regardless. -->
 <script src="js/menu.js?v=1" defer></script>
 <script src="js/stamp.js?v=3" defer></script>
-<script src="js/motion.js?v=5" defer></script>
+<script src="js/motion.js?v=9" defer></script>
 <!-- Same reasoning as js/menu.js just above: its own file, so a failure in
      board.js or hand.js cannot also strand the form's validation, and
      deferred because it only wires up static markup that is already in the

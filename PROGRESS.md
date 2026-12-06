@@ -1153,3 +1153,11 @@ Caden's calls tonight, all approved by him before release:
 - tools/lab/animation-ideas.html and tools/lab/whites.html are internal pick-lists, not built into the site.
 - editorial.css?v=54, motion.js?v=5, reveal.js?v=3, stamp.js?v=3, peek.js?v=9. Tripwires re-measured (board 3211, editorial 3187, reading 3187, noJs 2976 / 2954). All CI checks pass locally.
 - Open: Caden says the hero Book a call pill does not play the disc for him on localhost in Opera GX; it plays in headless Chrome and the Mac browser pane. Check on the live site after release.
+
+## Dec 5 2026, ~10:30 PM CT: disc fixed for Opera, closing band rework, slim footer (committed, NOT released)
+Caden's calls tonight. He said "go ahead and commit"; release still needs his go.
+- DISC IN OPERA: the arriving page skipped the whole page-to-page animation in Caden's Opera GX whenever `@view-transition { navigation: auto; }` was only in css/editorial.css. With the same rule also inline in each page's head it played 7 of 7 times, measured in his Opera. Every page that loads editorial.css now carries the inline rule. Do not move it back into the stylesheet only.
+- Closing band: just "Have something you want built?" (no line under it). Sequence: question alone and centred for a second, outline draws, words fall away last first, cells shade in, it fades, WhittWorks Studios comes in, moves aside (left on laptop, up on phone), the three rows arrive. The phone now gets the full staged sequence too.
+- The three contact rows have a hover: a light panel slides across, text and arrow step inward.
+- Footer: one slim row on laptop (59px at 1200px and wider), and on phone only the six links three across plus the copyright line (no place, no live hours). LinkedIn link added (company page from the structured data).
+- editorial.css?v=60, motion.js?v=9. Tripwires re-measured (board 3127, editorial 3080, reading 3080, noJs 2892 / 2847). Tripwires, CSP and links checks pass locally.

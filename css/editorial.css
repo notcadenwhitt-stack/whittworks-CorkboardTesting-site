@@ -1943,7 +1943,8 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   text-align: left;
 }
 .band-contact .band-label { color: rgba(255, 255, 255, 0.72); margin-bottom: var(--s4, 1.5rem); }
-.band-contact .contact-head { color: #fff; max-width: 12ch; margin: 0 0 var(--s4, 1.5rem); }
+.band-contact .contact-head { color: #fff; max-width: 12ch; margin: 0; font-size: clamp(2.6rem, 1.2rem + 5.8vw, 6.4rem); }
+@media (min-width: 901px) { .band-contact .contact-head { font-size: clamp(2.4rem, 1.2rem + 4.4vw, 4.6rem); } }
 .band-contact .contact-line { color: rgba(255, 255, 255, 0.86); max-width: 34ch; margin: 0; }
 .contact-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
 .contact-rows li { border-top: 1px solid rgba(255, 255, 255, 0.35); }
@@ -1963,7 +1964,18 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   font-size: 1.5rem;
   transition: transform 0.3s ease;
 }
-.contact-rows a:hover::after { transform: translateX(8px); }
+/* Hover: a soft white wash slides across the row from the left, the words
+   step in from the edge and the arrow steps in from the other, so it is
+   plain which of the three is under the pointer. */
+.contact-rows a { background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) no-repeat 0 0 / 0% 100%; transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.contact-row-name, .contact-row-note { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease; }
+@media (hover: hover) {
+  .contact-rows a:hover { background-size: 100% 100%; }
+  .contact-rows a:hover .contact-row-name, .contact-rows a:hover .contact-row-note { transform: translateX(1rem); }
+  .contact-rows a:hover .contact-row-note { color: #fff; }
+  .contact-rows a:hover::after { transform: translateX(-1rem); }
+}
+.contact-rows a:focus-visible { background-size: 100% 100%; }
 .contact-row-name {
   grid-area: name;
   font-family: var(--display);
@@ -1974,10 +1986,38 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
 .contact-row-note { grid-area: note; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; overflow-wrap: anywhere; }
 .editorial .band-contact :focus-visible { outline-color: #fff; }
 @media (min-width: 901px) {
-  .editorial .band-contact { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .editorial .band-contact { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+}
+/* Laptop footer: one slim row. The name, place and hours sit on the left
+   and the links on the right. With a mouse the links do not need the tall
+   touch padding, so the row can be thin. */
+@media (min-width: 1200px) {
+  .site-footer .footer-meta { flex: 1; flex-wrap: nowrap; align-items: center; gap: 0 1rem; }
+  .site-footer .meta { font-size: 0.75rem; letter-spacing: 0.09em; white-space: nowrap; }
+  .site-footer .footer-links { margin-left: auto; }
+}
+@media (min-width: 901px) {
+  .editorial .site-footer { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .site-footer .footer-meta { row-gap: 0; }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .editorial .site-footer .meta a, .editorial .site-footer .footer-cookie { padding-top: 0.55rem; padding-bottom: 0.55rem; min-height: 0; }
+}
+/* Phone footer: only what a phone visitor uses. The six links sit three
+   across with a 28px touch height (the standard asks for 24), and the
+   copyright line closes it underneath. The place and the live hours line
+   are laptop only. */
+@media (max-width: 600px) {
+  .editorial .site-footer { padding-top: 0.6rem; padding-bottom: 0.7rem; }
+  .site-footer .footer-meta { flex-direction: column; align-items: stretch; gap: 0.35rem; width: 100%; }
+  .site-footer .meta { font-size: 0.6875rem; letter-spacing: 0.08em; }
+  .site-footer .meta-end { display: none; }
+  .site-footer .footer-links { order: -1; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 0.5rem; }
+  .site-footer .footer-meta > .meta:first-child { color: var(--muted); padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+  .editorial .site-footer .meta a, .editorial .site-footer .footer-cookie { padding-top: 0.4rem; padding-bottom: 0.4rem; min-height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contact-rows a::after { transition: none; }
+  .contact-rows a, .contact-rows a::after, .contact-row-name, .contact-row-note { transition: none; }
 }
 
 /* --- 2026-12-05: entrance and hover motion (js/motion.js) ---------------
@@ -2057,19 +2097,24 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   /* 16. Closing band: sketch, build, then the name. */
   .m-sketch { position: relative; }
   .contact-sketch { position: absolute; inset: -1.25rem -1.5rem; width: calc(100% + 3rem); height: calc(100% + 2.5rem); pointer-events: none; transition: opacity 0.7s ease; }
-  .contact-sketch rect { fill: rgba(255, 255, 255, 0); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .contact-sketch rect { fill: rgba(255, 255, 255, 0); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
   .m-draw .contact-sketch rect { animation: sketch-draw 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: calc(var(--i) * 140ms); }
-  .m-build .contact-sketch rect { stroke-dashoffset: 0; animation: sketch-fill 0.6s ease forwards; animation-delay: calc(var(--i) * 260ms); }
+  .m-build .contact-sketch rect { stroke-dashoffset: 0; opacity: 1; animation: sketch-fill 0.6s ease forwards; animation-delay: calc(var(--i) * 160ms); }
   .m-build .contact-sketch rect:first-child { animation: none; }
-  @keyframes sketch-draw { to { stroke-dashoffset: 0; } }
+  @keyframes sketch-draw { from { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
   @keyframes sketch-fill { to { fill: rgba(255, 255, 255, 0.13); } }
+  .contact-head.m-fall .m-w { display: inline-block; animation: m-fall 0.6s cubic-bezier(0.7, 0, 0.8, 0.3) forwards; }
+  @keyframes m-fall { to { opacity: 0; transform: translateY(0.4em); filter: blur(6px); } }
   .m-sketch > :not(.contact-sketch):not(.contact-brand) { position: relative; transition: opacity 0.6s ease; }
-  .m-brand > :not(.contact-brand) { opacity: 0; }
-  .contact-brand { position: absolute; left: 0; top: 50%; width: max-content; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: clamp(0.75rem, 1.5vw, 1.25rem); color: #fff; opacity: 0; transform: translate(0, -50%); transition: opacity 0.8s ease 0.4s; pointer-events: none; }
+  .m-brand > :not(.contact-brand) { opacity: 0; pointer-events: none; }
+  .contact-brand { position: absolute; left: 0; top: 50%; width: max-content; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: clamp(0.75rem, 1.5vw, 1.25rem); color: #fff; opacity: 0; transform: translate(0, -50%); transition: opacity 0.8s ease 0.7s; pointer-events: none; }
   .m-brand .contact-brand { opacity: 1; }
   /* Wide screens: staged in the middle first, rows held back. */
   .m-stage .contact-copy { text-align: center; }
   .m-stage .contact-copy .contact-head, .m-stage .contact-copy .contact-line { margin-left: auto; margin-right: auto; }
+  /* Staged, the question is larger than its column allows, so it is
+     centred on the column and let run past both edges. */
+  .m-stage .contact-copy .contact-head { font-size: clamp(2.6rem, 1.2rem + 5.8vw, 6.4rem); width: max-content; position: relative; left: 50%; translate: -50% 0; margin: 0; }
   .m-stage .contact-rows { opacity: 0; transition: opacity 0.5s ease; }
   .m-stage.m-rows .contact-rows { opacity: 1; }
   .m-stage.m-left .contact-brand { transition: opacity 0.8s ease 0.4s, transform 1s cubic-bezier(0.7, 0, 0.2, 1); }
