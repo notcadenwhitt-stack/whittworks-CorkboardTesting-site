@@ -1197,3 +1197,8 @@ Caden: "go ahead with everything", then "yes do all of those things please. no d
 Caden chose "Commit and release now" on the decision card.
 - The "Event Management & Coordination" row is gone from the home page Services list and from services.html. The Services descriptions end "add-on tools and consulting."
 - Tripwires re-measured (board 3094, editorial 3004, reading 3004, noJs 2835 / 2747).
+
+## Dec 6 2026, ~5:30 PM CT: Slim cookie banner and Josh's quote (tenth release)
+Caden: "can we make my cookie banner look a little better too", then pasted Josh's quote, then "I like it" to the release question.
+- Cookie banner: one slim line on the paper background with a hairline under it. Accept and Reject are two identical outlined pills (equal weight is required), so the page keeps one dark pill. The full button names stay in a visually hidden span. Phone: the question, then one row of controls. Styles are the last cookie block in editorial.css (v=72).
+- level-up.html carries Josh's quote word for word in a "From the client" band, credited "Josh Whitt, Director, Level Up Men's Conference". Never edit or trim a client's quote without asking.

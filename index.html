@@ -314,7 +314,7 @@
      as well as in css/editorial.css. Opera skipped the animation on arrival
      when the switch was only in the stylesheet file (tested Dec 6 2026). -->
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/editorial.css?v=71">
+<link rel="stylesheet" href="css/editorial.css?v=72">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
      Google Fonts stylesheet (measured: assets start at 219ms, the font CSS
@@ -493,8 +493,8 @@
       <h2 class="cookie-heading visually-hidden">Cookies on WhittWorks Studios</h2>
       <p>This site uses a few essential settings. May I also use analytics cookies to see how the site is used and whether my ads work?</p>
       <div class="cookie-actions">
-        <button class="cookie-btn" type="button" data-consent="granted">Accept analytics cookies</button>
-        <button class="cookie-btn" type="button" data-consent="denied">Reject analytics cookies</button>
+        <button class="cookie-btn" type="button" data-consent="granted">Accept<span class="visually-hidden"> analytics cookies</span></button>
+        <button class="cookie-btn" type="button" data-consent="denied">Reject<span class="visually-hidden"> analytics cookies</span></button>
         <a class="cookie-link" href="privacy.html#analytics-title">View cookies</a>
       </div>
     </div>
