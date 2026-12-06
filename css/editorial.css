@@ -2016,6 +2016,16 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
   .site-footer .footer-meta > .meta:first-child { color: var(--muted); padding-top: 0.5rem; border-top: 1px solid var(--rule); }
   .editorial .site-footer .meta a, .editorial .site-footer .footer-cookie { padding-top: 0.4rem; padding-bottom: 0.4rem; min-height: 28px; }
 }
+/* Phone tidy-up (Dec 5 scan): the founder line under the hero repeated
+   the caption under the portrait just below it; the legal pages had tall
+   gaps around one-paragraph sections; and links inside legal text were
+   21px tall, under the 24px touch minimum. */
+@media (max-width: 600px) {
+  .hero-bottom { display: none; }
+  .editorial .policy-band { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .policy-band .band-label { margin-bottom: 0.75rem; }
+}
+.policy-band p a, .policy-band li a { padding: 0.2rem 0; }
 @media (prefers-reduced-motion: reduce) {
   .contact-rows a, .contact-rows a::after, .contact-row-name, .contact-row-note { transition: none; }
 }

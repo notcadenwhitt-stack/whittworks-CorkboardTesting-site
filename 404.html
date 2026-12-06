@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing pinned here | WhittWorks Studios</title>
+<title>Page not found | WhittWorks Studios</title>
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#04367B">
+<meta name="theme-color" content="#FAF9F6">
 
 <!-- The other two pages carry a policy and this one did not, which is
      backwards: GitHub Pages serves this file for every unmatched path under
@@ -27,12 +27,10 @@
      typos, by stale links, and by scanners probing for /wp-login.php, and
      none of those visitors asked for 1.6MB of photographed paper.
 
-     So there is no board here. No cork, no scans, no camera, no scripts:
-     one white card on the brand navy, drawn entirely in CSS, carrying the W
-     mark inline. The only fetches are League Spartan (22KB, the same file the
-     home page preloads, so it is warm in the cache on the way home) and the
-     favicon. Rebranded 2026-10-28 to the blue logo; the Permanent Marker and
-     Space Mono look it used to share with the board is gone.
+     So there is no board here and no scripts. Restyled 2026-12-05 to the
+     clean site's look: off-white paper, Fraunces heading, Bricolage text,
+     the ink pill, and two plain links. The only fetches are the two font
+     files the rest of the site already uses, and the favicon.
 
      Every URL here is ROOT-ABSOLUTE (/assets/...). Pages serves this file at
      whatever path was missed, so /wp-admin/login.php resolved a relative
@@ -51,91 +49,129 @@
 
 <style>
 @font-face {
-  font-family: "League Spartan";
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/assets/fonts/league-spartan-latin.woff2") format("woff2");
+  src: url("/assets/fonts/fraunces-latin.woff2") format("woff2");
 }
 :root {
-  --display: "League Spartan", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+  --text: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --head: "Fraunces", Georgia, serif;
   --brand: #004AAD;
   --brand-deep: #04367B;
   --ink: #0B1B33;
+  --paper: #FAF9F6;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6vh 5vw;
-  font-family: var(--display);
+  font-family: var(--text);
   color: var(--ink);
-  background: radial-gradient(120% 100% at 30% 15%, #0a4a9e 0%, var(--brand-deep) 45%, #021f4a 100%);
+  background: var(--paper);
+  border-top: 4px solid var(--brand);
 }
-.card {
-  width: min(540px, 100%);
-  padding: 40px 40px 34px;
-  background: #ffffff;
-  border-top: 6px solid var(--brand);
-  box-shadow: 0 18px 50px rgba(2, 15, 40, 0.45);
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
 }
-.mark { display: block; width: 92px; height: auto; margin-bottom: 26px; }
-h1 {
-  margin: 0;
-  font-weight: 800;
-  font-size: clamp(64px, 16vw, 104px);
-  line-height: 0.9;
-  color: var(--brand-deep);
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 clamp(2.5rem, 9vh, 6rem);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
 }
+.mark { display: block; width: 44px; height: auto; }
 .said {
-  margin: 18px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brand);
 }
-p.note { margin: 16px 0 0; font-size: 17px; line-height: 1.55; }
+h1 {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+p.note { max-width: 34rem; margin: 1.25rem 0 0; font-size: 1.125rem; line-height: 1.55; }
 .home {
-  display: inline-block;
-  margin-top: 26px;
-  padding: 0.8em 1.4em;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffffff;
-  background: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 48px;
+  margin-top: 2rem;
+  padding: 0.3rem 1.6rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: transform 0.15s ease;
 }
-.home:hover { background: var(--brand-deep); }
-.sig {
-  margin: 30px 0 0;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(11, 27, 51, 0.6);
+.home::before {
+  content: "\2190";
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
 }
+.home:hover { transform: translateY(-2px); }
+.more { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.more a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 27, 51, 0.3);
+  text-underline-offset: 0.3em;
+}
+.more a::after { content: "\00a0\2192"; }
+.more a:hover { text-decoration-color: var(--brand); }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-@media (max-width: 520px) { .card { padding: 30px 24px 26px; } }
+@media (prefers-reduced-motion: reduce) { .home { transition: none; } }
 </style>
 </head>
 <body>
 
-<main class="card">
-  <svg class="mark" viewBox="0 0 925.304 554" aria-hidden="true" focusable="false"><polygon fill="#004AAD" points="0,0 302.623,0 433.584,226.992 564.606,0 867.151,0 814.865,90.982 616.133,91.064 433.324,407.49 250.635,90 51.973,90"/><polygon fill="#004AAD" points="95.842,166 199.999,166 386.199,488.565 349.291,554 319.879,554"/><polygon fill="#004AAD" points="667.186,166 771.341,166 632.328,405.789 580.513,316.111"/><polygon fill="#004AAD" points="515.022,368.195 584.544,488.545 547.314,554 518.291,554 463.031,458.237"/><polygon fill="#04367B" points="302.623,0 360.755,0 462.715,176.576 433.6,227.02"/><polygon fill="#04367B" points="867.151,0 925.304,0 873.592,90 815.43,90"/><polygon fill="#04367B" points="616.179,91 674.381,91 543.991,317.847 643.012,489.006 605.496,554 547.314,554 584.544,488.545 515.094,368.321 407.207,554 349.291,554 386.199,488.565 199.999,166 256.483,166 402.746,419.323 436.31,402.302"/><polygon fill="#04367B" points="771.341,166 829.485,166 662.066,456.661 632.506,405.481"/></svg>
-  <h1>404</h1>
-  <p class="said">Nothing pinned here</p>
+<main class="page">
+  <a class="name" href="/" aria-label="WhittWorks Studios, home"><svg class="mark" viewBox="0 0 925.304 554" aria-hidden="true" focusable="false"><polygon fill="#004AAD" points="0,0 302.623,0 433.584,226.992 564.606,0 867.151,0 814.865,90.982 616.133,91.064 433.324,407.49 250.635,90 51.973,90"/><polygon fill="#004AAD" points="95.842,166 199.999,166 386.199,488.565 349.291,554 319.879,554"/><polygon fill="#004AAD" points="667.186,166 771.341,166 632.328,405.789 580.513,316.111"/><polygon fill="#004AAD" points="515.022,368.195 584.544,488.545 547.314,554 518.291,554 463.031,458.237"/><polygon fill="#04367B" points="302.623,0 360.755,0 462.715,176.576 433.6,227.02"/><polygon fill="#04367B" points="867.151,0 925.304,0 873.592,90 815.43,90"/><polygon fill="#04367B" points="616.179,91 674.381,91 543.991,317.847 643.012,489.006 605.496,554 547.314,554 584.544,488.545 515.094,368.321 407.207,554 349.291,554 386.199,488.565 199.999,166 256.483,166 402.746,419.323 436.31,402.302"/><polygon fill="#04367B" points="771.341,166 829.485,166 662.066,456.661 632.506,405.481"/></svg><span>WhittWorks Studios</span></a>
+  <p class="said">Error 404</p>
+  <h1>That page is not here.</h1>
   <p class="note">
-    That address is not on the board. It was moved, mistyped, or never there
-    at all. The whole studio lives on one page.
+    The address was moved, mistyped, or never existed. The site itself is
+    fine, and everything is a click away.
   </p>
-  <a class="home" href="/">&larr; Back to the studio</a>
-  <p class="sig">WhittWorks Studios &middot; Birmingham, Alabama</p>
+  <a class="home" href="/">Back to the site</a>
+  <ul class="more">
+    <li><a href="/work.html">Portfolio</a></li>
+    <li><a href="/book.html">Book a call</a></li>
+  </ul>
 </main>
 
 </body>
