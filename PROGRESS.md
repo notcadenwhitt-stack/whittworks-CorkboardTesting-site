@@ -1181,3 +1181,14 @@ Caden's go: "check it, then push. Then give me the link so that I can give it to
 - The site has no Google tag (PostHog only, behind consent), so Google Ads cannot count conversions yet. Caden's decision.
 - Plan cards: "a month" stays on the price line and the cards line up at every width.
 - editorial.css?v=68. Tripwires re-measured (board 3131, editorial 3040, reading 3040, noJs 2896 / 2807). New pages added to build.py PAGES and the CSP baseline.
+
+## Dec 6 2026, ~4:40 PM CT: Google tag behind consent, descriptive heading, service pages, Level Up case study (eighth release)
+Caden: "go ahead with everything", then "yes do all of those things please. no dont do event cordination". Research: project files client-pipeline/SEO-RESEARCH.md.
+- js/gtag.js loads Google Analytics 4 (G-DR3FB03LW2) only after Accept on the cookie banner. Accept allows analytics and ad measurement; ad personalisation stays denied and Google signals is off. It reports generate_lead on thanks.html and on a sent message. Reject disables it and deletes Google's cookies. It does nothing when the CI test hook is set.
+- The cookie banner, js/consent.js and js/gtag.js are on every page that runs scripts. privacy, terms, accessibility and 404 stay script-free. book.html keeps to one screen with the banner showing.
+- CSP on those pages gained only *.googletagmanager.com, *.google-analytics.com and *.analytics.google.com. Checked in a real browser: zero violations, nothing to Google before Accept.
+- Banner wording now says "...how the site is used and whether my ads work". privacy.html explains Google Analytics.
+- Home page: the h1 is the descriptive sentence (Trussville and Pell City); the name lockup is a paragraph and looks the same. Title, description and schema areaServed name the service towns.
+- New pages: web-design.html, consulting.html, level-up.html (case study). The spot for Josh's quote is an HTML comment; never write one for him. Caden said no to an event coordination page.
+- editorial.css?v=71. Tripwires re-measured (board 3194, editorial 3104, reading 3104, noJs 2935 / 2847).
+- Caden's side: mark generate_lead as a key event in GA4, link GA4 to Google Ads, set Cal.com Redirect on booking to /thanks.html.

@@ -68,7 +68,9 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
@@ -76,14 +78,18 @@
     ],
     "script-src": [
       "'self'",
-      "'sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY='"
+      "'sha256-o31nqSUAN23Q8M/B1r9z/fISabDt6htHL09+NW1dPtY='",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
       "https://formspree.io",
-      "https://us.i.posthog.com"
+      "https://us.i.posthog.com",
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
@@ -166,20 +172,25 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
-      "'none'"
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
@@ -208,20 +219,25 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
-      "'none'"
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
@@ -239,20 +255,26 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
-      "https://formspree.io"
+      "https://formspree.io",
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "frame-src": [
       "https://cal.com",
@@ -275,20 +297,25 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
-      "'none'"
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
@@ -306,20 +333,25 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
-      "'none'"
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
@@ -337,20 +369,133 @@
     ],
     "img-src": [
       "'self'",
-      "data:"
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
     ],
     "style-src": [
       "'self'",
       "'unsafe-inline'"
     ],
     "script-src": [
-      "'self'"
+      "'self'",
+      "https://*.googletagmanager.com"
     ],
     "font-src": [
       "'self'"
     ],
     "connect-src": [
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
       "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "web-design.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'",
+      "https://*.googletagmanager.com"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "consulting.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'",
+      "https://*.googletagmanager.com"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
+  },
+  "level-up.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'",
+      "https://*.googletagmanager.com"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
     ],
     "base-uri": [
       "'self'"
