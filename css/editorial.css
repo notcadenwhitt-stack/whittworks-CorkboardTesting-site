@@ -1959,3 +1959,21 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
 }
 .thanks-lead { font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin: 0 0 2rem; }
 .thanks-main > p:last-child { margin: 0; }
+
+.editorial.cookie-top { min-height: 0; overflow: visible; }
+.editorial .privacy-head + .cookie-banner { border-top: 0; }
+.policy-band code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+
+.editorial h1.hero-statement { font-family: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; color: inherit; }
+.editorial p.wordmark { font-weight: 400; }
+
+.lu-recap { max-width: 46rem; margin: 0; }
+.lu-recap figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+@media (hover: hover) {
+  .index-row:hover .process-link { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.7); }
+  .index-row:hover .index-note a { color: #fff; }
+}
+
+body.book-body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+body.book-body > .editorial.book-page { flex: 1 1 0; height: auto; min-height: 0; }
+body.book-body > .editorial.cookie-top { flex: none; }
