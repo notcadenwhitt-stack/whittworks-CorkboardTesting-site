@@ -159,7 +159,7 @@
     var ticks = [max, 0];
     if (min < 0) ticks.push(min);
     ticks.forEach(function (t) {
-      svg.appendChild(svgEl("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: t === 0 ? "#0B1B33" : "rgba(11,27,51,0.12)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: t === 0 ? "#15141A" : "rgba(21,20,26,0.1)", "stroke-width": 1 }));
       var label = svgEl("text", { x: left - 6, y: y(t) + 4, "text-anchor": "end" });
       label.textContent = short(t);
       svg.appendChild(label);
@@ -172,9 +172,9 @@
       var y0 = y(0), y1 = y(v);
       var h = Math.max(1, Math.abs(y1 - y0));
       var bar = svgEl("rect", {
-        x: x, y: Math.min(y0, y1), width: bw, height: h, rx: 2,
-        fill: v >= 0 ? "#004AAD" : "#EEF3FB",
-        stroke: v >= 0 ? "none" : "#04367B", "stroke-width": v >= 0 ? 0 : 1
+        x: x, y: Math.min(y0, y1), width: bw, height: h, rx: 4,
+        fill: v >= 0 ? "#2E2257" : "#FFCFBB",
+        stroke: v >= 0 ? "none" : "#4F2A1B", "stroke-width": v >= 0 ? 0 : 1
       });
       var t = svgEl("title", {});
       t.textContent = MONTHS[i] + ": " + money(v);
