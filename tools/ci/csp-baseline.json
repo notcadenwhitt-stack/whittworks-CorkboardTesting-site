@@ -506,5 +506,36 @@
     "object-src": [
       "'none'"
     ]
+  },
+  "scistudy/calculator/index.html": {
+    "default-src": [
+      "'self'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "script-src": [
+      "'self'"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'none'"
+    ],
+    "object-src": [
+      "'none'"
+    ]
   }
 }

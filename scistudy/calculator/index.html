@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SciStudy profit calculator - WhittWorks Studios</title>
+<meta name="description" content="Move the sliders to see what SciStudy could make each month and each year.">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../assets/fonts/fraunces-latin.woff2") format("woff2");
+}
+:root {
+  --paper: #FAF9F6;
+  --card: #ffffff;
+  --ink: #0B1B33;
+  --brand: #004AAD;
+  --brand-deep: #04367B;
+  --tint: #EEF3FB;
+  --rule: rgba(11, 27, 51, 0.14);
+  --muted: rgba(11, 27, 51, 0.66);
+  --ok: #1a8a47;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 120px; }
+.top { margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin: 0 0 8px;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  line-height: 1.08;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.lead { margin: 0; max-width: 46rem; color: var(--muted); font-size: 1.0625rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.controls .card + .card { margin-top: 14px; }
+h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.1875rem;
+  margin: 0 0 14px;
+}
+.field { margin: 0 0 18px; }
+.field:last-child { margin-bottom: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.field label { font-weight: 500; }
+.field output { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--brand-deep); white-space: nowrap; }
+.hint { margin: 4px 0 0; font-size: 0.8125rem; color: var(--muted); }
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+input[type="range"]:focus { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: var(--radius); background: linear-gradient(to right, var(--brand) var(--fill, 50%), var(--tint) var(--fill, 50%)); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: var(--radius); background: var(--tint); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: var(--radius); background: var(--brand); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px; height: 24px; margin-top: -9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--brand);
+  box-shadow: 0 1px 3px rgba(11, 27, 51, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--brand);
+  box-shadow: 0 1px 3px rgba(11, 27, 51, 0.25);
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(0, 74, 173, 0.25); }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(0, 74, 173, 0.25); }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 18px; }
+.toggle label { font-weight: 500; cursor: pointer; }
+.switch { position: relative; flex: none; width: 48px; height: 28px; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.switch span {
+  position: absolute; inset: 0;
+  border-radius: 14px;
+  background: var(--rule);
+  transition: background 0.15s;
+  pointer-events: none;
+}
+.switch span::after {
+  content: "";
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(11, 27, 51, 0.3);
+  transition: transform 0.15s;
+}
+.switch input:checked + span { background: var(--brand); }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { box-shadow: 0 0 0 4px rgba(0, 74, 173, 0.25); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn {
+  appearance: none;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  background: var(--brand);
+  color: #ffffff;
+}
+.btn:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn.ghost:hover { background: var(--tint); color: var(--brand-deep); }
+.btn:focus-visible { outline: 3px solid rgba(0, 74, 173, 0.35); outline-offset: 2px; }
+.results { position: sticky; top: 16px; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat { border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px; background: var(--paper); }
+.stat.main { background: var(--tint); border-color: rgba(0, 74, 173, 0.25); }
+.stat p { margin: 0; }
+.stat .k { font-size: 0.8125rem; color: var(--muted); }
+.stat .v { font-size: clamp(1.25rem, 2.6vw, 1.625rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; margin-top: 2px; }
+.pos { color: var(--ok); }
+.neg { color: var(--brand-deep); }
+.facts { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--rule); }
+.facts li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.facts strong { font-variant-numeric: tabular-nums; text-align: right; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 4px 0 6px; }
+.chart-head h3 { font-size: 0.9375rem; margin: 0; font-weight: 600; }
+.legend { font-size: 0.8125rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.legend .lp { background: var(--brand); }
+.legend .ln { background: var(--tint); border: 1px solid var(--brand-deep); }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: inherit; font-size: 12px; fill: var(--muted); }
+details { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+summary:focus-visible { outline: 3px solid rgba(0, 74, 173, 0.35); outline-offset: 2px; border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+th, td { padding: 7px 0; border-bottom: 1px solid var(--rule); text-align: left; }
+td:last-child, th:last-child { text-align: right; }
+th { font-weight: 600; }
+tr.total td { font-weight: 700; border-bottom: 0; }
+.note { font-size: 0.8125rem; color: var(--muted); margin: 14px 0 0; }
+.foot { margin-top: 28px; font-size: 0.8125rem; color: var(--muted); }
+.foot a { color: var(--brand); }
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: none;
+  background: var(--ink); color: #ffffff;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+}
+.bar div { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+.bar b { font-weight: 700; }
+.copied { font-size: 0.8125rem; color: var(--ok); align-self: center; min-height: 1em; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .results { position: static; order: -1; }
+  .bar { display: block; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 20px 14px 110px; }
+  .card { padding: 16px; }
+  .big { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stat.main { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">SciStudy</p>
+    <h1>What could SciStudy make?</h1>
+    <p class="lead">Move the sliders and the numbers update. It starts on the numbers from our December 2026 projections: $20 a semester, 1 in 4 students paying, and the $200 a month Claude plan with its $200 of API credit.</p>
+  </header>
+
+  <div class="grid">
+    <section class="results" aria-labelledby="results-title">
+      <div class="card">
+        <h2 id="results-title">The results</h2>
+        <div class="big">
+          <div class="stat main">
+            <p class="k">Profit in a busy school month</p>
+            <p class="v" id="out-month">$0</p>
+          </div>
+          <div class="stat">
+            <p class="k">Profit in a summer month</p>
+            <p class="v" id="out-summer">$0</p>
+          </div>
+          <div class="stat">
+            <p class="k">Profit for the year</p>
+            <p class="v" id="out-year">$0</p>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><span>Break even in a busy month</span><strong id="out-be">0</strong></li>
+          <li><span>AI use passes the API credit at</span><strong id="out-credit">0</strong></li>
+          <li><span>Paying students in a busy month</span><strong id="out-paying">0</strong></li>
+          <li><span>Profit per paying student, before fixed costs</span><strong id="out-unit">$0</strong></li>
+        </ul>
+        <div class="chart-head">
+          <h3>Profit by month over a year</h3>
+          <span class="legend"><i class="lp"></i>profit<i class="ln"></i>loss</span>
+        </div>
+        <svg id="chart" viewBox="0 0 600 250" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">Bar chart of profit for each month of the year.</desc></svg>
+        <details>
+          <summary>See a busy month line by line</summary>
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Per month</th></tr></thead>
+            <tbody id="breakdown"></tbody>
+          </table>
+        </details>
+        <p class="note">A busy month is October or April, when the most students are active. Summer runs at about 20% of that, and the year follows the school calendar (Jan 40%, Feb 70%, Mar 90%, Apr 100%, May 40%, Jun and Jul 20%, Aug 60%, Sep 90%, Oct and Nov 100%, Dec 60%). Email and the tools that grow with students are included at their real price steps.</p>
+      </div>
+    </section>
+
+    <section class="controls" id="controls" aria-label="Calculator settings">
+      <div class="card">
+        <h2>Students</h2>
+        <div class="field">
+          <div class="field-top"><label for="students">Active students at the busiest point</label><output for="students" id="students-out"></output></div>
+          <input type="range" id="students" name="students" min="0" max="10000" step="10" value="1000">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="paying">Share who pay</label><output for="paying" id="paying-out"></output></div>
+          <input type="range" id="paying" name="paying" min="5" max="50" step="1" value="25">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="price">Price per semester</label><output for="price" id="price-out"></output></div>
+          <input type="range" id="price" name="price" min="10" max="50" step="1" value="20">
+          <p class="hint">A semester counts as 4 school months, so $20 is $5 a month.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Claude</h2>
+        <div class="toggle">
+          <label for="plan">SciStudy pays the $200 a month Claude plan</label>
+          <span class="switch"><input type="checkbox" id="plan" name="plan" checked><span></span></span>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="credit">Free API credit each month</label><output for="credit" id="credit-out"></output></div>
+          <input type="range" id="credit" name="credit" min="0" max="500" step="10" value="200">
+          <p class="hint">AI use up to this amount costs nothing. Above it we pay normal API prices.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="aipaid">AI cost per paying student a month</label><output for="aipaid" id="aipaid-out"></output></div>
+          <input type="range" id="aipaid" name="aipaid" min="0" max="1" step="0.005" value="0.245">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="aifree">AI cost per free student a month</label><output for="aifree" id="aifree-out"></output></div>
+          <input type="range" id="aifree" name="aifree" min="0" max="0.5" step="0.005" value="0.115">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ads, fees and other costs</h2>
+        <div class="field">
+          <div class="field-top"><label for="ads">Ad money per free student a month</label><output for="ads" id="ads-out"></output></div>
+          <input type="range" id="ads" name="ads" min="0" max="0.5" step="0.0025" value="0.0875">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="tts">Voice reading per paying student a month</label><output for="tts" id="tts-out"></output></div>
+          <input type="range" id="tts" name="tts" min="0" max="0.25" step="0.005" value="0.025">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="commission">Creator commission</label><output for="commission" id="commission-out"></output></div>
+          <input type="range" id="commission" name="commission" min="0" max="30" step="1" value="10">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="fromcreators">Paying students who come from creators</label><output for="fromcreators" id="fromcreators-out"></output></div>
+          <input type="range" id="fromcreators" name="fromcreators" min="0" max="100" step="5" value="30">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="feepct">Card fee percent</label><output for="feepct" id="feepct-out"></output></div>
+          <input type="range" id="feepct" name="feepct" min="0" max="5" step="0.1" value="2.9">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="feefix">Card fee per payment</label><output for="feefix" id="feefix-out"></output></div>
+          <input type="range" id="feefix" name="feefix" min="0" max="1" step="0.05" value="0.3">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="fixed">Other fixed costs a month</label><output for="fixed" id="fixed-out"></output></div>
+          <input type="range" id="fixed" name="fixed" min="0" max="500" step="0.25" value="25.75">
+          <p class="hint">Domain, Google Workspace, GitHub and the Apple developer account.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="copy">Copy a link to these numbers</button>
+          <button type="button" class="btn ghost" id="reset">Reset</button>
+          <span class="copied" id="copied" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">These are estimates from the SciStudy projections, not promises. Built by <a href="../../index.html">WhittWorks Studios</a>.</p>
+</main>
+
+<div class="bar" aria-hidden="true"><div><span>Busy month <b id="bar-month">$0</b></span><span>Year <b id="bar-year">$0</b></span></div></div>
+
+<script src="../../js/scistudy-calculator.js" defer></script>
+</body>
+</html>
