@@ -9,7 +9,7 @@
   var EMAILS_PER_STUDENT = 15;
   var SEARCH_LIMIT = 100000;
 
-  var RANGES = ["students", "paying", "price", "credit", "aipaid", "aifree", "ads", "tts", "commission", "fromcreators", "feepct", "feefix", "fixed"];
+  var RANGES = ["students", "paying", "price", "credit", "aipaid", "aifree", "ads", "tts", "commission", "fromcreators", "feepct", "feefix", "fixed", "team", "marketing", "gpus", "gpucost", "payouts"];
   var defaults = {};
   var els = {};
 
@@ -51,7 +51,12 @@
     fromcreators: function (v) { return v + "%"; },
     feepct: function (v) { return v.toFixed(1) + "%"; },
     feefix: function (v) { return "$" + v.toFixed(2); },
-    fixed: function (v) { return money(v, 2); }
+    fixed: function (v) { return money(v, 2); },
+    team: function (v) { return money(v); },
+    marketing: function (v) { return money(v); },
+    gpus: function (v) { return v === 1 ? "1 server" : v + " servers"; },
+    gpucost: function (v) { return money(v); },
+    payouts: function (v) { return money(v); }
   };
 
   function read() {
@@ -95,8 +100,12 @@
     r.step = stepTools(n);
     r.plan = s.plan ? PLAN_COST : 0;
     r.fixed = s.fixed;
+    r.team = s.team;
+    r.marketing = s.marketing;
+    r.gpu = s.gpus * s.gpucost;
+    r.payouts = s.payouts;
     r.revenue = r.subs + r.ads;
-    r.costs = r.aiNet + r.tts + r.fees + r.creator + r.email + r.step + r.plan + r.fixed;
+    r.costs = r.aiNet + r.tts + r.fees + r.creator + r.email + r.step + r.plan + r.fixed + r.team + r.marketing + r.gpu;
     r.profit = r.revenue - r.costs;
     return r;
   }
@@ -189,7 +198,10 @@
       ["Email", -r.email],
       ["Tools that grow with students", -r.step],
       ["Claude plan", -r.plan],
-      ["Other fixed costs", -r.fixed]
+      ["Other fixed costs", -r.fixed],
+      ["Team pay", -r.team],
+      ["Marketing and ads", -r.marketing],
+      ["GPU servers", -r.gpu]
     ];
     var body = els.breakdown;
     body.textContent = "";
@@ -210,6 +222,16 @@
     b.textContent = money(r.profit, 2);
     tr.appendChild(a); tr.appendChild(b);
     body.appendChild(tr);
+    [["Member payouts", -r.payouts], ["Left in the bank", r.profit - r.payouts]].forEach(function (row, i) {
+      var t = document.createElement("tr");
+      if (i === 1) t.className = "total";
+      var c1 = document.createElement("td");
+      var c2 = document.createElement("td");
+      c1.textContent = row[0];
+      c2.textContent = money(row[1], 2);
+      t.appendChild(c1); t.appendChild(c2);
+      body.appendChild(t);
+    });
   }
 
   function syncUrl(s) {
@@ -259,6 +281,8 @@
     var unit = s.price / SCHOOL_MONTHS - (s.feepct / 100 * s.price + s.feefix) / SCHOOL_MONTHS
       - s.price / SCHOOL_MONTHS * s.fromcreators / 100 * s.commission / 100 - s.aipaid - s.tts;
     setValue("out-unit", money(unit, 2) + " a month");
+    var cash = year - s.payouts * 12;
+    setValue("out-cash", money(cash), cash);
 
     drawChart(byMonth);
     breakdown(busy);

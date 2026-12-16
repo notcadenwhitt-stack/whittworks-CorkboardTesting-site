@@ -246,6 +246,7 @@ tr.total td { font-weight: 700; border-bottom: 0; }
           <li><span>AI use passes the API credit at</span><strong id="out-credit">0</strong></li>
           <li><span>Paying students in a busy month</span><strong id="out-paying">0</strong></li>
           <li><span>Profit per paying student, before fixed costs</span><strong id="out-unit">$0</strong></li>
+          <li><span>Left in the bank for the year after member payouts</span><strong id="out-cash">$0</strong></li>
         </ul>
         <div class="chart-head">
           <h3>Profit by month over a year</h3>
@@ -332,6 +333,34 @@ tr.total td { font-weight: 700; border-bottom: 0; }
           <div class="field-top"><label for="fixed">Other fixed costs a month</label><output for="fixed" id="fixed-out"></output></div>
           <input type="range" id="fixed" name="fixed" min="0" max="500" step="0.25" value="25.75">
           <p class="hint">Domain, Google Workspace, GitHub and the Apple developer account.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Things the projections leave out</h2>
+        <p class="hint">These all start at $0 so the page matches the projections. Slide them up to see what changes.</p>
+        <div class="field">
+          <div class="field-top"><label for="team">Team pay a month</label><output for="team" id="team-out"></output></div>
+          <input type="range" id="team" name="team" min="0" max="20000" step="100" value="0">
+          <p class="hint">Founder or staff pay, all together.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="marketing">Marketing and paid ads a month</label><output for="marketing" id="marketing-out"></output></div>
+          <input type="range" id="marketing" name="marketing" min="0" max="10000" step="50" value="0">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="gpus">GPU servers for our own AI model</label><output for="gpus" id="gpus-out"></output></div>
+          <input type="range" id="gpus" name="gpus" min="0" max="10" step="1" value="0">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="gpucost">Cost per GPU server a month</label><output for="gpucost" id="gpucost-out"></output></div>
+          <input type="range" id="gpucost" name="gpucost" min="115" max="200" step="1" value="156">
+          <p class="hint">The business plan prices them at about $115 to $197 a month each.</p>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="payouts">Payouts to members a month</label><output for="payouts" id="payouts-out"></output></div>
+          <input type="range" id="payouts" name="payouts" min="0" max="20000" step="100" value="0">
+          <p class="hint">Money the owners take out. It isn't a cost, so it doesn't change profit, but it comes out of the bank.</p>
         </div>
         <div class="actions">
           <button type="button" class="btn" id="copy">Copy a link to these numbers</button>
