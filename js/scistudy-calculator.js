@@ -41,7 +41,7 @@
   var formats = {
     students: function (v) { return count(v); },
     paying: function (v) { return v + "%"; },
-    price: function (v) { return "$" + v; },
+    price: function (v) { return "$" + v + " a semester"; },
     credit: function (v) { return "$" + v; },
     aipaid: cents,
     aifree: cents,
@@ -186,6 +186,37 @@
     });
   }
 
+  var TERMS = [["Fall", [8, 9, 10, 11]], ["Spring", [0, 1, 2, 3]], ["Summer", [4, 5, 6, 7]]];
+
+  function semesters(s) {
+    var body = $("semesters");
+    while (body.firstChild) body.removeChild(body.firstChild);
+    var total = { revenue: 0, costs: 0, profit: 0 };
+    var rows = TERMS.map(function (term) {
+      var sum = { revenue: 0, costs: 0, profit: 0 };
+      term[1].forEach(function (i) {
+        var r = month(s, Math.round(s.students * SEASON[i]));
+        sum.revenue += r.revenue; sum.costs += r.costs; sum.profit += r.profit;
+      });
+      total.revenue += sum.revenue; total.costs += sum.costs; total.profit += sum.profit;
+      return [term[0], sum];
+    });
+    rows.push(["Whole year", total]);
+    rows.forEach(function (row, i) {
+      var tr = document.createElement("tr");
+      if (i === rows.length - 1) tr.className = "total";
+      var cells = [row[0], money(row[1].revenue), money(row[1].costs), money(row[1].profit)];
+      cells.forEach(function (c, k) {
+        var td = document.createElement(k === 0 ? "th" : "td");
+        if (k === 0) td.setAttribute("scope", "row");
+        td.textContent = c;
+        if (k === 3) td.className = row[1].profit < 0 ? "neg" : "pos";
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+
   function breakdown(r) {
     var rows = [
       ["Subscriptions", r.subs],
@@ -285,6 +316,7 @@
     setValue("out-cash", money(cash), cash);
 
     drawChart(byMonth);
+    semesters(s);
     breakdown(busy);
     syncUrl(s);
   }

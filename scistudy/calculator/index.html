@@ -183,6 +183,12 @@ svg text { font-family: inherit; font-size: 12px; fill: var(--muted); }
 details { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
 summary { cursor: pointer; font-weight: 600; color: var(--brand); }
 summary:focus-visible { outline: 3px solid rgba(0, 74, 173, 0.35); outline-offset: 2px; border-radius: var(--radius); }
+.sem-title { margin: 4px 0 0; }
+.sem-wrap { overflow-x: auto; }
+table.sem { margin-top: 6px; }
+table.sem th:not(:first-child), table.sem td:not(:first-child) { text-align: right; }
+table.sem tfoot td, table.sem tr.total td { font-weight: 600; }
+.sem-hint { margin: 6px 0 18px; }
 table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
 th, td { padding: 7px 0; border-bottom: 1px solid var(--rule); text-align: left; }
 td:last-child, th:last-child { text-align: right; }
@@ -248,6 +254,14 @@ tr.total td { font-weight: 700; border-bottom: 0; }
           <li><span>Profit per paying student, before fixed costs</span><strong id="out-unit">$0</strong></li>
           <li><span>Left in the bank for the year after member payouts</span><strong id="out-cash">$0</strong></li>
         </ul>
+        <h3 class="sem-title">Each semester</h3>
+        <div class="sem-wrap">
+          <table class="sem">
+            <thead><tr><th scope="col">Semester</th><th scope="col">Money in</th><th scope="col">Costs</th><th scope="col">Profit</th></tr></thead>
+            <tbody id="semesters"></tbody>
+          </table>
+        </div>
+        <p class="hint sem-hint">Students pay once a semester. Each semester here is 4 months: fall is Sep to Dec, spring is Jan to Apr, and summer is May to Aug, when few students are on.</p>
         <div class="chart-head">
           <h3>Profit by month over a year</h3>
           <span class="legend"><i class="lp"></i>profit<i class="ln"></i>loss</span>
@@ -376,6 +390,6 @@ tr.total td { font-weight: 700; border-bottom: 0; }
 
 <div class="bar" aria-hidden="true"><div><span>Busy month <b id="bar-month">$0</b></span><span>Year <b id="bar-year">$0</b></span></div></div>
 
-<script src="../../js/scistudy-calculator.js?v=2" defer></script>
+<script src="../../js/scistudy-calculator.js?v=3" defer></script>
 </body>
 </html>
