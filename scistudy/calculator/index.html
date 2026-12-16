@@ -161,9 +161,10 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba
 .stat .k { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; }
 .stat .v { font-size: clamp(1.4rem, 2.8vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 6px; }
 .stat .v.pos { color: inherit; }
-.stat .v.long { font-size: 1.25rem; }
-.stat .v.longer { font-size: 1.05rem; }
-.stat .v { overflow-wrap: anywhere; }
+.stat { container-type: inline-size; }
+.stat .v { white-space: nowrap; font-size: min(1.9rem, 21cqi); }
+.stat .v.long { font-size: 1.25rem; font-size: min(1.9rem, 16.5cqi); }
+.stat .v.longer { font-size: 1.05rem; font-size: min(1.9rem, 13.5cqi); }
 .pos { color: var(--good); }
 .neg { color: var(--err); }
 .facts { list-style: none; margin: 0 0 20px; padding: 0; }
@@ -390,6 +391,6 @@ tr.total td { font-weight: 800; border-bottom: 0; }
 
 <div class="bar" aria-hidden="true"><div><span>Busy month <b id="bar-month">$0</b></span><span>Year <b id="bar-year">$0</b></span></div></div>
 
-<script src="../../js/scistudy-calculator.js?v=5" defer></script>
+<script src="../../js/scistudy-calculator.js?v=6" defer></script>
 </body>
 </html>

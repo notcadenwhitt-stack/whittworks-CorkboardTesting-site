@@ -130,8 +130,8 @@
   function setValue(id, text, sign) {
     var el = $(id);
     el.textContent = text;
-    el.classList.toggle("long", text.length > 8);
-    el.classList.toggle("longer", text.length > 10);
+    el.classList.toggle("long", text.length > 7);
+    el.classList.toggle("longer", text.length > 9);
     if (sign !== undefined) {
       el.classList.toggle("pos", sign > 0);
       el.classList.toggle("neg", sign < 0);
