@@ -1202,3 +1202,9 @@ Caden chose "Commit and release now" on the decision card.
 Caden: "can we make my cookie banner look a little better too", then pasted Josh's quote, then "I like it" to the release question.
 - Cookie banner: one slim line on the paper background with a hairline under it. Accept and Reject are two identical outlined pills (equal weight is required), so the page keeps one dark pill. The full button names stay in a visually hidden span. Phone: the question, then one row of controls. Styles are the last cookie block in editorial.css (v=72).
 - level-up.html carries Josh's quote word for word in a "From the client" band, credited "Josh Whitt, Director, Level Up Men's Conference". Never edit or trim a client's quote without asking.
+
+## Dec 27 2026: Two care plans instead of three
+Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Essentials $149 with 4 hours (was 2). Priorities is gone.
+- plans.html and the home page show two cards; the row is two columns. Descriptions and the home page's structured data match. services.html and web-design.html say "two care plans".
+- Add-on tools are for Essentials only: a line on the Essentials card, and the booking price on tools.html and the board's Tools card now says "on the Essentials plan". Board snapshot re-rendered (v=11).
+- editorial.css?v=73. Tripwires re-measured (board 2938, editorial 2848, reading 2848, noJs 2679 / 2591).

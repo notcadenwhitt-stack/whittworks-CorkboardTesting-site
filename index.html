@@ -204,7 +204,7 @@
 <link rel="canonical" href="https://whittworkstudios.com/">
 <!-- Structured data for search engines: the studio as a ProfessionalService.
      A data block, not a script, so the CSP's script-src does not apply. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WhittWorks Studios","url":"https://whittworkstudios.com/","logo":"https://whittworkstudios.com/assets/favicon-512.png","image":"https://whittworkstudios.com/assets/og-thumbnail.jpg","description":"Websites for local businesses, designed, built, hosted and kept running by one person.","email":"caden@whittworkstudios.com","founder":{"@type":"Person","name":"Caden Whitt"},"address":{"@type":"PostalAddress","addressLocality":"Birmingham","addressRegion":"AL","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Trussville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Argo","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Springville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Pell City","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Odenville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Gadsden","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Birmingham","containedInPlace":{"@type":"State","name":"Alabama"}}],"sameAs":["https://www.linkedin.com/company/whittworks-studios"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"priceRange":"$$","makesOffer":[{"@type":"Offer","name":"Bare Bones care plan","price":"49","priceCurrency":"USD","description":"Hosting, uptime watch and fixes when something breaks. Billed monthly."},{"@type":"Offer","name":"Essentials care plan","price":"149","priceCurrency":"USD","description":"Bare Bones plus 2 hours of changes each month and a monthly results report. Billed monthly."},{"@type":"Offer","name":"Priorities care plan","price":"299","priceCurrency":"USD","description":"Essentials plus 4 hours of changes each month, faster starts and Google Business Profile upkeep. Billed monthly."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WhittWorks Studios","url":"https://whittworkstudios.com/","logo":"https://whittworkstudios.com/assets/favicon-512.png","image":"https://whittworkstudios.com/assets/og-thumbnail.jpg","description":"Websites for local businesses, designed, built, hosted and kept running by one person.","email":"caden@whittworkstudios.com","founder":{"@type":"Person","name":"Caden Whitt"},"address":{"@type":"PostalAddress","addressLocality":"Birmingham","addressRegion":"AL","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Trussville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Argo","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Springville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Pell City","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Odenville","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Gadsden","containedInPlace":{"@type":"State","name":"Alabama"}},{"@type":"City","name":"Birmingham","containedInPlace":{"@type":"State","name":"Alabama"}}],"sameAs":["https://www.linkedin.com/company/whittworks-studios"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"priceRange":"$$","makesOffer":[{"@type":"Offer","name":"Bare Bones care plan","price":"49","priceCurrency":"USD","description":"Hosting, uptime watch and fixes when something breaks. Billed monthly."},{"@type":"Offer","name":"Essentials care plan","price":"149","priceCurrency":"USD","description":"Bare Bones plus 4 hours of changes each month and a monthly results report. Billed monthly."}]}</script>
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
 <link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -314,7 +314,7 @@
      as well as in css/editorial.css. Opera skipped the animation on arrival
      when the switch was only in the stylesheet file (tested Dec 6 2026). -->
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/editorial.css?v=72">
+<link rel="stylesheet" href="css/editorial.css?v=73">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
      Google Fonts stylesheet (measured: assets start at 219ms, the font CSS
@@ -601,20 +601,10 @@
           <p class="plan-for">For steady updates.</p>
           <ul class="plan-list">
             <li>Everything in Bare Bones</li>
-            <li>2 hours of changes each month</li>
+            <li>4 hours of changes each month</li>
             <li>Monthly results report</li>
             <li>Replies within 1 business day</li>
-          </ul>
-        </li>
-        <li class="plan">
-          <h3 class="plan-name">Priorities</h3>
-          <p class="plan-price"><span class="plan-amount">$299</span> a month</p>
-          <p class="plan-for">For frequent or larger changes.</p>
-          <ul class="plan-list">
-            <li>Everything in Essentials</li>
-            <li>4 hours of changes each month</li>
-            <li>Work starts within 1 business day</li>
-            <li>Google Business Profile upkeep</li>
+            <li>Add-on tools available</li>
           </ul>
         </li>
       </ul>
@@ -1179,7 +1169,7 @@
          on purpose: js/board.js sets it from data-src only after the board is
          shown, so it never competes with the first load. Rebuild it with
          python3 -I tools/release/make_snapshot.py after any visual change. -->
-    <img class="board-snap" data-src="assets/board-snapshot.webp?v=10" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
+    <img class="board-snap" data-src="assets/board-snapshot.webp?v=11" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
     <!-- A div with role="main", not a second <main>: HTML allows one <main>
          that is not hidden, and the editorial design's #main is the other.
          Only one of the two designs is ever displayed, so screen readers
@@ -1228,7 +1218,7 @@
       <section class="card index-card pf pf-tools" data-zone-stop="4" style="left:3012px; top:353px; zoom:0.85; --rot:2.2deg" aria-label="Tools">
         <p class="typed card-head">TOOLS</p>
         <p class="typed">Booking, set up on your site. Reminders, and a review request by text or email.</p>
-        <p class="typed">$50 a month plus $150 setup, on any care plan.</p>
+        <p class="typed">$50 a month plus $150 setup, on the Essentials plan.</p>
         <p class="typed"><a href="tools.html">See how it works &rarr;</a></p>
       </section>
       <figure class="concept-print pf pf-open" data-zone-stop="4" style="left:2600px; top:750px; width:600px; --rot:-1.8deg">

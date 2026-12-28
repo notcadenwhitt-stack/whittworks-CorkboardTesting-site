@@ -718,7 +718,7 @@ html:not(.js) .footer-cookie-item { display: none; }
   .portrait { max-width: none; }
 }
 
-/* Care plans: three equal cards, stacked on a phone. */
+/* Care plans: two equal cards, stacked on a phone. */
 .plans-lead {
   max-width: 40ch;
   font-size: clamp(1.35rem, 1rem + 2vw, 2.6rem);
@@ -728,7 +728,7 @@ html:not(.js) .footer-cookie-item { display: none; }
 }
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.9rem, 2vw, 1.5rem);
 }
 .plan {
@@ -2176,11 +2176,11 @@ html:has(.book-body), .book-body { height: 100%; margin: 0; overflow: hidden; }
 }
 
 /* --- plan cards: "a month" stays on the price line at every width, so the
-   three cards line up (it used to drop under $149 and $299 on tablets). */
+   two cards line up (it used to drop under $149 on tablets). */
 .plan-price { white-space: nowrap; }
 @media (max-width: 1000px) { .plans .plan-amount { font-size: clamp(1.7rem, 0.9rem + 2.6vw, 2.4rem); } }
 /* On tablets the "For..." line wraps on some cards and not others; hold two
-   lines for it there so the rules under it line up across the three cards. */
+   lines for it there so the rules under it line up across the two cards. */
 @media (min-width: 721px) and (max-width: 1059px) { .plans .plan-for { min-height: 2lh; } }
 
 /* --- thanks.html: the page a visitor lands on after booking a call. One
