@@ -911,8 +911,7 @@ html:not(.js) .footer-cookie-item { display: none; }
   margin-bottom: 0.9rem;
 }
 .case-text p { max-width: 46ch; }
-.case-text > p:not([class]) + p:not([class]) { margin-top: 0.75rem; }
-.case-text > p:not([class]) + p:has(> .case-link) { margin-top: 1.2rem; }
+.case-text > p + .case-kind { margin: 0.9rem 0 1.2rem; }
 .case-list { margin: 1rem 0 1.2rem; }
 .case-list li {
   position: relative;

@@ -1224,3 +1224,5 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - Caden cut the bullet lists and the case study link from work.html ("really ass"). Each project is a short paragraph that says who the client is first. level-up.html still exists, linked from web-design.html.
 - Caden also cut the "I designed, built and launched the site" lines; the page intro already says it.
 - Caden: the Portfolio title stands alone on work.html, no eyebrow above it and no description under it.
+- Caden: Level Up does not like the word "conference". It is gone from every page; the site says "gathering", from their own home page line.
+- After comparing six studios (Infomedia, Ridgeway Web, Clay, Pentagram, Metalab, Focus Lab), each project on work.html is one line plus small tags, no eyebrow. Caden: "trust you just do it".
