@@ -40,8 +40,8 @@
   .book-page .book-intro-full { display: none; }
   .book-page .book-form { padding-bottom: 0; }
   .book-page .book-form .ecf { flex: 1 0 auto; }
-  .book-page .book-form .ecf-actions { position: sticky; bottom: 0; z-index: 1; margin: 0.75rem calc(-1 * clamp(1.1rem, 2.5vw, 2rem)) 0; padding: 0.7rem clamp(1.1rem, 2.5vw, 2rem); background: var(--ivory); border-top: 1px solid var(--rule); flex-wrap: nowrap; gap: 1rem; }
-  .book-page .book-form .ecf-actions .ecf-note { margin: 0; font-size: 0.8125rem; }
+  .book-page .book-form .ecf-actions { position: sticky; bottom: 0; z-index: 1; margin: 0.75rem calc(-1 * clamp(1.1rem, 2.5vw, 2rem)) 0; padding: 0.7rem clamp(1.1rem, 2.5vw, 2rem); background: var(--ivory); border-top: 1px solid var(--rule); flex-wrap: nowrap; gap: 0.75rem; }
+  .book-page .book-form .ecf-actions .ecf-note { margin: 0; font-size: 0.78125rem; white-space: nowrap; }
   .book-page .book-form .ecf-input { scroll-margin-bottom: 6rem; }
 }
 
