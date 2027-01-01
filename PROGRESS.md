@@ -1216,3 +1216,8 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - Recordings were made from the built sites at 1280x800, scaled to 720x450 at 24 fps. Chad's from `build.py --live`; Alpha EDU's from the preview repo, stopped before the photos of students.
 - Alpha EDU has no link and says "Not live yet": alphaedu.pro still shows the older site. When the new one launches, change both labels and add the link.
 - The Alpha EDU part is its own commit, so it can be left out alone.
+
+## 2027-01-01, gallery: descriptions, two on the home page, new Level Up logo
+- Caden asked for the Level Up, Chad Prewett and Alpha EDU sites to be read in full and described properly. work.html wording now comes from those sites.
+- Home page Portfolio shows Level Up and Chad Prewett only, then a link to work.html. All four stay on work.html.
+- All Level Up pictures and recordings were remade from the live site's current code, which has the new logo (levelup-site-900, levelup-scroll, levelup-loop, levelup-phone-feed, levelup-recap-800). levelup-card-900 is unused and still has the old logo.

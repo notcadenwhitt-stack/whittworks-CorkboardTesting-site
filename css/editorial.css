@@ -911,6 +911,7 @@ html:not(.js) .footer-cookie-item { display: none; }
   margin-bottom: 0.9rem;
 }
 .case-text p { max-width: 46ch; }
+.case-text > p:not([class]) + p:not([class]):not(:has(a)) { margin-top: 0.75rem; }
 .case-list { margin: 1rem 0 1.2rem; }
 .case-list li {
   position: relative;
@@ -1330,16 +1331,9 @@ html:not(.js) .footer-cookie-item { display: none; }
   .contact-head { font-size: clamp(2.6rem, 4.2vw, 3.6rem); }
   .plans-lead { max-width: 26em; }
 
-  .work-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+  .work-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
   .work-col + .work-col { margin-top: 0; }
-  .work-col .concepts-lead { line-height: 1.5; min-height: 3em; margin-bottom: 0; }
-  .work-col .plate figcaption { min-height: 3.6em; }
-  /* Four projects sit two by two. Each row's name, line and picture share
-     the same rows, so nothing needs a reserved height. */
-  .work-pair-even { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; align-items: stretch; }
-  .work-pair-even .work-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
-  .work-pair-even .work-col:nth-child(n + 3) { padding-top: var(--s4); }
-  .work-pair-even .concepts-lead, .work-pair-even .plate figcaption { min-height: 0; }
+  .work-col .concepts-lead { line-height: 1.5; margin-bottom: 0; }
 }
 
 

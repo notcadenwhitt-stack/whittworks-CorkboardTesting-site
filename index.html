@@ -314,7 +314,7 @@
      as well as in css/editorial.css. Opera skipped the animation on arrival
      when the switch was only in the stylesheet file (tested Dec 6 2026). -->
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/editorial.css?v=75">
+<link rel="stylesheet" href="css/editorial.css?v=76">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
      Google Fonts stylesheet (measured: assets start at 219ms, the font CSS
@@ -623,10 +623,10 @@
     </section>
     <section class="band band-work" id="portfolio" aria-labelledby="portfolio-title">
       <h2 class="band-label" id="portfolio-title">Portfolio</h2>
-      <div class="work-pair work-pair-even">
+      <div class="work-pair">
       <div class="work-col">
       <h3 class="concepts-title">Level Up</h3>
-      <p class="concepts-lead">A men's conference site, designed, built and launched in 2026.</p>
+      <p class="concepts-lead">A free two-day faith conference that calls men higher.</p>
       <figure class="plate">
         <div class="plate-frame">
           <img src="assets/levelup-site-900.webp"
@@ -640,7 +640,7 @@
       </div>
       <div class="work-col">
       <h3 class="concepts-title">Chad Prewett</h3>
-      <p class="concepts-lead">A former Auburn coach's speaking site, with booking built in.</p>
+      <p class="concepts-lead">An Auburn coach turned speaker on faith and leadership.</p>
       <figure class="plate">
         <div class="plate-frame">
           <img src="assets/chad-prewett-900.webp"
@@ -652,32 +652,8 @@
         </figcaption>
       </figure>
       </div>
-      <div class="work-col">
-      <h3 class="concepts-title">Alpha EDU</h3>
-      <p class="concepts-lead">A new site for a teacher who makes money make sense.</p>
-      <figure class="plate">
-        <div class="plate-frame">
-          <img src="assets/alpha-edu-900.webp"
-               width="900" height="562" loading="lazy" decoding="async"
-               alt="The new Alpha EDU home page: Making learning fun! beside a wide fan of hundred dollar bills.">
-        </div>
-        <figcaption>Alpha EDU &middot; Not live yet</figcaption>
-      </figure>
       </div>
-      <div class="work-col">
-      <h3 class="concepts-title">SciStudy</h3>
-      <p class="concepts-lead">Turns notes into practice questions. Built with Jake Whitley.</p>
-      <figure class="plate">
-        <div class="plate-frame">
-          <img src="assets/scistudy-front-900.webp"
-               width="900" height="562" loading="lazy" decoding="async"
-               alt="The SciStudy front page: the headline Make room for what you learn. beside four cards that explain how the study app works.">
-        </div>
-        <figcaption>SciStudy &middot; Study app for students</figcaption>
-      </figure>
-      </div>
-      </div>
-      <p class="work-more"><a class="case-link" href="work.html">See the work in motion</a></p>
+      <p class="work-more"><a class="case-link" href="work.html">See the full portfolio</a></p>
 
       <figure class="testimonial">
         <img class="testimonial-photo" src="assets/chad.webp" alt="Chad Prewett and his wife at an event" width="480" height="480" loading="lazy" decoding="async">
@@ -1219,7 +1195,7 @@
       <!-- ---- 1. Level Up Conference ---- -->
       <section class="card index-card pf pf-levelup" data-zone-stop="1" style="left:230px; top:280px; --rot:-1.6deg" aria-label="Level Up Conference">
         <p class="typed card-head">LEVEL UP CONFERENCE</p>
-        <p class="typed">A men's conference in Knoxville, TN and Muscle Shoals, AL.</p>
+        <p class="typed">A free men's faith conference in Knoxville, TN and Muscle Shoals, AL.</p>
         <p class="typed">I rebuilt the site with modern graphics and animation: a video hero up top and a photo recap of each event.</p>
         <p class="typed">The socials update themselves. New Instagram posts show up on the site without anyone touching it.</p>
       </section>
@@ -1338,7 +1314,7 @@
      it, and defer preserves it running after the three above regardless. -->
 <script src="js/menu.js?v=1" defer></script>
 <script src="js/stamp.js?v=3" defer></script>
-<script src="js/motion.js?v=11" defer></script>
+<script src="js/motion.js?v=12" defer></script>
 <!-- Same reasoning as js/menu.js just above: its own file, so a failure in
      board.js or hand.js cannot also strand the form's validation, and
      deferred because it only wires up static markup that is already in the
