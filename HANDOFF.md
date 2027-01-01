@@ -45,7 +45,11 @@ board is an enhancement layered on top of it.
 | `css/style.css` 404s | tan editorial |
 | crawler | tan editorial, fully typeset |
 
-**Current tripwires, 2026-10-28 (blue rebrand arc, PLAN.md of that date):**
+**Tripwires, 2027-01-01 (tagline on the home hero):** the live numbers are the
+ones in `tools/ci/tripwires.json`: board 2953, editorial and reading 2863, no
+JS 2694 wide and 2606 narrow. Each rose 15 for the tagline and reworded lines.
+
+**Tripwires, 2026-10-28 (blue rebrand arc, PLAN.md of that date):**
 `document.body.innerText.length` is **2297** on the board at 1440x900 with the
 welcome panel open (first visit), **2403** on the editorial at 390x844 with the
 cookie banner showing (first visit), **1712** in reading mode, **2109** with no
