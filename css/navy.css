@@ -201,6 +201,14 @@ html.m-go .m-rule::before { background: var(--rule); }
 .show-text .show-tags { color: var(--slate); }
 .editorial .band-work .case.show { padding-left: 0; padding-right: 0; }
 .band-work .show:first-of-type { padding-top: 0; }
+/* the other two client sites sit side by side under the two large ones */
+.work-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.5rem, 3vw, 2.5rem); }
+.editorial .band-work .work-pair .case.show { padding-top: clamp(1rem, 2vw, 1.5rem); min-width: 0; }
+.work-pair .show-text { display: block; }
+.work-pair .show-text .show-line { margin-top: 0.35rem; }
+.work-pair .show-text .show-tags { margin: 0.8rem 0 0; text-align: left; }
+.work-pair .show-text .show-link { margin: 0.35rem 0 0; text-align: left; }
+@media (max-width: 760px) { .work-pair { grid-template-columns: 1fr; } }
 .band-work .work-more { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
 
 /* --- home: the client's words --------------------------------------- */

@@ -315,7 +315,7 @@
      when the switch was only in the stylesheet file (tested Dec 6 2026). -->
 <style>@view-transition { navigation: auto; }</style>
 <link rel="stylesheet" href="css/editorial.css?v=77">
-<link rel="stylesheet" href="css/navy.css?v=2">
+<link rel="stylesheet" href="css/navy.css?v=3">
 <link rel="stylesheet" href="css/navy-board.css?v=2">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
@@ -397,7 +397,7 @@
      hand.js finish at 631ms and 398ms on that same line. The href must stay
      byte-identical to the script tags at the end of the body or the browser
      fetches each file twice. -->
-<link rel="preload" as="script" href="js/board.js?v=78">
+<link rel="preload" as="script" href="js/board.js?v=79">
 <link rel="preload" as="script" href="js/hand.js?v=8">
 </head>
 <body>
@@ -561,6 +561,31 @@
           <p class="show-link"><a class="case-link" href="https://levelup-men.com" target="_blank" rel="noopener">Visit levelup-men.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </div>
       </article>
+      <div class="work-pair">
+        <article class="case show show-chad" aria-labelledby="home-chad">
+          <figure class="case-clip show-stage">
+            <div class="show-screen"><img src="assets/chad-prewett-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Chad Prewett's home page: the lines Love them hard. Coach them hard. beside a photo of him coaching."></div>
+            <div class="show-phone"><img src="assets/chad-prewett-phone.webp" width="390" height="780" loading="lazy" decoding="async" alt="Chad Prewett's site on a phone: Love them hard. Coach them hard. around a photo of Chad, with a Book Chad button."></div>
+          </figure>
+          <div class="show-text">
+            <h3 class="case-title" id="home-chad">Chad Prewett</h3>
+            <p class="show-line">A longtime Auburn basketball coach who now speaks on faith and leadership.</p>
+            <p class="meta show-tags">Design &middot; Website &middot; Booking</p>
+            <p class="show-link"><a class="case-link" href="https://chadprewett.com" target="_blank" rel="noopener">Visit chadprewett.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+        </article>
+        <article class="case show show-alpha" aria-labelledby="home-alpha">
+          <figure class="case-clip show-stage">
+            <div class="show-screen"><img src="assets/alpha-edu-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The new Alpha EDU home page: Making learning fun! beside a fan of hundred dollar bills."></div>
+            <div class="show-phone"><img src="assets/alpha-edu-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The new Alpha EDU site on a phone: Making learning fun! above a fan of hundred dollar bills."></div>
+          </figure>
+          <div class="show-text">
+            <h3 class="case-title" id="home-alpha">Alpha EDU</h3>
+            <p class="show-line">Preston Pritchett, a career educator who makes learning about money fun.</p>
+            <p class="meta show-tags">Design &middot; Website &middot; Booking</p>
+          </div>
+        </article>
+      </div>
       <p class="work-more"><a class="case-link" href="work.html">See the full portfolio</a></p>
     </section>
 
@@ -780,6 +805,7 @@
     <li><a href="#" data-stop="1">Level Up</a></li>
     <li><a href="#" data-stop="2">Chad Prewett</a></li>
     <li><a href="#" data-stop="3">SciStudy</a></li>
+    <li><a href="#" data-stop="4">Alpha EDU</a></li>
     <li><a href="#" data-stop="4">Tools</a></li>
     <li><a href="#" data-stop="0">Whole Board</a></li>
   </ul>
@@ -1154,7 +1180,7 @@
            project is a cluster of pinned things: a recording, a phone shot,
            a typed index card. data-zone-stop is the camera stop a click on
            the paper flies to (js/board.js STOPS): 1 Level Up, 2 Chad
-           Prewett, 3 SciStudy, 4 tools and the open spot. -->
+           Prewett, 3 SciStudy, 4 tools and Alpha EDU. -->
 
       <!-- ---- 1. Level Up ---- -->
       <section class="card index-card pf pf-levelup" data-zone-stop="1" style="left:230px; top:280px; --rot:-1.6deg" aria-label="Level Up">
@@ -1180,16 +1206,16 @@
         <figcaption class="hand">Event recap gallery</figcaption>
       </figure>
 
-      <!-- ---- 4. Tools, and the open spot ---- -->
+      <!-- ---- 4. Tools, and Alpha EDU ---- -->
       <section class="card index-card pf pf-tools" data-zone-stop="4" style="left:3012px; top:353px; zoom:0.85; --rot:2.2deg" aria-label="Tools">
         <p class="typed card-head">TOOLS</p>
         <p class="typed">Booking, set up on your site. Reminders, and a review request by text or email.</p>
         <p class="typed">$50 a month plus $150 setup, on the Essentials plan.</p>
         <p class="typed"><a href="tools.html">See how it works &rarr;</a></p>
       </section>
-      <figure class="concept-print pf pf-open" data-zone-stop="4" style="left:2600px; top:750px; width:600px; --rot:-1.8deg">
-        <a class="pf-open-slot" href="book.html"><span class="hand">yours next?</span></a>
-        <figcaption class="hand">Start a project</figcaption>
+      <figure class="concept-print pf pf-alpha" data-zone-stop="4" style="left:2600px; top:750px; width:600px; --rot:-1.8deg">
+        <video class="pf-clip" data-src="assets/alpha-edu-scroll.mp4" poster="assets/alpha-edu-900.webp" width="720" height="450" muted loop playsinline preload="none" title="Screen recording of the new Alpha EDU site: a fan of hundred dollar bills becomes a phone showing savings and credit, then what Preston teaches."></video>
+        <figcaption class="hand">Alpha EDU &middot; Preston Pritchett</figcaption>
       </figure>
 
       <!-- ---- 2. Chad Prewett ---- -->
@@ -1267,7 +1293,7 @@
 </button>
 
 <script src="js/peek.js?v=10"></script>
-<script src="js/board.js?v=78"></script>
+<script src="js/board.js?v=79"></script>
 <script src="js/hand.js?v=8"></script>
 <!-- Deferred, unlike its three neighbors above: those are classic scripts
      that must run in document order the instant the parser reaches them

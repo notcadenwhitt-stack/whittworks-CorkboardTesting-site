@@ -200,7 +200,7 @@
     { x: 1310, y: 750,  w: 2330, h: 1160 },  /* 1 Level Up: 220-2400 x 320-1330 */
     { x: 985,  y: 1770, w: 1660, h: 800 },   /* 2 Chad Prewett: 220-1740 x 1410-2010 */
     { x: 2585, y: 1810, w: 1640, h: 820 },   /* 3 SciStudy: 1830-3340 x 1410-2090 */
-    { x: 2890, y: 760,  w: 900,  h: 1080 },  /* 4 tools card + the open spot: 2550-3230 x 340-1290 */
+    { x: 2890, y: 760,  w: 900,  h: 1080 },  /* 4 tools card + Alpha EDU: 2550-3230 x 340-1290 */
     { x: 1800, y: 1200, w: 3860, h: 2620 }   /* 5 pull back out */
   ];
 
@@ -212,7 +212,7 @@
     { x: 2215, y: 370 },  /* 2 Level Up phone */
     { x: 690, y: 770 },  /* 3 Level Up recap */
     { x: 2820, y: 312 },  /* 4 tools card */
-    { x: 2900, y: 762 },  /* 5 open spot */
+    { x: 2900, y: 762 },  /* 5 Alpha EDU */
     { x: 490, y: 1512 }, /* 6 Chad card */
     { x: 1150, y: 1502 }, /* 7 Chad recording */
     { x: 1615, y: 1540 }, /* 8 Chad phone */
