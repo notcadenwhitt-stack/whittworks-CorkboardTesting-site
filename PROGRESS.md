@@ -1,5 +1,16 @@
 # Progress tracker
 
+## 2027-01-01: navy and ivory redesign (branch `navy-redesign`, PR 16)
+
+Owner's brand plan: navy, ivory and slate, Playfair Display headlines, Inter
+body, DM Sans labels. New shared sheet `css/navy.css`, plus `navy-tools.css`
+(booking, tools) and `navy-board.css` (cork board), all loaded after
+`editorial.css`. New logo in `assets/logo/`, traced from the owner's picture;
+those SVGs are the source, and `tools/brand/trace_mark.py` (old blue W) is gone.
+Owner's polish notes done: framed headshot, brighter first headline line, a
+step label on the phone portal preview, more room under the phone logo.
+Not released. Production needs the owner's go.
+
 ## 2026-10-28: blue rebrand, overhaul, and launch (PLAN.md of this date)
 
 The August cork board plan below is complete. This arc rebrands the site to

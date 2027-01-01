@@ -126,9 +126,7 @@ html.m-go .m-rule::before { background: var(--rule); }
 .n-hero { padding: 0 var(--wide, var(--pad)); overflow: hidden; }
 .n-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule-navy); }
 .n-brand { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; }
-.n-brand svg { flex: none; width: 50px; height: 30px; }
-.n-brand-name { display: block; font: 400 1.45rem/1 "Abril Fatface", Didot, Georgia, serif; }
-.n-brand-sub { display: flex; justify-content: space-between; margin-top: 0.4rem; font: 600 0.6875rem/1 var(--label); color: var(--on-navy); }
+.n-brand img { display: block; width: clamp(212px, 19vw, 240px); height: auto; }
 .n-nav ul { display: flex; gap: clamp(1rem, 2.3vw, 2rem); }
 .n-nav a { display: flex; align-items: center; min-height: 44px; font-size: 1rem; text-decoration: none; }
 .n-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
@@ -144,7 +142,7 @@ html.m-go .m-rule::before { background: var(--rule); }
   color: var(--ivory);
 }
 .n-thesis span { display: block; }
-.n-thesis .n-rent { color: rgba(247, 243, 233, 0.58); }
+.n-thesis .n-rent { color: #9BB0C4; }
 .n-hero-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: clamp(1.75rem, 3.6vw, 3.5rem); }
 .n-say > p:first-child { max-width: 46ch; font-size: 1.125rem; color: var(--on-navy); }
 .n-say .hero-actions { margin: 1.6rem 0 0; flex-direction: column; align-items: flex-start; }
@@ -156,7 +154,7 @@ html.m-go .m-rule::before { background: var(--rule); }
   .n-say > p:first-child { max-width: 34ch; }
 }
 @media (max-width: 640px) {
-  .n-top { flex-wrap: wrap; gap: 0.3rem 1.5rem; padding: 1rem 0 0.4rem; }
+  .n-top { flex-wrap: wrap; gap: 0.9rem 1.5rem; padding: 1.35rem 0 0.5rem; }
   .n-nav { width: 100%; }
   .n-nav ul { justify-content: space-between; gap: 0.5rem; }
   .n-nav a { font-size: 0.875rem; white-space: nowrap; }
@@ -165,8 +163,9 @@ html.m-go .m-rule::before { background: var(--rule); }
 /* The client portal, drawn in the page with made-up sample content. */
 .n-portal { background: var(--ivory); color: var(--navy); border-radius: var(--r) var(--r) 0 0; font-size: 0.90625rem; line-height: 1.45; }
 .np-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1.4rem; border-bottom: 1px solid var(--rule); font-family: var(--label); color: var(--slate); }
-.np-top b { font: 400 1rem "Abril Fatface", Didot, Georgia, serif; color: var(--navy); }
+.np-top img { display: block; flex: none; width: 125px; height: auto; }
 .np-hello { padding: 1.35rem 1.4rem 0; font: 500 1.8rem/1.1 var(--serif); }
+.np-step { display: none; }
 .np-stages { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 1.2rem 1.4rem 1.1rem; margin: 0; list-style: none; }
 .np-stages li { border-top: 4px solid var(--rule); padding-top: 0.45rem; font: 400 0.8125rem/1.4 var(--label); color: var(--slate); }
 .np-stages .is-done { border-color: var(--slate); }
@@ -181,11 +180,15 @@ html.m-go .m-rule::before { background: var(--rule); }
 .np-msg + .np-msg { margin: 0.5rem 1.6rem 0 0; background: none; border-color: var(--rule); color: var(--navy); }
 @media (max-width: 640px) {
   .np-top, .np-hello, .np-stages, .np-grid > div { padding-left: 1rem; padding-right: 1rem; }
+  .np-top { font-size: 0.8125rem; }
+  .np-top span { white-space: nowrap; }
+  .np-top img { width: 112px; }
   .np-grid { grid-template-columns: minmax(0, 1fr); }
   .np-grid > div + div { display: none; }
   .np-stages { gap: 4px; }
   .np-stages li { font-size: 0; padding-top: 0; }
-  .np-stages .is-now { font-size: 0.8125rem; padding-top: 0.45rem; }
+  .np-stages { padding-top: 0.6rem; }
+  .np-step { display: block; margin: 1rem 1rem 0; font: 600 0.875rem/1.4 var(--label); color: var(--navy); }
 }
 
 /* --- project stages: home and portfolio share them ------------------ */
@@ -224,7 +227,7 @@ html.m-go .m-rule::before { background: var(--rule); }
 }
 .n-founder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
 /* The cut-out sits straight on the ivory: its white ground drops away. */
-.n-founder img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.n-founder img { display: block; box-sizing: border-box; width: 100%; max-width: 448px; height: auto; border: 1px solid var(--slate); border-radius: 0; }
 .n-founder .band-label { margin-bottom: 1.75rem; }
 .n-founder p { max-width: 58ch; font-size: 1.1875rem; }
 .n-founder p + p { margin-top: 1rem; }
@@ -249,8 +252,9 @@ html.m-go .m-rule::before { background: var(--rule); }
 .band-contact .contact-head, .contact-rows a { color: var(--ivory); }
 .contact-rows, .contact-rows li { border-color: var(--rule-navy); }
 .contact-row-name { font-family: var(--serif); font-weight: 500; }
-.contact-row-note, .contact-brand-sub { color: var(--on-navy); }
-.contact-brand-sub { font-family: var(--label); }
+.contact-row-note { color: var(--on-navy); }
+.contact-brand { display: block; }
+.contact-brand img { display: block; width: clamp(260px, 32vw, 430px); height: auto; }
 
 .editorial .privacy-head { background: var(--navy); color: var(--ivory); border-bottom: 0; padding-top: calc(3rem + clamp(2.25rem, 5vw, 4.5rem)); padding-bottom: clamp(2.25rem, 5vw, 4.5rem); }
 .editorial .privacy-head h1 { color: var(--ivory); font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.25rem); line-height: 1.08; margin: 0; }
@@ -259,6 +263,9 @@ html.m-go .m-rule::before { background: var(--rule); }
 .privacy-head .work-intro { color: var(--on-navy); margin: 1.1rem 0 0; }
 .privacy-head a:hover { color: var(--ivory); border-color: currentColor; }
 .editorial .privacy-head > .meta:last-child { background: var(--navy); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--rule-navy); color: var(--ivory); }
+.editorial .privacy-head > .meta:last-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.editorial .privacy-head .bar-logo { padding: 0; border: 0; background: none; line-height: 0; }
+.bar-logo img { display: block; width: 152px; height: auto; }
 .editorial .privacy-head :focus-visible { outline-color: var(--ivory); }
 
 .editorial .site-footer { background: var(--navy); color: var(--on-navy); border-top: 1px solid var(--rule-navy); }

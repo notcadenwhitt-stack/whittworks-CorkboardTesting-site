@@ -208,15 +208,7 @@
     copy.insertBefore(svg, copy.firstChild);
     var brand = document.createElement('div');
     brand.className = 'contact-brand'; brand.setAttribute('aria-hidden', 'true');
-    brand.innerHTML = '<svg viewBox="0 0 925.304 554" focusable="false"></svg><span class="contact-brand-name">WhittWorks</span><span class="contact-brand-sub">Studios</span>';
-    var mark = document.getElementById('w-mark');
-    if (mark) Array.prototype.forEach.call(mark.children, function (c) {
-      /* The white version of the mark: light faces ivory, shaded faces
-         light slate, for the navy band. */
-      var k = c.cloneNode(true);
-      k.setAttribute('fill', (c.getAttribute('fill') || '').toUpperCase() === '#04367B' ? '#8BA3B8' : '#F7F3E9');
-      brand.firstChild.appendChild(k);
-    });
+    brand.innerHTML = '<img src="assets/logo/whittworks-side-on-navy.svg" alt="" width="430" height="74">';
     copy.appendChild(brand);
     copy.classList.add('m-sketch');
     /* On wide screens the question starts in the middle of the band with

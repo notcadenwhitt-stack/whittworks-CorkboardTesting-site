@@ -1,1 +1,315 @@
 /* Navy and ivory look: the cork board (.corkboard) on index.html. Loads last. */
+
+/* --- board tokens -------------------------------------------------- */
+/* .corkboard and .board-exit sit outside .editorial, so navy.css tokens are
+   undefined there. Define them on the board's own roots instead. */
+.corkboard,
+.board-exit {
+  --navy: #0B1F3A;
+  --ivory: #F7F3E9;
+  --slate: #3E5C76;
+  --slate-light: #8BA3B8;
+  --on-navy: rgba(247, 243, 233, 0.78);
+  --rule: rgba(62, 92, 118, 0.45);
+  --rule-navy: rgba(247, 243, 233, 0.24);
+  --tint: rgba(62, 92, 118, 0.12);
+  --tint-chosen: rgba(62, 92, 118, 0.2);
+  --serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --label: "DM Sans", "Inter", -apple-system, "Segoe UI", sans-serif;
+  --r: 6px;
+
+  --brand: var(--slate);
+  --brand-deep: var(--navy);
+  --brand-ink: var(--navy);
+  --chrome: var(--ivory);
+  --display: var(--label);
+}
+
+/* --- stage & focus rings ------------------------------------------- */
+html.board-first body,
+html.board-open body {
+  background: #0B1F3A;
+}
+
+.corkboard :focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* --- title strip (.deskbar) & menu dropdown ------------------------ */
+.corkboard .deskbar {
+  background: var(--ivory);
+  border-bottom-color: var(--slate);
+  border-radius: var(--r);
+  box-shadow: 0 3px 10px rgba(11, 31, 58, 0.42);
+}
+
+.corkboard .deskbar-logo { margin: 0; line-height: 0; }
+.corkboard .deskbar-logo img { display: block; width: 245px; height: auto; }
+
+@media (max-width: 700px) {
+  .corkboard .deskbar-logo img { width: 190px; }
+}
+
+.corkboard .board-menu {
+  background: var(--ivory);
+  border-top-color: var(--slate);
+  border-radius: var(--r);
+  box-shadow: 0 10px 28px rgba(11, 31, 58, 0.35), 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.corkboard .board-menu a {
+  font-family: var(--label);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.corkboard .board-menu a:hover,
+.corkboard .board-menu a:focus-visible {
+  color: var(--navy);
+  background: var(--tint);
+}
+
+/* --- top-right buttons & CTA --------------------------------------- */
+.corkboard .board-help-btn,
+.corkboard .board-back-btn,
+.corkboard .board-menu-btn {
+  background: var(--ivory);
+  color: var(--navy);
+  border-radius: var(--r);
+  box-shadow: 0 3px 10px rgba(11, 31, 58, 0.42);
+}
+
+.corkboard .board-help-btn:hover,
+.corkboard .board-back-btn:hover,
+.corkboard .board-menu-btn:hover {
+  color: var(--slate);
+}
+
+.corkboard .board-help-icon {
+  font-family: var(--label);
+  font-weight: 600;
+}
+
+.corkboard .board-menu-icon {
+  fill: var(--navy);
+}
+
+.corkboard .board-menu-btn:hover .board-menu-icon {
+  fill: var(--slate);
+}
+
+.corkboard .board-cta-btn {
+  background: var(--navy);
+  color: var(--ivory);
+  font-family: var(--label);
+  font-weight: 600;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--rule-navy), 0 3px 10px rgba(11, 31, 58, 0.45);
+}
+
+.corkboard .board-cta-btn:hover {
+  background: var(--slate);
+  color: var(--ivory);
+}
+
+.corkboard .board-help-btn:focus-visible,
+.corkboard .board-back-btn:focus-visible,
+.corkboard .board-menu-btn:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.corkboard .board-cta-btn:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 2px;
+}
+
+/* --- help / welcome & cookie panel --------------------------------- */
+.corkboard .welcome-backdrop {
+  background: rgba(11, 31, 58, 0.62);
+}
+
+.corkboard .welcome-panel {
+  background: var(--ivory);
+  border-top-color: var(--navy);
+  border-radius: var(--r);
+  box-shadow: 0 20px 52px rgba(11, 31, 58, 0.48), 0 3px 10px rgba(0, 0, 0, 0.35);
+  font-family: var(--body);
+  color: var(--navy);
+}
+
+.corkboard .welcome-close {
+  background: var(--ivory);
+  border-color: var(--slate);
+  border-radius: var(--r);
+  color: var(--navy);
+}
+
+.corkboard .welcome-close:hover {
+  background: var(--tint);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.corkboard .welcome-col-text {
+  font-family: var(--body);
+  color: var(--navy);
+}
+
+.corkboard .welcome-heading {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--navy);
+}
+
+@media (max-height: 620px) {
+  .corkboard .welcome-heading {
+    font-family: var(--body);
+    font-weight: 700;
+  }
+}
+
+.corkboard .welcome-heading::after {
+  background: var(--slate);
+}
+
+.corkboard .welcome-subhead {
+  font-family: var(--label);
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.corkboard .welcome-consent-btn {
+  font-family: var(--label);
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--ivory);
+  border-color: var(--rule);
+  border-radius: var(--r);
+}
+
+.corkboard .welcome-consent-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+  background: var(--tint);
+}
+
+.corkboard .welcome-consent-btn.is-chosen,
+.corkboard .welcome-consent-btn.is-chosen:hover {
+  background: var(--tint-chosen);
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: inset 0 1px 2px rgba(11, 31, 58, 0.25);
+}
+
+.corkboard .welcome-col-text p.welcome-fineprint {
+  font-family: var(--body);
+  color: var(--slate);
+  opacity: 1;
+}
+
+.corkboard .welcome-fineprint a {
+  color: var(--navy);
+}
+
+.corkboard .welcome-fineprint a:hover {
+  color: var(--slate);
+}
+
+.corkboard .welcome-legal {
+  font-family: var(--body);
+  color: var(--slate);
+}
+
+.corkboard .welcome-legal-sep {
+  color: var(--slate);
+}
+
+.corkboard .welcome-legal a {
+  color: var(--navy);
+}
+
+.corkboard .welcome-legal a:hover {
+  color: var(--slate);
+}
+
+/* --- welcome sketch diagram ---------------------------------------- */
+.corkboard .sk-line {
+  fill: var(--ivory);
+  stroke: var(--slate);
+}
+
+.corkboard .sk-detail {
+  stroke: var(--slate-light);
+}
+
+.corkboard .sk-ring {
+  stroke: var(--slate);
+}
+
+.corkboard .sk-fill-dark {
+  fill: var(--ivory);
+  stroke: var(--navy);
+}
+
+.corkboard .sk-print {
+  fill: rgba(62, 92, 118, 0.2);
+  stroke: var(--slate);
+}
+
+.corkboard .sk-pin {
+  fill: var(--slate);
+}
+
+.corkboard .sk-string {
+  stroke: var(--slate-light);
+}
+
+.corkboard .sk-cursor-body {
+  fill: var(--navy);
+}
+
+.corkboard .sketch-click {
+  stroke: var(--navy);
+}
+
+.corkboard .sketch-glyph {
+  stroke: var(--navy);
+}
+
+/* --- back-to-site control ------------------------------------------ */
+html.js.board-open .board-exit {
+  font-family: var(--label);
+  font-weight: 600;
+  color: var(--ivory);
+  background: var(--navy);
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--rule-navy), 0 10px 24px -10px rgba(11, 31, 58, 0.65);
+}
+
+html.js.board-open .board-exit:hover {
+  background: var(--slate);
+  color: var(--ivory);
+}
+
+.board-exit:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+/* --- links on board cards (keep paper, handwriting & typed type) --- */
+.corkboard .board .index-card.pf a {
+  color: var(--navy);
+}
+
+.corkboard .board .index-card.pf a:hover {
+  color: var(--slate);
+}
+
+.corkboard .board .pf-open-slot:hover,
+.corkboard .board .pf-open-slot:focus-visible {
+  border-color: var(--navy);
+  color: var(--navy);
+}
