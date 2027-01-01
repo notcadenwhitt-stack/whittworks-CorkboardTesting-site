@@ -31,7 +31,7 @@ def inputs_hash():
     changes how the board looks, and the snapshot's own would otherwise make
     it stale by definition."""
     h = hashlib.sha256()
-    files = ["index.html", "css/style.css", "js/hand.js"]
+    files = ["index.html", "css/style.css", "css/navy-board.css", "js/hand.js"]
     for sub in ("assets/paper", "assets/fonts"):
         files += sorted(os.path.join(sub, f) for f in os.listdir(os.path.join(ROOT, sub)))
     files += sorted(os.path.join("assets", f) for f in os.listdir(os.path.join(ROOT, "assets"))

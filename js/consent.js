@@ -58,7 +58,7 @@
   function close() {
     forced = false;
     render();
-    var title = document.querySelector(".wordmark");
+    var title = document.querySelector(".n-brand, .wordmark");
     if (title) {
       title.setAttribute("tabindex", "-1");
       try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }

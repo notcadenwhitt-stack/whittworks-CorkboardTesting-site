@@ -14,7 +14,7 @@ Branch **`corkboard-realism`**, tip **`fdbaefe`**, working tree clean.
 Everything below this section describes the older board-first site and is kept for its reasoning. What is true now:
 
 - The clean site (`.editorial`) is HOME on every screen. Pages: index.html, work.html (Portfolio), start.html (Start a project, the only form), tools.html (booking suite walkthrough), privacy, terms, accessibility.
-- The cork board (`.corkboard`) is the laptop PORTFOLIO only. Links to work.html open it in place on screens wider than 900px (`#board`, sessionStorage `ww-board-open`). Stops: 1 Level Up, 2 wing shop concept, 3 SciStudy, 4 Tools card and the open spot. Phones get work.html.
+- The cork board (`.corkboard`) is the laptop PORTFOLIO only. Links to work.html open it in place on screens wider than 900px (`#board`, sessionStorage `ww-board-open`). Stops: 1 Level Up, 2 Chad Prewett, 3 SciStudy, 4 Tools card and Alpha EDU. Phones get work.html.
 - State: commit e8165ec on `board-edits` holds the board-as-portfolio work (not pushed). Later fixes sit uncommitted on top; PROGRESS.md has the running log. Nothing after the third release is live.
 - Rules from Caden: never commit, push or release without his go. No emojis. No Alpha EDU publicly. Payments are parked, so no payment or invoice claims. The six template samples are never shown.
 - After copying files in from elsewhere, re-hash assets/board-snapshot.json before building (the build refuses a stale snapshot). `python3 tools/release/make_snapshot.py` rebuilds the picture itself and must be run when anything pinned to the board changes.
@@ -45,10 +45,16 @@ board is an enhancement layered on top of it.
 | `css/style.css` 404s | tan editorial |
 | crawler | tan editorial, fully typeset |
 
+**Tripwires, 2027-01-01 (navy and ivory redesign, new home page copy):** the
+live numbers are the ones in `tools/ci/tripwires.json`: board 3357, editorial
+and reading 3256, no JS 3117 wide and 3018 narrow (Chad Prewett and Alpha EDU
+joined the home page, +275; the name is now the logo
+picture, so its letters no longer count). The entry below is history.
+
 **Tripwires, 2027-01-01 (tagline on the home hero):** the live numbers are the
-ones in `tools/ci/tripwires.json`: board 3054, editorial and reading 2964, no
-JS 2795 wide and 2707 narrow (tagline and rewording +15, student line cut -42, About rewrite +64,
-Custom Software row +79).
+ones in `tools/ci/tripwires.json`: board 2911, editorial and reading 2821, no
+JS 2652 wide and 2564 narrow (tagline and rewording +15, student line cut -42, About rewrite +64,
+Custom Software row +79, gallery update -143: the home page shows two projects, work.html shows all four).
 
 **Tripwires, 2026-10-28 (blue rebrand arc, PLAN.md of that date):**
 `document.body.innerText.length` is **2297** on the board at 1440x900 with the

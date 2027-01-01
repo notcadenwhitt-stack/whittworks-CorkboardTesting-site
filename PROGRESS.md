@@ -1,5 +1,16 @@
 # Progress tracker
 
+## 2027-01-01: navy and ivory redesign (branch `navy-redesign`, PR 16)
+
+Owner's brand plan: navy, ivory and slate, Playfair Display headlines, Inter
+body, DM Sans labels. New shared sheet `css/navy.css`, plus `navy-tools.css`
+(booking, tools) and `navy-board.css` (cork board), all loaded after
+`editorial.css`. New logo in `assets/logo/`, traced from the owner's picture;
+those SVGs are the source, and `tools/brand/trace_mark.py` (old blue W) is gone.
+Owner's polish notes done: framed headshot, brighter first headline line, a
+step label on the phone portal preview, more room under the phone logo.
+Not released. Production needs the owner's go.
+
 ## 2026-10-28: blue rebrand, overhaul, and launch (PLAN.md of this date)
 
 The August cork board plan below is complete. This arc rebrands the site to
@@ -1208,3 +1219,22 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - plans.html and the home page show two cards; the row is two columns. Descriptions and the home page's structured data match. services.html and web-design.html say "two care plans".
 - Add-on tools are for Essentials only: a line on the Essentials card, and the booking price on tools.html and the board's Tools card now says "on the Essentials plan". Board snapshot re-rendered (v=11).
 - editorial.css?v=73. Tripwires re-measured (board 2938, editorial 2848, reading 2848, noJs 2679 / 2591).
+
+## 2027-01-01: gallery update (Chad Prewett in, Alpha EDU in, restaurant concept out)
+
+- work.html order: Level Up, Chad Prewett, Alpha EDU, SciStudy. Home Portfolio is two by two (`.work-pair-even`, subgrid rows, editorial.css?v=75). The board's stop 2 is now Chad Prewett (index.html#board).
+- All concept-wings assets are deleted. New: chad-prewett-900/-phone.webp, chad-prewett-scroll.mp4, alpha-edu-900/-phone.webp, alpha-edu-scroll.mp4.
+- Recordings were made from the built sites at 1280x800, scaled to 720x450 at 24 fps. Chad's from `build.py --live`; Alpha EDU's from the preview repo, stopped before the photos of students.
+- Alpha EDU has no link and says "Not live yet": alphaedu.pro still shows the older site. When the new one launches, change both labels and add the link.
+- The Alpha EDU part is its own commit, so it can be left out alone.
+
+## 2027-01-01, gallery: descriptions, two on the home page, new Level Up logo
+- Caden asked for the Level Up, Chad Prewett and Alpha EDU sites to be read in full and described properly. work.html wording now comes from those sites.
+- Home page Portfolio shows Level Up and Chad Prewett only, then a link to work.html. All four stay on work.html.
+- All Level Up pictures and recordings were remade from the live site's current code, which has the new logo (levelup-site-900, levelup-scroll, levelup-loop, levelup-phone-feed, levelup-recap-800). levelup-card-900 is unused and still has the old logo.
+- Caden cut the bullet lists and the case study link from work.html ("really ass"). Each project is a short paragraph that says who the client is first. level-up.html still exists, linked from web-design.html.
+- Caden also cut the "I designed, built and launched the site" lines; the page intro already says it.
+- Caden: the Portfolio title stands alone on work.html, no eyebrow above it and no description under it.
+- Caden: Level Up does not like the word "conference". It is gone from every page; the site says "gathering", from their own home page line.
+- After comparing six studios (Infomedia, Ridgeway Web, Clay, Pentagram, Metalab, Focus Lab), each project on work.html is one line plus small tags, no eyebrow. Caden: "trust you just do it".
+- Design pass after Caden said "I like it but it could be better. Don't say not live yet": each project on work.html is a full-width color stage (`.show-*` in editorial.css) with the laptop screen and phone on it and one row of words below. Recordings are now 1280x800 (were 720x450), with *-1280.webp posters. The home page's two picks use the same colors. No status label on Alpha EDU.

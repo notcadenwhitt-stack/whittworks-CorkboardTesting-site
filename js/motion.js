@@ -163,7 +163,7 @@
      five seconds of the page in use, then a slow scroll down it. Pointer
      devices only. */
   if (window.matchMedia('(hover: hover)').matches) {
-    var clips = { 'levelup-site': 'assets/levelup-scroll.mp4', 'concept-wings-hero': 'assets/concept-wings-scroll.mp4' };
+    var clips = { 'levelup-site': 'assets/levelup-scroll.mp4', 'chad-prewett-900': 'assets/chad-prewett-scroll.mp4' };
     each('.plate-frame', function (frame) {
       var img = frame.querySelector('img'); if (!img) return;
       var src = null;
@@ -208,15 +208,7 @@
     copy.insertBefore(svg, copy.firstChild);
     var brand = document.createElement('div');
     brand.className = 'contact-brand'; brand.setAttribute('aria-hidden', 'true');
-    brand.innerHTML = '<svg viewBox="0 0 925.304 554" focusable="false"></svg><span class="contact-brand-name">WhittWorks</span><span class="contact-brand-sub">Studios</span>';
-    var mark = document.getElementById('w-mark');
-    if (mark) Array.prototype.forEach.call(mark.children, function (c) {
-      /* The white version of the mark: light faces white, shaded faces
-         pale blue, as in the brand's own white logo. */
-      var k = c.cloneNode(true);
-      k.setAttribute('fill', (c.getAttribute('fill') || '').toUpperCase() === '#04367B' ? '#9FC0EF' : '#fff');
-      brand.firstChild.appendChild(k);
-    });
+    brand.innerHTML = '<img src="assets/logo/whittworks-side-on-navy.svg" alt="" width="430" height="74">';
     copy.appendChild(brand);
     copy.classList.add('m-sketch');
     /* On wide screens the question starts in the middle of the band with
