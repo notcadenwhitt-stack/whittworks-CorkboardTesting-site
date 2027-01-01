@@ -163,7 +163,7 @@
      five seconds of the page in use, then a slow scroll down it. Pointer
      devices only. */
   if (window.matchMedia('(hover: hover)').matches) {
-    var clips = { 'levelup-site': 'assets/levelup-scroll.mp4', 'concept-wings-hero': 'assets/concept-wings-scroll.mp4' };
+    var clips = { 'levelup-site': 'assets/levelup-scroll.mp4', 'chad-prewett-900': 'assets/chad-prewett-scroll.mp4' };
     each('.plate-frame', function (frame) {
       var img = frame.querySelector('img'); if (!img) return;
       var src = null;

@@ -1,10 +1,10 @@
 {
   "tolerance": 10,
   "lengths": {
-    "board": 3054,
-    "editorial": 2964,
-    "reading": 2964,
-    "noJsWide": 2795,
-    "noJsNarrow": 2707
+    "board": 2911,
+    "editorial": 2821,
+    "reading": 2821,
+    "noJsWide": 2652,
+    "noJsNarrow": 2564
   }
 }
