@@ -46,8 +46,8 @@ board is an enhancement layered on top of it.
 | crawler | tan editorial, fully typeset |
 
 **Tripwires, 2027-01-01 (tagline on the home hero):** the live numbers are the
-ones in `tools/ci/tripwires.json`: board 2953, editorial and reading 2863, no
-JS 2694 wide and 2606 narrow. Each rose 15 for the tagline and reworded lines.
+ones in `tools/ci/tripwires.json`: board 2911, editorial and reading 2821, no
+JS 2652 wide and 2564 narrow (tagline and rewording +15, student line cut -42).
 
 **Tripwires, 2026-10-28 (blue rebrand arc, PLAN.md of that date):**
 `document.body.innerText.length` is **2297** on the board at 1440x900 with the
