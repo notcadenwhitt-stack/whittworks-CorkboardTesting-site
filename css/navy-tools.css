@@ -31,6 +31,20 @@
 .book-page .book-home img { display: block; width: 170px; height: auto; }
 .editorial .ts-wordmark { width: 128px; height: auto; margin-right: auto; }
 
+/* Phones: the screen never scrolls, so the calendar and the form get the
+   room. One short line replaces the intro, and Send stays pinned to the
+   bottom of the form however short the screen is. */
+.book-intro-short { display: none; }
+@media (max-width: 900px) {
+  .book-page .book-intro-short { display: block; }
+  .book-page .book-intro-full { display: none; }
+  .book-page .book-form { padding-bottom: 0; }
+  .book-page .book-form .ecf { flex: 1 0 auto; }
+  .book-page .book-form .ecf-actions { position: sticky; bottom: 0; z-index: 1; margin: 0.75rem calc(-1 * clamp(1.1rem, 2.5vw, 2rem)) 0; padding: 0.7rem clamp(1.1rem, 2.5vw, 2rem); background: var(--ivory); border-top: 1px solid var(--rule); flex-wrap: nowrap; gap: 1rem; }
+  .book-page .book-form .ecf-actions .ecf-note { margin: 0; font-size: 0.8125rem; }
+  .book-page .book-form .ecf-input { scroll-margin-bottom: 6rem; }
+}
+
 /* Walkthrough surround; other companies' app interiors stay untouched. */
 .tool-stage { background: var(--navy); border-radius: 6px; }
 .tool-stage .ts-who { color: var(--on-navy); font-family: var(--label); }
