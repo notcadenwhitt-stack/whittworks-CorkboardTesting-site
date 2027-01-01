@@ -2359,6 +2359,10 @@ body.book-body > .editorial.cookie-top { flex: none; }
   .show-text .show-link { margin: 0.35rem 0 0; text-align: left; }
 }
 
+/* The title and back link start on the same line as the color stages. */
+.editorial .privacy-head:has(~ main > .show),
+.editorial .privacy-head:has(~ main > .show) > .meta:last-child { padding-left: var(--pad); padding-right: var(--pad); }
+
 /* The home page's two picks sit on the same colors as the portfolio. */
 .work-pair .plate-frame { border: 0; border-radius: 6px; padding: clamp(1rem, 2.4vw, 1.9rem); background: #B9BDC4; }
 .work-pair .work-col:nth-child(2) .plate-frame { background: #F26A2B; }
