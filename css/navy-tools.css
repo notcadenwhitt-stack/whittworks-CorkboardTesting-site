@@ -1,1 +1,131 @@
 /* Navy and ivory look: book.html, tools.html, thanks.html. Loads after css/navy.css. */
+
+/* Booking: keep the one-screen layout and every frame dimension. */
+.book-page .book-title,
+.book-page .book-facts strong {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--navy);
+}
+.book-page .book-shell {
+  background: var(--ivory);
+  border-color: var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px -18px rgba(11, 31, 58, 0.25);
+}
+.book-page .ecf-input {
+  font-family: var(--body);
+  background: var(--ivory);
+  color: var(--navy);
+  border-color: var(--slate);
+  border-radius: 6px;
+}
+.book-page .ecf-label { font-family: var(--label); }
+.book-page .ecf-input:focus-visible,
+.book-page .ecf-input[aria-invalid="true"] { border-color: var(--navy); }
+.book-page .cf-required::after,
+.book-page .cf-error,
+.book-page .cf-status-error { color: var(--navy); }
+
+/* Walkthrough surround; other companies' app interiors stay untouched. */
+.tool-stage { background: var(--navy); border-radius: 6px; }
+.tool-stage .ts-who { color: var(--on-navy); font-family: var(--label); }
+.tool-steps li::before { border-radius: 6px; font-family: var(--label); }
+.tool-price strong { font-family: var(--body); font-weight: 700; }
+.tool-stage .ts-dots i { background: var(--slate-light); border-radius: 6px; }
+.tool-stage[data-step="1"] .ts-dots i:nth-child(1),
+.tool-stage[data-step="2"] .ts-dots i:nth-child(2),
+.tool-stage[data-step="3"] .ts-dots i:nth-child(3),
+.tool-stage[data-step="4"] .ts-dots i:nth-child(4),
+.tool-stage[data-step="5"] .ts-dots i:nth-child(5),
+.tool-stage[data-step="6"] .ts-dots i:nth-child(6) { background: var(--ivory); }
+
+/* Our booking frame, including typed, selected and confirmed states. */
+.ts-site-card,
+.ts-portal { background: var(--ivory); color: var(--navy); border-radius: 6px; font-family: var(--body); }
+.ts-site-card .ts-title { font-family: var(--serif); font-weight: 500; }
+.ts-site-card .ts-month,
+.ts-site-card .ts-dates span,
+.ts-site-card .ts-chips span,
+.ts-site-card .ts-input,
+.ts-site-card .ts-summary,
+.ts-site-card .ts-bigcheck { border-radius: 6px; }
+.ts-site-card .ts-dates .ts-off,
+.tool-stage.is-live .ts-site-card .ts-input:empty::before { color: var(--slate); }
+.ts-site-card .ts-field small,
+.ts-site-card .ts-month-head,
+.ts-site-card .ts-dow { font-family: var(--label); }
+.ts-site-card .ts-input.is-typing { border-color: var(--slate); box-shadow: 0 0 0 3px rgba(62, 92, 118, 0.14); }
+.ts-site-card .ts-btn,
+.ts-site-card .ts-btn.is-on,
+.ts-portal .ts-btn,
+.ts-portal .ts-btn.is-on {
+  background: var(--navy);
+  color: var(--ivory);
+  border-radius: 6px;
+  font-family: var(--body);
+  font-weight: 600;
+}
+.ts-site-card .ts-bigcheck {
+  background: var(--slate) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F3E9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 2.3rem no-repeat;
+}
+.ts-portal .ts-btn .ts-b::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F3E9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+/* Our portal: Inter text, DM Sans labels, slate status treatments. */
+.ts-portal .ts-pbar,
+.ts-portal .ts-pcard,
+.ts-portal .ts-ptabs,
+.ts-portal .ts-alts span { background: var(--ivory); border-color: var(--rule); }
+.ts-portal .ts-pcard,
+.ts-portal .ts-alts span,
+.ts-portal .ts-ptabs svg,
+.ts-portal .ts-avatar,
+.ts-portal .ts-tag,
+.ts-portal .ts-pme { border-radius: 6px; }
+.ts-portal .ts-pcard.ts-row-now { border-color: var(--slate); }
+.ts-portal .ts-pname,
+.ts-portal strong,
+.ts-portal .ts-alts span { font-family: var(--body); color: var(--navy); }
+.ts-portal .ts-pme { font-family: var(--label); background: var(--navy); color: var(--ivory); }
+.ts-portal .ts-kicker { font-family: var(--label); color: var(--slate); }
+.ts-portal small,
+.ts-portal .ts-pnote,
+.ts-portal .ts-ptabs span { color: var(--slate); }
+/* The original completed-row text has !important. */
+.ts-portal .ts-row-done strong,
+.ts-portal .ts-row-done .ts-time { color: var(--slate) !important; }
+.ts-portal .ts-rowline { border-color: var(--rule); }
+.ts-portal .ts-tag,
+.ts-portal .ts-status.is-on,
+.ts-portal .ts-ptabs .ts-tab-on svg { background: var(--tint); color: var(--navy); }
+.ts-portal .ts-ptabs .ts-tab-on { color: var(--navy); }
+.ts-portal .ts-cash { font-family: var(--body); color: var(--slate); }
+
+/* Portal notification and turning calendar leaf. */
+.ts-banner,
+.ts-page { background: var(--ivory); color: var(--navy); border-radius: 6px; font-family: var(--body); }
+.ts-banner img { background: var(--tint); border-radius: 6px; }
+.ts-banner strong { font-family: var(--body); }
+.ts-banner small,
+.ts-page small { font-family: var(--label); }
+.ts-banner small,
+.ts-banner em,
+.ts-page em { color: var(--slate); }
+.ts-page small { background: var(--navy); color: var(--ivory); }
+.ts-leaf::before { background: var(--slate-light); border-radius: 6px; box-shadow: -3px -3px 0 var(--ivory); }
+/* JS writes the transition shape's background and radius inline. */
+.tool-stage .ts-ghost { background: var(--ivory) !important; border-radius: 6px !important; }
+
+/* Confirmation retains the existing navy footer and ivory canvas. */
+.thanks-page .thanks-title { font-family: var(--serif); font-weight: 500; }
+
+/* Browser chrome and portal reminder belong to our own product. */
+.ts-site-card .ts-url { background: var(--tint); }
+.ts-site-card .ts-url span { background: var(--ivory); color: var(--slate); border-radius: 6px; font-family: var(--label); }
+.ts-portal .ts-avatar-m { font-family: var(--label); }
+.ts-portal .ts-remind { color: var(--slate); }
+.ts-portal .ts-remind::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233E5C76' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
