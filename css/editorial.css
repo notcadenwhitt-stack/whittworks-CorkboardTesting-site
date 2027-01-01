@@ -1278,7 +1278,7 @@ html:not(.js) .footer-cookie-item { display: none; }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-rows: auto 1fr auto auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto auto auto 1fr auto;
     column-gap: var(--s5);
     min-height: min(100svh, 780px);
   }
@@ -1286,16 +1286,17 @@ html:not(.js) .footer-cookie-item { display: none; }
   .hero-top, .hero-bottom { grid-column: 1 / -1; }
   .hero-top { grid-row: 1; }
   .wordmark { grid-row: 3; margin: 0; padding: 0 0 var(--s4); }
-  .hero-statement { grid-row: 4; margin-bottom: var(--s3); font-size: 1.35rem; }
-  .hero-actions { grid-row: 5; margin-bottom: 0; }
-  .hero-bottom { grid-row: 7; margin-top: 0; }
+  .hero-tagline { grid-row: 4; }
+  .hero-statement { grid-row: 5; margin-bottom: var(--s3); font-size: 1.25rem; }
+  .hero-actions { grid-row: 6; margin-bottom: 0; }
+  .hero-bottom { grid-row: 8; margin-top: 0; }
   .wm-name { font-size: clamp(2.6rem, 4.6vw, 4.25rem); }
   .wm-line + .wm-line { font-size: clamp(1.2rem, 2.05vw, 1.9rem); }
   .hero-mark { width: clamp(5.5rem, 9vw, 8rem); max-width: none; }
 
   .hero-pin {
     grid-column: 2;
-    grid-row: 2 / span 5;
+    grid-row: 2 / span 6;
     align-self: center;
     justify-self: end;
     display: block;
@@ -2265,3 +2266,18 @@ body.book-body > .editorial.cookie-top { flex: none; }
   letter-spacing: -0.01em;
 }
 .case-quote figcaption { margin-top: 1.1rem; }
+
+/* The tagline: the headline of the home page, in the section-header face,
+   between the name it plays on and the sentence that says what is sold. */
+.hero-tagline {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.2rem + 2.3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 var(--s2);
+  text-wrap: balance;
+}
+.hero-tagline-turn { display: block; color: var(--brand); }
+.hero-statement, .work-intro { text-wrap: pretty; } /* no single word left on the last line */
