@@ -2280,3 +2280,86 @@ body.book-body > .editorial.cookie-top { flex: none; }
 }
 .hero-tagline-turn { display: block; color: var(--brand); }
 .hero-statement, .work-intro { text-wrap: pretty; } /* no single word left on the last line */
+
+/* --- portfolio page, 2027-01-01: one color stage per project. ---------
+   The site's own screen fills most of a stage in that client's color, with
+   its phone view laid over the far corner, and the words sit in one row
+   underneath. Sides swap so the eye zigzags down the four. The fallbacks
+   above (.case, .case-clip) still serve level-up.html. */
+.case.show, .case.show-flip {
+  display: block;
+  padding: 0 var(--pad) clamp(3rem, 7vw, 5.5rem);
+}
+.show:first-child { padding-top: clamp(1rem, 1.6vw, 1.25rem); }
+.show-stage {
+  position: relative;
+  padding: var(--inset) 0;
+  border-radius: 6px;
+  background: var(--stage);
+  --inset: clamp(1rem, 3.4vw, 3.25rem);
+  overflow: hidden;
+}
+.show-levelup { --stage: #B9BDC4; }
+.show-chad { --stage: #F26A2B; }
+.show-alpha { --stage: #00793A; }
+.show-sci { --stage: #FFD65C; }
+.show-screen {
+  width: 71%;
+  margin-left: var(--inset);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1.5rem 3.5rem rgba(10, 14, 30, 0.28);
+}
+.show-screen video, .show-screen img { display: block; width: 100%; height: auto; border-radius: 0; }
+.show-phone {
+  position: absolute;
+  right: var(--inset);
+  bottom: var(--inset);
+  width: 19%;
+  border: clamp(3px, 0.5vw, 6px) solid #0B0D14;
+  border-radius: clamp(12px, 1.9vw, 26px);
+  overflow: hidden;
+  background: #0B0D14;
+  box-shadow: 0 1.25rem 3rem rgba(10, 14, 30, 0.38);
+}
+.show-phone img { display: block; width: 100%; height: auto; border-radius: clamp(9px, 1.5vw, 20px); }
+.show-flip .show-screen { margin-left: auto; margin-right: var(--inset); }
+.show-flip .show-phone { right: auto; left: var(--inset); }
+.show .clip-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  margin: 0;
+  background: var(--paper);
+  border-color: transparent;
+}
+.show-flip .clip-toggle { right: auto; left: 0.75rem; }
+.show-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 2rem;
+  align-items: baseline;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+.show-text .case-title { margin-bottom: 0; }
+.show-text .show-line { grid-column: 1; margin: 0; max-width: 60ch; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem); }
+.show-text .show-tags { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
+.show-text .show-link { grid-column: 2; grid-row: 2; margin: -0.7rem 0; text-align: right; }
+/* On a phone the screen takes the full width and the phone view hangs below
+   it, so neither hides the other and the button gets the free corner. */
+@media (max-width: 760px) {
+  .show-stage { padding-bottom: 26%; }
+  .show-screen, .show-flip .show-screen { width: auto; margin: 0 var(--inset); }
+  .show-phone { width: 25%; }
+  .show .clip-toggle { top: auto; bottom: var(--inset); right: auto; left: var(--inset); }
+  .show-flip .clip-toggle { left: auto; right: var(--inset); }
+  .show-text { display: block; }
+  .show-text .show-line { margin-top: 0.35rem; }
+  .show-text .show-tags { margin: 0.8rem 0 0; text-align: left; }
+  .show-text .show-link { margin: 0.35rem 0 0; text-align: left; }
+}
+
+/* The home page's two picks sit on the same colors as the portfolio. */
+.work-pair .plate-frame { border: 0; border-radius: 6px; padding: clamp(1rem, 2.4vw, 1.9rem); background: #B9BDC4; }
+.work-pair .work-col:nth-child(2) .plate-frame { background: #F26A2B; }
+.work-pair .plate-frame img, .work-pair .plate-frame video { border-radius: 4px; }

@@ -1226,3 +1226,4 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - Caden: the Portfolio title stands alone on work.html, no eyebrow above it and no description under it.
 - Caden: Level Up does not like the word "conference". It is gone from every page; the site says "gathering", from their own home page line.
 - After comparing six studios (Infomedia, Ridgeway Web, Clay, Pentagram, Metalab, Focus Lab), each project on work.html is one line plus small tags, no eyebrow. Caden: "trust you just do it".
+- Design pass after Caden said "I like it but it could be better. Don't say not live yet": each project on work.html is a full-width color stage (`.show-*` in editorial.css) with the laptop screen and phone on it and one row of words below. Recordings are now 1280x800 (were 720x450), with *-1280.webp posters. The home page's two picks use the same colors. No status label on Alpha EDU.
