@@ -211,10 +211,10 @@
     brand.innerHTML = '<svg viewBox="0 0 925.304 554" focusable="false"></svg><span class="contact-brand-name">WhittWorks</span><span class="contact-brand-sub">Studios</span>';
     var mark = document.getElementById('w-mark');
     if (mark) Array.prototype.forEach.call(mark.children, function (c) {
-      /* The white version of the mark: light faces white, shaded faces
-         pale blue, as in the brand's own white logo. */
+      /* The white version of the mark: light faces ivory, shaded faces
+         light slate, for the navy band. */
       var k = c.cloneNode(true);
-      k.setAttribute('fill', (c.getAttribute('fill') || '').toUpperCase() === '#04367B' ? '#9FC0EF' : '#fff');
+      k.setAttribute('fill', (c.getAttribute('fill') || '').toUpperCase() === '#04367B' ? '#8BA3B8' : '#F7F3E9');
       brand.firstChild.appendChild(k);
     });
     copy.appendChild(brand);
