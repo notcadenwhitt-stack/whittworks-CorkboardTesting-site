@@ -1221,3 +1221,4 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - Caden asked for the Level Up, Chad Prewett and Alpha EDU sites to be read in full and described properly. work.html wording now comes from those sites.
 - Home page Portfolio shows Level Up and Chad Prewett only, then a link to work.html. All four stay on work.html.
 - All Level Up pictures and recordings were remade from the live site's current code, which has the new logo (levelup-site-900, levelup-scroll, levelup-loop, levelup-phone-feed, levelup-recap-800). levelup-card-900 is unused and still has the old logo.
+- Caden cut the bullet lists and the case study link from work.html ("really ass"). Each project is a short paragraph that says who the client is first. level-up.html still exists, linked from web-design.html.
