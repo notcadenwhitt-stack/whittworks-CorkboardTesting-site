@@ -395,7 +395,7 @@
      hand.js finish at 631ms and 398ms on that same line. The href must stay
      byte-identical to the script tags at the end of the body or the browser
      fetches each file twice. -->
-<link rel="preload" as="script" href="js/board.js?v=77">
+<link rel="preload" as="script" href="js/board.js?v=78">
 <link rel="preload" as="script" href="js/hand.js?v=8">
 </head>
 <body>
@@ -621,8 +621,8 @@
       <h2 class="band-label" id="portfolio-title">Portfolio</h2>
       <div class="work-pair">
       <div class="work-col">
-      <h3 class="concepts-title">Client work</h3>
-      <p class="concepts-lead">The Level Up Conference site, designed, built and launched in 2026.</p>
+      <h3 class="concepts-title">Level Up</h3>
+      <p class="concepts-lead">A men's conference site, designed, built and launched in 2026.</p>
       <figure class="plate">
         <div class="plate-frame">
           <img src="assets/levelup-site-900.webp"
@@ -635,8 +635,22 @@
       </figure>
       </div>
       <div class="work-col">
-      <h3 class="concepts-title">Product work</h3>
-      <p class="concepts-lead">SciStudy turns class notes into practice questions. Built with Jake Whitley.</p>
+      <h3 class="concepts-title">Chad Prewett</h3>
+      <p class="concepts-lead">A former Auburn coach's speaking site, with booking built in.</p>
+      <figure class="plate">
+        <div class="plate-frame">
+          <img src="assets/chad-prewett-900.webp"
+               width="900" height="562" loading="lazy" decoding="async"
+               alt="Chad Prewett's home page: Love them hard. Coach them hard. in white over a navy crowd, with Chad pointing up.">
+        </div>
+        <figcaption>
+          <a href="https://chadprewett.com" target="_blank" rel="noopener">Chad Prewett &middot; chadprewett.com<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </figcaption>
+      </figure>
+      </div>
+      <div class="work-col">
+      <h3 class="concepts-title">SciStudy</h3>
+      <p class="concepts-lead">Turns class notes into practice questions. Built with Jake Whitley.</p>
       <figure class="plate">
         <div class="plate-frame">
           <img src="assets/scistudy-front-900.webp"
@@ -645,11 +659,6 @@
         </div>
         <figcaption>SciStudy &middot; Study app for students</figcaption>
       </figure>
-      </div>
-      <div class="work-col">
-      <h3 class="concepts-title">Concept work</h3>
-      <p class="concepts-lead">A restaurant concept with pickup ordering. Not a launched client site.</p>
-      <figure class="plate"><div class="plate-frame"><img src="assets/concept-wings-hero-900.webp" width="900" height="562" loading="lazy" decoding="async" alt="Restaurant concept home page: a pile of buffalo wings over the word Buffalo on an orange background, with an Order pickup button."></div><figcaption>Concept &middot; Home page</figcaption></figure>
       </div>
       </div>
       <p class="work-more"><a class="case-link" href="work.html">See the work in motion</a></p>
@@ -813,7 +822,7 @@
   </button>
   <ul class="board-menu" id="board-menu">
     <li><a href="#" data-stop="1">Level Up Conference</a></li>
-    <li><a href="#" data-stop="2">Wing shop concept</a></li>
+    <li><a href="#" data-stop="2">Chad Prewett</a></li>
     <li><a href="#" data-stop="3">SciStudy</a></li>
     <li><a href="#" data-stop="4">Tools</a></li>
     <li><a href="#" data-stop="0">Whole Board</a></li>
@@ -1170,7 +1179,7 @@
          on purpose: js/board.js sets it from data-src only after the board is
          shown, so it never competes with the first load. Rebuild it with
          python3 -I tools/release/make_snapshot.py after any visual change. -->
-    <img class="board-snap" data-src="assets/board-snapshot.webp?v=11" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
+    <img class="board-snap" data-src="assets/board-snapshot.webp?v=12" alt="" aria-hidden="true" width="3600" height="2400" decoding="async">
     <!-- A div with role="main", not a second <main>: HTML allows one <main>
          that is not hidden, and the editorial design's #main is the other.
          Only one of the two designs is ever displayed, so screen readers
@@ -1188,8 +1197,8 @@
            The board is the laptop Portfolio now, not the whole site. Each
            project is a cluster of pinned things: a recording, a phone shot,
            a typed index card. data-zone-stop is the camera stop a click on
-           the paper flies to (js/board.js STOPS): 1 Level Up, 2 the wing
-           shop concept, 3 SciStudy, 4 tools and the open spot. -->
+           the paper flies to (js/board.js STOPS): 1 Level Up, 2 Chad
+           Prewett, 3 SciStudy, 4 tools and the open spot. -->
 
       <!-- ---- 1. Level Up Conference ---- -->
       <section class="card index-card pf pf-levelup" data-zone-stop="1" style="left:230px; top:280px; --rot:-1.6deg" aria-label="Level Up Conference">
@@ -1227,23 +1236,23 @@
         <figcaption class="hand">Start a project</figcaption>
       </figure>
 
-      <!-- ---- 2. Wing shop concept ---- -->
-      <section class="card index-card pf pf-wings" data-zone-stop="2" style="left:319px; top:2083px; zoom:0.72; --rot:1.4deg" aria-label="Pickup ordering concept">
-        <p class="typed card-head">CONCEPT &middot; WING SHOP</p>
-        <p class="typed">A design concept for a local wing and taco shop: order ahead, pick up at the counter.</p>
-        <p class="typed">The home page swipes through six flavors. Each one changes the color, the photo and the order button.</p>
-        <p class="typed">Not a client site. The shop's name is left off.</p>
+      <!-- ---- 2. Chad Prewett ---- -->
+      <section class="card index-card pf pf-chad" data-zone-stop="2" style="left:319px; top:2083px; zoom:0.72; --rot:1.4deg" aria-label="Chad Prewett">
+        <p class="typed card-head">CHAD PREWETT</p>
+        <p class="typed">Chad coached basketball at Auburn for 11 seasons. Now he speaks.</p>
+        <p class="typed">The site opens on one big photo of him, then his talks open one at a time as you scroll.</p>
+        <p class="typed">The booking page sets up the first call.</p>
       </section>
-      <section class="sticky service-sticky paper-2 pf pf-note" data-zone-stop="2" style="left:330px; top:1840px; --rot:2.5deg" aria-label="This is a concept">
-        <h2 class="hand sticky-title">Concept</h2>
-        <p class="hand sticky-note">built to pitch, not live yet</p>
+      <section class="sticky service-sticky paper-2 pf pf-note" data-zone-stop="2" style="left:330px; top:1840px; --rot:2.5deg" aria-label="Chad Prewett's site is live">
+        <h2 class="hand sticky-title">Live now</h2>
+        <p class="hand sticky-note"><a href="https://chadprewett.com" target="_blank" rel="noopener">chadprewett.com &rarr;</a></p>
       </section>
       <figure class="concept-print pf  pf-main" data-zone-stop="2" style="left:790px; top:1490px; width:720px; --rot:0.9deg">
-        <video class="pf-clip" data-src="assets/concept-wings-loop.mp4" poster="assets/concept-wings-hero-900.webp" width="720" height="450" muted loop playsinline preload="none" title="Screen recording of a concept home page for a wing shop, swiping through six flavors."></video>
-        <figcaption class="hand">Pickup ordering concept</figcaption>
+        <video class="pf-clip" data-src="assets/chad-prewett-scroll.mp4" poster="assets/chad-prewett-900.webp" width="720" height="450" muted loop playsinline preload="none" title="Screen recording of Chad Prewett's site: the opening photo, then his talks."></video>
+        <figcaption class="hand">Chad Prewett &middot; launched December 2026</figcaption>
       </figure>
       <figure class="concept-print pf " data-zone-stop="2" style="left:1500px; top:1530px; width:230px; --rot:-2.8deg">
-        <img src="assets/concept-wings-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The wing shop concept on a phone, showing the buffalo flavor.">
+        <img src="assets/chad-prewett-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Chad Prewett's site on a phone.">
         <figcaption class="hand">On a phone</figcaption>
       </figure>
 
@@ -1302,7 +1311,7 @@
 </button>
 
 <script src="js/peek.js?v=10"></script>
-<script src="js/board.js?v=77"></script>
+<script src="js/board.js?v=78"></script>
 <script src="js/hand.js?v=8"></script>
 <!-- Deferred, unlike its three neighbors above: those are classic scripts
      that must run in document order the instant the parser reaches them
@@ -1313,7 +1322,7 @@
      it, and defer preserves it running after the three above regardless. -->
 <script src="js/menu.js?v=1" defer></script>
 <script src="js/stamp.js?v=3" defer></script>
-<script src="js/motion.js?v=10" defer></script>
+<script src="js/motion.js?v=11" defer></script>
 <!-- Same reasoning as js/menu.js just above: its own file, so a failure in
      board.js or hand.js cannot also strand the form's validation, and
      deferred because it only wires up static markup that is already in the
