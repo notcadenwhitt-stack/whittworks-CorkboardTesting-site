@@ -194,6 +194,7 @@ html.m-go .m-rule::before { background: var(--rule); }
 .show-screen { box-shadow: none; }
 .show-phone { border-color: var(--navy); background: var(--navy); box-shadow: none; }
 .show-levelup .show-phone, .show-alpha .show-phone { border-color: var(--slate); }
+.show-text .show-line { text-wrap: pretty; }
 .show-text .show-tags { color: var(--slate); }
 .editorial .band-work .case.show { padding-left: 0; padding-right: 0; }
 .band-work .show:first-of-type { padding-top: 0; }

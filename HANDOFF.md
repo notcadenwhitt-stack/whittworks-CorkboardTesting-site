@@ -45,6 +45,10 @@ board is an enhancement layered on top of it.
 | `css/style.css` 404s | tan editorial |
 | crawler | tan editorial, fully typeset |
 
+**Tripwires, 2027-01-01 (navy and ivory redesign, new home page copy):** the
+live numbers are the ones in `tools/ci/tripwires.json`: board 3137, editorial
+and reading 3016, no JS 2878 wide and 2759 narrow. The entry below is history.
+
 **Tripwires, 2027-01-01 (tagline on the home hero):** the live numbers are the
 ones in `tools/ci/tripwires.json`: board 2911, editorial and reading 2821, no
 JS 2652 wide and 2564 narrow (tagline and rewording +15, student line cut -42, About rewrite +64,
