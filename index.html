@@ -314,7 +314,7 @@
      as well as in css/editorial.css. Opera skipped the animation on arrival
      when the switch was only in the stylesheet file (tested Dec 6 2026). -->
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/editorial.css?v=74">
+<link rel="stylesheet" href="css/editorial.css?v=75">
 <!-- the cork is the backdrop everything sits on and it is the largest file
      left, but it is discovered from CSS, so its fetch used to wait behind the
      Google Fonts stylesheet (measured: assets start at 219ms, the font CSS
@@ -619,7 +619,7 @@
     </section>
     <section class="band band-work" id="portfolio" aria-labelledby="portfolio-title">
       <h2 class="band-label" id="portfolio-title">Portfolio</h2>
-      <div class="work-pair">
+      <div class="work-pair work-pair-even">
       <div class="work-col">
       <h3 class="concepts-title">Level Up</h3>
       <p class="concepts-lead">A men's conference site, designed, built and launched in 2026.</p>
@@ -649,8 +649,20 @@
       </figure>
       </div>
       <div class="work-col">
+      <h3 class="concepts-title">Alpha EDU</h3>
+      <p class="concepts-lead">A new site for a teacher who makes money make sense.</p>
+      <figure class="plate">
+        <div class="plate-frame">
+          <img src="assets/alpha-edu-900.webp"
+               width="900" height="562" loading="lazy" decoding="async"
+               alt="The new Alpha EDU home page: Making learning fun! beside a wide fan of hundred dollar bills.">
+        </div>
+        <figcaption>Alpha EDU &middot; Not live yet</figcaption>
+      </figure>
+      </div>
+      <div class="work-col">
       <h3 class="concepts-title">SciStudy</h3>
-      <p class="concepts-lead">Turns class notes into practice questions. Built with Jake Whitley.</p>
+      <p class="concepts-lead">Turns notes into practice questions. Built with Jake Whitley.</p>
       <figure class="plate">
         <div class="plate-frame">
           <img src="assets/scistudy-front-900.webp"
@@ -1252,7 +1264,7 @@
         <figcaption class="hand">Chad Prewett &middot; launched December 2026</figcaption>
       </figure>
       <figure class="concept-print pf " data-zone-stop="2" style="left:1500px; top:1530px; width:230px; --rot:-2.8deg">
-        <img src="assets/chad-prewett-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Chad Prewett's site on a phone.">
+        <img src="assets/chad-prewett-phone.webp" width="390" height="780" loading="lazy" decoding="async" alt="Chad Prewett's site on a phone.">
         <figcaption class="hand">On a phone</figcaption>
       </figure>
 

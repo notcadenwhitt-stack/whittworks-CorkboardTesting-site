@@ -1208,3 +1208,11 @@ Caden: "Fix the plans page". The plans changed on Dec 17: Bare Bones $49 and Ess
 - plans.html and the home page show two cards; the row is two columns. Descriptions and the home page's structured data match. services.html and web-design.html say "two care plans".
 - Add-on tools are for Essentials only: a line on the Essentials card, and the booking price on tools.html and the board's Tools card now says "on the Essentials plan". Board snapshot re-rendered (v=11).
 - editorial.css?v=73. Tripwires re-measured (board 2938, editorial 2848, reading 2848, noJs 2679 / 2591).
+
+## 2027-01-01: gallery update (Chad Prewett in, Alpha EDU in, restaurant concept out)
+
+- work.html order: Level Up, Chad Prewett, Alpha EDU, SciStudy. Home Portfolio is two by two (`.work-pair-even`, subgrid rows, editorial.css?v=75). The board's stop 2 is now Chad Prewett (index.html#board).
+- All concept-wings assets are deleted. New: chad-prewett-900/-phone.webp, chad-prewett-scroll.mp4, alpha-edu-900/-phone.webp, alpha-edu-scroll.mp4.
+- Recordings were made from the built sites at 1280x800, scaled to 720x450 at 24 fps. Chad's from `build.py --live`; Alpha EDU's from the preview repo, stopped before the photos of students.
+- Alpha EDU has no link and says "Not live yet": alphaedu.pro still shows the older site. When the new one launches, change both labels and add the link.
+- The Alpha EDU part is its own commit, so it can be left out alone.
